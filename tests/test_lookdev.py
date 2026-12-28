@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from noi.lookdev import (
     DEINTERLACE_PROFILES,
     LENS_PROFILES,
@@ -56,3 +59,15 @@ def test_every_optics_profile_has_a_unique_reaper_identifier():
     assert len(set(LENS_PROFILE_IDS.values())) == len(LENS_PROFILE_IDS)
     source = (PROJECT_ROOT / "reaper" / "noi_optics.rpr").read_text(encoding="utf-8")
     assert all(f'"{profile_id}"' in source for profile_id in LENS_PROFILE_IDS.values())
+
+
+def test_lookdev_manifest_points_to_existing_canonical_runtime_assets():
+    root = Path(__file__).resolve().parents[1]
+    manifest_path = root / "assets" / "lookdev_manifest.v1.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    entries = manifest["entries"]
+
+    assert manifest["luts"] == 150
+    assert len(entries) == 150
+    assert all(entry["path"].startswith("assets/luts/") for entry in entries)
+    assert all((root / entry["path"]).is_file() for entry in entries)
