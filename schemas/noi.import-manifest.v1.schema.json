@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Noi Import Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "product",
+    "version",
+    "purpose",
+    "policy",
+    "sources",
+    "references",
+    "security"
+  ],
+  "properties": {
+    "schema": {
+      "const": "noi.import-manifest.v1"
+    },
+    "product": {
+      "const": "Noi"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "media_network_access",
+        "copy_media_by_default",
+        "mutate_source_files",
+        "execute_imported_code",
+        "reject_unknown_mod_operations",
+        "deduplicate_mods_by_id"
+      ],
+      "properties": {
+        "mode": {
+          "const": "offline-first"
+        },
+        "media_network_access": {
+          "enum": [
+            "disabled",
+            "optional-user-initiated"
+          ]
+        },
+        "copy_media_by_default": {
+          "type": "boolean"
+        },
+        "mutate_source_files": {
+          "type": "boolean"
+        },
+        "execute_imported_code": {
+          "type": "boolean"
+        },
+        "reject_unknown_mod_operations": {
+          "type": "boolean"
+        },
+        "deduplicate_mods_by_id": {
+          "type": "boolean"
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media",
+        "lookdev",
+        "mods"
+      ],
+      "properties": {
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "input",
+            "url_schemes",
+            "format_detection",
+            "import_action",
+            "preserve_original"
+          ],
+          "properties": {
+            "status": {
+              "const": "supported"
+            },
+            "input": {
+              "type": "string"
+            },
+            "url_schemes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "http",
+                  "https"
+                ]
+              }
+            },
+            "format_detection": {
+              "type": "string"
+            },
+            "import_action": {
+              "type": "string"
+            },
+            "preserve_original": {
+              "type": "boolean"
+            }
+          }
+        },
+        "lookdev": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "import_mode",
+            "manifest",
+            "lut_root",
+            "lut_format",
+            "lut_count",
+            "shader_root",
+            "shader_count",
+            "shader_runtime_state"
+          ],
+          "properties": {
+            "status": {
+              "const": "cataloged"
+            },
+            "import_mode": {
+              "const": "catalog-reference-only"
+            },
+            "manifest": {
+              "type": "string"
+            },
+            "lut_root": {
+              "type": "string"
+            },
+            "lut_format": {
+              "const": ".cube"
+            },
+            "lut_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "shader_root": {
+              "type": "string"
+            },
+            "shader_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "shader_runtime_state": {
+              "type": "string"
+            }
+          }
+        },
+        "mods": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "import_mode",
+            "file_extension",
+            "protocol",
+            "archive_layout",
+            "install_target",
+            "limits",
+            "allowed_pipeline_operations"
+          ],
+          "properties": {
+            "status": {
+              "const": "supported"
+            },
+            "import_mode": {
+              "const": "validated-data-package"
+            },
+            "file_extension": {
+              "const": ".noi-mod"
+            },
+            "protocol": {
+              "const": "noi.mod.v1"
+            },
+            "archive_layout": {
+              "const": [
+                "manifest.json"
+              ]
+            },
+            "install_target": {
+              "type": "string"
+            },
+            "limits": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "max_archive_bytes",
+                "max_manifest_bytes",
+                "max_pipeline_stages"
+              ],
+              "properties": {
+                "max_archive_bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "max_manifest_bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "max_pipeline_stages": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                }
+              }
+            },
+            "allowed_pipeline_operations": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "eq",
+                  "unsharp",
+                  "hqdn3d",
+                  "deband",
+                  "vignette",
+                  "gblur",
+                  "chromashift",
+                  "lenscorrection",
+                  "noise",
+                  "colorbalance"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mod_archive_must_contain_only_root_manifest",
+        "reject_path_traversal",
+        "reject_symlinks_and_binaries",
+        "imported_mods_are_data_only",
+        "do_not_execute_scripts_or_network_actions_from_imports",
+        "unavailable_capabilities_remain_conditional"
+      ],
+      "properties": {
+        "mod_archive_must_contain_only_root_manifest": {
+          "type": "boolean"
+        },
+        "reject_path_traversal": {
+          "type": "boolean"
+        },
+        "reject_symlinks_and_binaries": {
+          "type": "boolean"
+        },
+        "imported_mods_are_data_only": {
+          "type": "boolean"
+        },
+        "do_not_execute_scripts_or_network_actions_from_imports": {
+          "type": "boolean"
+        },
+        "unavailable_capabilities_remain_conditional": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
