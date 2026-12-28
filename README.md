@@ -10,17 +10,9 @@
 
 The film owns the entire 16:9 client stage. Header, media metadata, time axis and transport are independent floating control surfaces; they no longer take height away from the video. Queue and inspector open as floating drawers and do not change the video viewport geometry.
 
-![Noi 1.5.2 — compact CineCore player](docs/screenshots/Noi-1.5.2-compact-player.png)
-
 The six workspaces are **Player**, **Image**, **Look**, **Lens**, **Motion** and **Tools**. Queue, Command Deck, inspector and fullscreen remain fixed in the header. The lower transport is grouped by task: open/queue/review on the left, stream movement in the centre, speed/mute/volume on the right.
 
 The queue and Tools drawer are examples of the advanced workspaces:
-
-![Noi 1.5.2 — Tools drawer](docs/screenshots/Noi-1.5.2-tools-drawer.png)
-
-Live media playback was also captured from an embedded FFplay session (the timestamp is rendered by the running player):
-
-![Noi 1.5.2 — live playback](docs/screenshots/Noi-1.5.2-live-playback.png)
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the consolidated roadmap and capability-status rules. See [`docs/COMPACT-CINECORE-UI.md`](docs/COMPACT-CINECORE-UI.md) for the layout map and the full feature-to-workspace matrix. The 50-point input/interaction recommendations are tracked in [`docs/INTERACTION-PACT.md`](docs/INTERACTION-PACT.md); rules that require a GPU compositor, native accessibility bridge or specialized hardware are explicitly marked rather than represented as completed.
 
