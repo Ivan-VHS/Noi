@@ -1,0 +1,96 @@
+{
+  "schema": "noi.import-manifest.v1",
+  "product": "Noi",
+  "version": "1.5.2",
+  "purpose": "Portable import catalog for media references, built-in look-development assets and safe .noi-mod packages.",
+  "policy": {
+    "mode": "offline-first",
+    "media_network_access": "optional-user-initiated",
+    "copy_media_by_default": false,
+    "mutate_source_files": false,
+    "execute_imported_code": false,
+    "reject_unknown_mod_operations": true,
+    "deduplicate_mods_by_id": true
+  },
+  "sources": {
+    "media": {
+      "status": "supported",
+      "input": "local-path-or-user-supplied-url",
+      "url_schemes": [
+        "http",
+        "https"
+      ],
+      "format_detection": "installed-ffmpeg-capabilities",
+      "import_action": "open-or-add-reference-to-queue",
+      "preserve_original": true
+    },
+    "lookdev": {
+      "status": "cataloged",
+      "import_mode": "catalog-reference-only",
+      "manifest": "lookdev_manifest.v1.json",
+      "lut_root": "src/noi/assets/luts",
+      "lut_format": ".cube",
+      "lut_count": 150,
+      "shader_root": "src/noi/assets/shaders",
+      "shader_count": 12,
+      "shader_runtime_state": "not-claimed-active-by-ffplay"
+    },
+    "mods": {
+      "status": "supported",
+      "import_mode": "validated-data-package",
+      "file_extension": ".noi-mod",
+      "protocol": "noi.mod.v1",
+      "archive_layout": [
+        "manifest.json"
+      ],
+      "install_target": "application-user-config/mods",
+      "limits": {
+        "max_archive_bytes": 2097152,
+        "max_manifest_bytes": 131072,
+        "max_pipeline_stages": 12
+      },
+      "allowed_pipeline_operations": [
+        "eq",
+        "unsharp",
+        "hqdn3d",
+        "deband",
+        "vignette",
+        "gblur",
+        "chromashift",
+        "lenscorrection",
+        "noise",
+        "colorbalance"
+      ]
+    }
+  },
+  "references": [
+    {
+      "id": "lookdev-library",
+      "path": "lookdev_manifest.v1.json",
+      "role": "150 LUT entries and 12 shader catalog entries"
+    },
+    {
+      "id": "pipeline-contract",
+      "path": "noi_pipeline_contract.v1.json",
+      "role": "Approved processing and pipeline boundaries"
+    },
+    {
+      "id": "feature-catalog",
+      "path": "feature_catalog.v1.json",
+      "role": "Feature capability inventory"
+    },
+    {
+      "id": "studio-fabric",
+      "path": "studio_fabric_contract.v1.json",
+      "role": "Cross-project adapter ownership and privacy boundary"
+    }
+  ],
+  "security": {
+    "mod_archive_must_contain_only_root_manifest": true,
+    "reject_path_traversal": true,
+    "reject_symlinks_and_binaries": true,
+    "imported_mods_are_data_only": true,
+    "do_not_execute_scripts_or_network_actions_from_imports": true,
+    "unavailable_capabilities_remain_conditional": true
+  }
+}
