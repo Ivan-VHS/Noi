@@ -9,6 +9,7 @@
 **Design reference / direction:**
 **UI tests and CI evidence:**
 **Running application screenshot:** attach the real running screen/state, not only a mockup.
+**Independent reviewer:** UI changes require an APPROVED review on the current PR head.
 
 <!-- DESIGN_REVIEW_CHECKLIST:START -->
 - [ ] **DR-01 Contrast and semantic color** reviewed.
@@ -20,3 +21,5 @@
 - [ ] **DR-07 Responsive layout and performance** reviewed.
 - [ ] **DR-08 Evidence, privacy and trust** reviewed.
 <!-- DESIGN_REVIEW_CHECKLIST:END -->
+
+See [DESIGN_REVIEW.md](../DESIGN_REVIEW.md) and [UI_NON_REGRESSION_POLICY_V1.md](../docs/UI_NON_REGRESSION_POLICY_V1.md).
