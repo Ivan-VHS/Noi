@@ -9,7 +9,7 @@
 **Design reference / direction:**
 **UI tests and CI evidence:**
 **Running application screenshot:** attach the real running screen/state, not only a mockup.
-**Independent reviewer:** UI changes require an APPROVED review on the current PR head.
+**Independent human reviewer:** an APPROVED review from someone other than the author is required on the current PR head.
 
 <!-- DESIGN_REVIEW_CHECKLIST:START -->
 - [ ] **DR-01 Contrast and semantic color** reviewed.
