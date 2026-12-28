@@ -1,5 +1,9 @@
 # Noi 1.5.2 — CineCore Compact
 
+[Українська](README.uk.md) · [English (US)](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
+
+**Product roadmap:** [Current capabilities, architecture boundaries and staged roadmap](docs/ROADMAP.md).
+
 **Noi** is an offline-first desktop video player built around FFplay / FFmpeg. This release repairs the playback layout and condenses navigation without removing specialist functions.
 
 ## Compact, full-bleed interface
@@ -18,7 +22,7 @@ Live media playback was also captured from an embedded FFplay session (the times
 
 ![Noi 1.5.2 — live playback](docs/screenshots/Noi-1.5.2-live-playback.png)
 
-See [`docs/COMPACT-CINECORE-UI.md`](docs/COMPACT-CINECORE-UI.md) for the layout map and the full feature-to-workspace matrix. The 50-point input/interaction recommendations are tracked in [`docs/INTERACTION-PACT.md`](docs/INTERACTION-PACT.md); rules that require a GPU compositor, native accessibility bridge or specialized hardware are explicitly marked rather than represented as completed.
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the consolidated roadmap and capability-status rules. See [`docs/COMPACT-CINECORE-UI.md`](docs/COMPACT-CINECORE-UI.md) for the layout map and the full feature-to-workspace matrix. The 50-point input/interaction recommendations are tracked in [`docs/INTERACTION-PACT.md`](docs/INTERACTION-PACT.md); rules that require a GPU compositor, native accessibility bridge or specialized hardware are explicitly marked rather than represented as completed.
 
 ### All player functions remain available
 
@@ -74,7 +78,11 @@ The active desktop shell remains Tk/ttk with custom native Canvas controls; the 
 
 ```powershell
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe scripts/generate_looks.py
+.\.venv\Scripts\python.exe scripts/generate_mods.py
+.\.venv\Scripts\python.exe scripts/prepare_assets.py
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
 .\.venv\Scripts\python.exe -m noi
 ```
 
@@ -83,7 +91,11 @@ py -3 -m venv .venv
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -e .
+python -m pip install --upgrade pip
+python scripts/generate_looks.py
+python scripts/generate_mods.py
+python scripts/prepare_assets.py
+python -m pip install -e ".[test]"
 python -m noi
 ```
 
