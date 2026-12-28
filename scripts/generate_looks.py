@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from noi.lookdev import LUT_CATEGORIES, LUT_ROOT, SHADER_NAMES, SHADER_ROOT, lut_path  # noqa: E402
+sys.path.insert(0, str(ROOT))
+from lookdev import LUT_CATEGORIES, LUT_ROOT, SHADER_NAMES, SHADER_ROOT, lut_path  # noqa: E402
 
 SIZE = 17
 
@@ -284,6 +284,7 @@ vec4 hook() {
 }
 ''',
 }
+
 
 
 def generate() -> dict[str, object]:
