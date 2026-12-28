@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import copy
 import json
 import logging
+import math
 import os
 from pathlib import Path
 from typing import Any
@@ -64,12 +66,11 @@ class Settings:
         "last_file": "",
         "last_position": 0.0,
         "window_geometry": "1440x900",
-        # UI preferences are versioned and migrated without discarding user layouts.
         "ui_config_version": 4,
         "frame_counter_enabled": False,
         "auto_hide_ui": True,
-        "reduced_motion": None,  # None means follow the operating system.
-        "high_contrast": None,   # None means follow the operating system.
+        "reduced_motion": None,
+        "high_contrast": None,
         "pixel_shift_enabled": True,
         "recent_tools": [],
         "workspace_presets": {},
@@ -78,34 +79,61 @@ class Settings:
 
     def __init__(self, path: Path | None = None) -> None:
         self.path = path or (config_dir() / "settings.json")
-        self.data = dict(self.DEFAULTS)
+        self.data = copy.deepcopy(self.DEFAULTS)
         self.load()
+
+    @classmethod
+    def _valid_value(cls, key: str, value: Any) -> bool:
+        default = cls.DEFAULTS[key]
+        if default is None:
+            return value is None or type(value) is bool
+        if type(default) is bool:
+            return type(value) is bool
+        if type(default) is int:
+            return type(value) is int
+        if type(default) is float:
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                return False
+            try:
+                return math.isfinite(float(value))
+            except (OverflowError, ValueError):
+                return False
+        if isinstance(default, str):
+            return isinstance(value, str)
+        if isinstance(default, list):
+            return isinstance(value, list)
+        if isinstance(default, dict):
+            return isinstance(value, dict)
+        return isinstance(value, type(default))
 
     def load(self) -> None:
         try:
             if self.path.exists():
                 loaded = json.loads(self.path.read_text(encoding="utf-8"))
                 if isinstance(loaded, dict):
-                    self.data.update({k: v for k, v in loaded.items() if k in self.DEFAULTS})
-                    version = int(self.data.get("ui_config_version", 1) or 1)
+                    for key, value in loaded.items():
+                        if key in self.DEFAULTS and self._valid_value(key, value):
+                            self.data[key] = copy.deepcopy(value)
+
+                    version = self.data.get("ui_config_version", 1) or 1
+                    if type(version) is not int:
+                        version = 1
                     if version < 2:
-                        # Additive migration: preserve all existing settings and arrangement profiles.
                         self.data.setdefault("auto_hide_ui", True)
                         self.data.setdefault("reduced_motion", None)
                         self.data.setdefault("high_contrast", None)
                         self.data.setdefault("pixel_shift_enabled", True)
                         self.data["ui_config_version"] = 2
-                    if int(self.data.get("ui_config_version", 2) or 2) < 3:
-                        # Add recent command history and named workspace snapshots
-                        # without overwriting user-owned picture arrangements.
+                        version = 2
+                    if version < 3:
                         self.data.setdefault("recent_tools", [])
                         self.data.setdefault("workspace_presets", {})
                         self.data["ui_config_version"] = 3
-                    if int(self.data.get("ui_config_version", 3) or 3) < 4:
-                        # Add optional frame diagnostics without changing the default minimal OSD.
+                        version = 3
+                    if version < 4:
                         self.data.setdefault("frame_counter_enabled", False)
                         self.data["ui_config_version"] = 4
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, json.JSONDecodeError, TypeError, ValueError, OverflowError) as exc:
             logging.getLogger(__name__).warning("Could not load settings: %s", exc)
 
     def save(self) -> None:

@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from noi.lookdev import LUT_CATEGORIES, LUT_ROOT, SHADER_NAMES, SHADER_ROOT, lut_path  # noqa: E402
+sys.path.insert(0, str(ROOT))
+from lookdev import LUT_CATEGORIES, LUT_ROOT, SHADER_NAMES, SHADER_ROOT, lut_path  # noqa: E402
 
 SIZE = 17
 
@@ -286,13 +286,69 @@ vec4 hook() {
 }
 
 
+
+FOCUS_SHADERS: dict[str, str] = {
+    "noi_focus_peaking.glsl": r'''//!HOOK SCALED
+//!BIND HOOKED
+//!DESC Noi Focus Peaking — balanced edge overlay
+vec4 hook() {
+    vec2 p = HOOKED_pos;
+    vec2 px = HOOKED_pt;
+    vec4 source = HOOKED_tex(p);
+    float left = dot(HOOKED_tex(p - vec2(px.x, 0.0)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float right = dot(HOOKED_tex(p + vec2(px.x, 0.0)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float up = dot(HOOKED_tex(p - vec2(0.0, px.y)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float down = dot(HOOKED_tex(p + vec2(0.0, px.y)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float edge = length(vec2(right - left, down - up));
+    float mask = smoothstep(0.075, 0.22, edge);
+    vec3 peak = vec3(1.0, 0.82, 0.12);
+    return vec4(mix(source.rgb, peak, mask * 0.62), source.a);
+}
+''',
+    "noi_focus_peaking_soft.glsl": r'''//!HOOK SCALED
+//!BIND HOOKED
+//!DESC Noi Focus Peaking Soft — restrained edge overlay
+vec4 hook() {
+    vec2 p = HOOKED_pos;
+    vec2 px = HOOKED_pt;
+    vec4 source = HOOKED_tex(p);
+    float left = dot(HOOKED_tex(p - vec2(px.x, 0.0)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float right = dot(HOOKED_tex(p + vec2(px.x, 0.0)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float up = dot(HOOKED_tex(p - vec2(0.0, px.y)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float down = dot(HOOKED_tex(p + vec2(0.0, px.y)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float edge = length(vec2(right - left, down - up));
+    float mask = smoothstep(0.11, 0.30, edge);
+    vec3 peak = vec3(0.20, 0.92, 0.76);
+    return vec4(mix(source.rgb, peak, mask * 0.40), source.a);
+}
+''',
+    "noi_focus_peaking_strong.glsl": r'''//!HOOK SCALED
+//!BIND HOOKED
+//!DESC Noi Focus Peaking Strong — high-visibility edge overlay
+vec4 hook() {
+    vec2 p = HOOKED_pos;
+    vec2 px = HOOKED_pt;
+    vec4 source = HOOKED_tex(p);
+    float left = dot(HOOKED_tex(p - vec2(px.x, 0.0)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float right = dot(HOOKED_tex(p + vec2(px.x, 0.0)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float up = dot(HOOKED_tex(p - vec2(0.0, px.y)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float down = dot(HOOKED_tex(p + vec2(0.0, px.y)).rgb, vec3(0.2126, 0.7152, 0.0722));
+    float edge = length(vec2(right - left, down - up));
+    float mask = smoothstep(0.035, 0.12, edge);
+    vec3 peak = vec3(1.0, 0.30, 0.08);
+    return vec4(mix(source.rgb, peak, mask * 0.82), source.a);
+}
+''',
+}
+
+
 def generate() -> dict[str, object]:
     generated = []
     for category, names in LUT_CATEGORIES.items():
         for index, name in enumerate(names):
             generated.append({"category": category, "name": name, "path": str(write_cube(category, name, index).relative_to(ROOT))})
     SHADER_ROOT.mkdir(parents=True, exist_ok=True)
-    for filename, content in SHADERS.items():
+    for filename, content in {**SHADERS, **FOCUS_SHADERS}.items():
         (SHADER_ROOT / filename).write_text(content, encoding="utf-8", newline="\n")
     manifest = {
         "schema": "noi.lookdev-library.v1",
