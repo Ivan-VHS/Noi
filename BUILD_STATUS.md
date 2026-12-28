@@ -13,6 +13,7 @@ Run these commands from a fresh checkout before testing or packaging:
 ```sh
 python scripts/generate_looks.py
 python scripts/generate_mods.py
+python scripts/prepare_assets.py
 python -m pip install -e ".[test]"
 python -m pytest -q
 python scripts/verify_ui_contract.py

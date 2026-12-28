@@ -31,7 +31,22 @@ package-dir = {noi = "."}
 include-package-data = true
 
 [tool.setuptools.package-data]
-noi = ["assets/*.json", "assets/*.png", "assets/*.md", "assets/LICENSE", "assets/luts/*/*.cube", "assets/shaders/*.glsl", "assets/mods/*.noi-mod", "assets/reaper/*.rpr"]
+noi = [
+  "LICENSE",
+  "THIRD_PARTY_NOTICES.md",
+  "color-covenant-2026.v1.json",
+  "interaction-pact-2026.v1.json",
+  "reaper/*.rpr",
+  "assets/*.json",
+  "assets/*.png",
+  "assets/*.svg",
+  "assets/*.md",
+  "assets/LICENSE",
+  "assets/luts/*/*.cube",
+  "assets/shaders/*.glsl",
+  "assets/mods/*.noi-mod",
+  "assets/reaper/*.rpr",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

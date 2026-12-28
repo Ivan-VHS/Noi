@@ -34,6 +34,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Build dependency installation failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'LUT and shader asset generation failed.' }
 & $Py (Join-Path $Root 'scripts/generate_mods.py')
 if ($LASTEXITCODE -ne 0) { throw 'Mod asset generation failed.' }
+& $Py (Join-Path $Root 'scripts/prepare_assets.py')
+if ($LASTEXITCODE -ne 0) { throw 'Runtime asset preparation failed.' }
 & $Py -m pip install --no-deps --no-build-isolation .
 if ($LASTEXITCODE -ne 0) { throw 'Noi package installation failed.' }
 
