@@ -72,6 +72,10 @@ ctest --test-dir build/native --output-on-failure
 
 The active desktop shell remains Tk/ttk with custom native Canvas controls; the C++20 helper library is not misrepresented as a complete GUI port.
 
+## One application entry point
+
+The installed `noi` command and `python -m noi` both enter through `noi.application:main`. That single application routes normal startup to the desktop shell and the documented diagnostic/report flags to the same application runtime; playback, image, look, lens, motion and tools remain internal workspaces, not separate programs.
+
 ## Run from source
 
 ### Windows

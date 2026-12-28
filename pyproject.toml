@@ -23,7 +23,7 @@ dependencies = ["Pillow>=10.4"]
 test = ["pytest>=8.0"]
 
 [project.scripts]
-noi = "noi.app:main"
+noi = "noi.application:main"
 
 [tool.setuptools]
 packages = ["noi"]
