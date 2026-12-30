@@ -91,6 +91,7 @@ jobs:
               "noi/assets/shaders/noi_focus_peaking_strong.glsl",
               "noi/assets/reaper/noi_visual_interaction.rpr",
               "noi/reaper/noi_optics.rpr",
+              "noi/reaper/noi_quality_ledger.rpr",
               "noi/color-covenant-2026.v1.json",
               "noi/interaction-pact-2026.v1.json",
               "noi/LICENSE",
@@ -100,6 +101,36 @@ jobs:
           assert not missing, f"Wheel is missing required files: {sorted(missing)}"
           assert sum(name.endswith(".cube") for name in names) == 150
           assert sum(name.endswith(".noi-mod") for name in names) == 33
+
+  reaper-contract:
+    name: Reaper quality-ledger source contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Reaper SHA-1 object format
+        run: git config --global --unset init.defaultObjectFormat || true
+      - name: Checkout Noi
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - name: Checkout pinned Reaper runtime
+        uses: actions/checkout@v4
+        with:
+          repository: Ivan-VHS/Reaper
+          ref: 2cd372bf6b677d582015adff757887cf8c6f0116
+          path: Reaper
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned Reaper runtime
+        run: python -m pip install -e ./Reaper
+      - name: Check perceptual-ledger Reaper modules
+        run: |
+          python -m reaper --check reaper/noi_quality_ledger.rpr
+          python -m reaper --check reaper/noi_pipeline.rpr
+          python -m reaper --check tests/quality_ledger.rpr
 
   native:
     name: Native C++20 core
