@@ -1,4 +1,4 @@
-# Bounded frame scheduler and latency-budget contract.
+# Bounded frame scheduler and exact frame-deadline contract.
 
 export craft resolve_scheduler_plan(media, host) {
     when media["has_video"] != true {
@@ -18,7 +18,8 @@ export craft resolve_scheduler_plan(media, host) {
 
     yield ["READY", {
         "schema": "noi.scheduler-plan.v2",
-        "frame_budget_ns": (1000000000 * media["fps_den"]) / media["fps_num"],
+        "frame_budget_ns_numerator": 1000000000 * media["fps_den"],
+        "frame_budget_ns_denominator": media["fps_num"],
         "decode_queue_depth": queue_depth,
         "render_queue_depth": queue_depth,
         "deadline_clock": "monotonic",
