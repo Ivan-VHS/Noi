@@ -14,8 +14,12 @@
     "display_referred_3d_lut",
     "ffmpeg_native_spatial_scaling",
     "ffmpeg_focus_peaking_overlay",
+    "glsl_library_assets_not_executed_by_ffplay",
     "display_color_management",
-    "presentation_and_telemetry"
+    "presentation_and_telemetry",
+    "perceptual_ledger_reconciliation",
+    "automatic_quality_gap_work_orders",
+    "verified_delivery_gate"
   ],
   "allowed_mod_steps": [
     "eq",
@@ -49,6 +53,50 @@
     "preferred_framebuffer": null,
     "target_colorspace_hint": "auto"
   },
+  "quality_ledger": {
+    "schema": "human.perceptual-ledger.v1",
+    "source_module": "reaper/noi_quality_ledger.rpr",
+    "purpose": "non-financial accounting of visual quantity, cadence, playback integrity and perceptual quality",
+    "quantities": [
+      "frame_count",
+      "fps_rational",
+      "width",
+      "height",
+      "bit_depth",
+      "missing_frames",
+      "duplicate_frames"
+    ],
+    "quality": [
+      "detail_score",
+      "temporal_score",
+      "color_score",
+      "noise_score",
+      "flicker_score",
+      "compression_artifact_score",
+      "cadence_jitter_ms"
+    ],
+    "optional_dimensions": [
+      "audio_sync_error_ms",
+      "deinterlace_artifact_score",
+      "custom_metrics"
+    ],
+    "automation": {
+      "derived_output_only": true,
+      "source_immutable": true,
+      "automatic_repair_approval": true,
+      "maximum_repair_passes": 3,
+      "stop_on_quality_regression": true,
+      "network_default": false
+    },
+    "evidence_states": [
+      "targeted",
+      "planned",
+      "processed",
+      "measured",
+      "verified",
+      "accepted"
+    ]
+  },
   "quality_gates": [
     "media_opens",
     "filter_chain_accepted",
@@ -59,10 +107,14 @@
     "all_ecosystem_adapters_registered",
     "review_markers_are_local_only",
     "ffmpeg_focus_peaking_filter_is_valid",
-    "glsl_assets_are_not_claimed_active"
+    "glsl_assets_are_not_claimed_active",
+    "perceptual_ledger_has_no_unresolved_quantity_gaps",
+    "perceptual_ledger_has_no_unresolved_quality_gaps",
+    "render_evidence_is_verified_before_acceptance"
   ],
   "source_modules": [
     "reaper/noi_pipeline.rpr",
+    "reaper/noi_quality_ledger.rpr",
     "reaper/noi_cinecore_engine.rpr",
     "reaper/noi_visual_lab.rpr",
     "reaper/noi_motion_review.rpr",
@@ -140,6 +192,11 @@
       "id": "studio_control",
       "owner": "Pytyliki",
       "module": "reaper/noi_studio_control.rpr"
+    },
+    {
+      "id": "perceptual_ledger",
+      "owner": "Reaper",
+      "module": "reaper/noi_quality_ledger.rpr"
     }
   ]
 }
