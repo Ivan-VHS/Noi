@@ -30,6 +30,8 @@ python -m pip install -e ".[test]"
 python -m noi
 ~~~
 
+The native **Command Deck** is available with **Ctrl+K**. It searches the same application actions and local catalogs used by the Player, Look, Lens, Motion, A/V, Mods, Review and System workspaces; no browser or network service is required.
+
 ## Verify the installation
 ~~~bash
 python -m pytest -q
