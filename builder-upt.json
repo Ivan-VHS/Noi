@@ -1,0 +1,42 @@
+{
+  "schema": "builder-upt.project.v1",
+  "project_id": "noi",
+  "name": "Noi",
+  "version": "development",
+  "description": "Builder-UPT plan for the offline-first Noi media player and look-development workstation. Partial until executed with the supported Python and FFmpeg desktop dependencies.",
+  "targets": [
+    {
+      "target_id": "desktop-workstation",
+      "maturity": "partial",
+      "steps": [
+        {
+          "step_id": "compile-check",
+          "dependencies": [],
+          "toolchain": "python",
+          "argv": [
+            "python",
+            "-m",
+            "compileall",
+            "-q",
+            "."
+          ],
+          "timeout_seconds": 900
+        },
+        {
+          "step_id": "tests",
+          "dependencies": [
+            "compile-check"
+          ],
+          "toolchain": "python",
+          "argv": [
+            "python",
+            "-m",
+            "pytest",
+            "-q"
+          ],
+          "timeout_seconds": 1800
+        }
+      ]
+    }
+  ]
+}
