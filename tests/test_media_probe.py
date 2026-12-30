@@ -1,7 +1,7 @@
 import json
 from types import SimpleNamespace
 
-from noi.media_probe import MediaInfo, probe_media, recommend_scaler
+from noi.media_probe import MediaInfo, _ratio, probe_media, recommend_scaler
 
 
 def test_probe_reads_codec_color_and_scan_type(monkeypatch, tmp_path):
@@ -49,3 +49,57 @@ def test_probe_uses_sample_aspect_for_anamorphic_display(monkeypatch, tmp_path):
     monkeypatch.setattr("noi.media_probe.subprocess.run", lambda *a, **k: SimpleNamespace(returncode=0, stdout=json.dumps(payload)))
     info = probe_media(str(tmp_path / "anamorphic.mpg"))
     assert info.display_aspect == 4 / 3
+
+
+
+def test_ratio_rejects_non_finite_and_non_positive_values():
+    for value in ("nan/1", "inf/1", "1/inf", "1/0", "0/24", "-1/24", "bad"):
+        assert _ratio(value) is None
+
+
+def test_probe_tolerates_malformed_ffprobe_metadata(monkeypatch, tmp_path):
+    payload = {
+        "format": [],
+        "streams": [
+            None,
+            "not-a-stream",
+            {
+                "codec_type": "video",
+                "codec_name": None,
+                "width": "wide",
+                "height": 0,
+                "avg_frame_rate": "nan/1",
+                "r_frame_rate": "0/0",
+                "display_aspect_ratio": "0/0",
+                "field_order": "unknown",
+                "color_transfer": "unknown",
+            },
+        ],
+    }
+    monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
+    monkeypatch.setattr(
+        "noi.media_probe.subprocess.run",
+        lambda *args, **kwargs: SimpleNamespace(returncode=0, stdout=json.dumps(payload)),
+    )
+
+    info = probe_media(str(tmp_path / "malformed.mkv"))
+
+    assert info.container == "—"
+    assert info.video_codec == "—"
+    assert info.resolution == "—"
+    assert info.fps == "—"
+    assert info.display_aspect is None
+    assert info.interlaced is False
+    assert info.hdr is False
+
+
+def test_probe_rejects_non_object_root_payload(monkeypatch, tmp_path):
+    monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
+    monkeypatch.setattr(
+        "noi.media_probe.subprocess.run",
+        lambda *args, **kwargs: SimpleNamespace(returncode=0, stdout="[]"),
+    )
+
+    info = probe_media(str(tmp_path / "unexpected.json"))
+
+    assert info == MediaInfo(path=str(tmp_path / "unexpected.json"))

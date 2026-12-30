@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -25,19 +26,49 @@ class MediaInfo:
     display_aspect: float | None = None
 
 
-def _ratio(value: str | None) -> float | None:
-    if not value or value in {"0/0", "0:0", "N/A"}:
+def _ratio(value: Any) -> float | None:
+    """Parse a positive finite aspect/frame-rate ratio from ffprobe metadata."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    if not text or text in {"0/0", "0:0", "N/A"}:
         return None
     try:
-        separator = "/" if "/" in value else ":"
-        numerator, denominator = value.split(separator, 1)
-        return float(numerator) / float(denominator) if float(denominator) else None
-    except (ValueError, ZeroDivisionError):
+        separator = "/" if "/" in text else ":"
+        numerator_text, denominator_text = text.split(separator, 1)
+        numerator = float(numerator_text)
+        denominator = float(denominator_text)
+        if not math.isfinite(numerator) or not math.isfinite(denominator):
+            return None
+        if numerator <= 0.0 or denominator <= 0.0:
+            return None
+        ratio = numerator / denominator
+        return ratio if math.isfinite(ratio) and ratio > 0.0 else None
+    except (ValueError, ZeroDivisionError, OverflowError):
         return None
+
+
+def _positive_int(value: Any) -> int | None:
+    """Accept only finite, positive integral ffprobe metadata."""
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        if isinstance(value, str) and not value.strip().isdigit():
+            return None
+        if isinstance(value, float) and (not math.isfinite(value) or not value.is_integer()):
+            return None
+        number = int(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return number if number > 0 else None
+
+
+def _metadata_text(value: Any) -> str:
+    return value.strip() if isinstance(value, str) and value.strip() else "—"
 
 
 def probe_media(path: str, timeout: float = 8.0) -> MediaInfo:
-    """Read local stream metadata with ffprobe. Never decodes or modifies the file."""
+    """Read local stream metadata with ffprobe; malformed metadata fails closed."""
     executable = shutil.which("ffprobe")
     if not executable or path.startswith(("http://", "https://", "rtsp://", "rtmp://")):
         return MediaInfo(path=path)
@@ -48,44 +79,63 @@ def probe_media(path: str, timeout: float = 8.0) -> MediaInfo:
         result = subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
         if result.returncode != 0:
             return MediaInfo(path=path)
-        payload: Any = json.loads(result.stdout)
-    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
+        payload: Any = json.loads(result.stdout or "{}")
+    except (OSError, subprocess.SubprocessError, TypeError, ValueError, json.JSONDecodeError):
         return MediaInfo(path=path)
-    streams = payload.get("streams", []) if isinstance(payload, dict) else []
-    video = next((item for item in streams if item.get("codec_type") == "video"), {})
-    fmt = payload.get("format", {}) if isinstance(payload, dict) else {}
-    if not video:
-        return MediaInfo(path=path, container=str(fmt.get("format_name", "—")))
-    width, height = video.get("width"), video.get("height")
-    pix_fmt = str(video.get("pix_fmt", "—"))
-    depth = video.get("bits_per_raw_sample") or video.get("bits_per_sample")
-    if not depth:
+
+    if not isinstance(payload, dict):
+        return MediaInfo(path=path)
+    raw_format = payload.get("format")
+    fmt = raw_format if isinstance(raw_format, dict) else {}
+    raw_streams = payload.get("streams")
+    streams = [stream for stream in raw_streams if isinstance(stream, dict)] if isinstance(raw_streams, list) else []
+    video = next((stream for stream in streams if stream.get("codec_type") == "video"), None)
+    container = _metadata_text(fmt.get("format_name"))
+    if video is None:
+        return MediaInfo(path=path, container=container)
+
+    width = _positive_int(video.get("width"))
+    height = _positive_int(video.get("height"))
+    pix_fmt = _metadata_text(video.get("pix_fmt"))
+    depth = _positive_int(video.get("bits_per_raw_sample")) or _positive_int(video.get("bits_per_sample"))
+    if depth is None:
         depth = 10 if any(token in pix_fmt for token in ("10", "p010", "p210")) else 12 if "12" in pix_fmt else 8
+
     fps = _ratio(video.get("avg_frame_rate")) or _ratio(video.get("r_frame_rate"))
     display_aspect = _ratio(video.get("display_aspect_ratio"))
-    if display_aspect is None and width and height:
+    if display_aspect is None and width is not None and height is not None:
         sample_aspect = _ratio(video.get("sample_aspect_ratio")) or 1.0
         display_aspect = (float(width) / float(height)) * sample_aspect
-    color_parts = [video.get("color_primaries"), video.get("color_transfer"), video.get("color_space")]
-    color = " / ".join(str(item) for item in color_parts if item and item != "unknown") or "Unspecified"
-    transfer = str(video.get("color_transfer", "")).lower()
-    primaries = str(video.get("color_primaries", "")).lower()
+
+    color_parts = [
+        value for value in (
+            video.get("color_primaries"),
+            video.get("color_transfer"),
+            video.get("color_space"),
+        )
+        if isinstance(value, str) and value and value.lower() not in {"unknown", "unspecified"}
+    ]
+    color = " / ".join(color_parts) or "Unspecified"
+    transfer = _metadata_text(video.get("color_transfer")).lower()
+    primaries = _metadata_text(video.get("color_primaries")).lower()
     hdr = transfer in {"smpte2084", "arib-std-b67"} or primaries == "bt2020"
-    field_order = str(video.get("field_order", "progressive")).lower()
-    bitrate = fmt.get("bit_rate") or video.get("bit_rate")
+    field_order = _metadata_text(video.get("field_order")).lower()
+    interlaced = field_order in {"tt", "bb", "tb", "bt"}
+    bitrate = _positive_int(fmt.get("bit_rate")) or _positive_int(video.get("bit_rate"))
+
     return MediaInfo(
         path=path,
-        container=str(fmt.get("format_name", "—")),
-        video_codec=str(video.get("codec_name", "—")),
-        profile=str(video.get("profile", "—")),
-        resolution=f"{width} × {height}" if width and height else "—",
-        fps=f"{fps:.3f}" if fps else "—",
+        container=container,
+        video_codec=_metadata_text(video.get("codec_name")),
+        profile=_metadata_text(video.get("profile")),
+        resolution=f"{width} × {height}" if width is not None and height is not None else "—",
+        fps=f"{fps:.3f}" if fps is not None else "—",
         pixel_format=pix_fmt,
-        bit_depth=f"{depth}-bit" if depth else "—",
+        bit_depth=f"{depth}-bit",
         color=color,
         hdr=hdr,
-        interlaced=field_order not in {"progressive", "unknown"},
-        bitrate=f"{int(bitrate) / 1_000_000:.2f} Mb/s" if str(bitrate).isdigit() else "—",
+        interlaced=interlaced,
+        bitrate=f"{bitrate / 1_000_000:.2f} Mb/s" if bitrate is not None else "—",
         display_aspect=display_aspect,
     )
 
