@@ -17,10 +17,18 @@ jobs:
     name: design-review-gate
     runs-on: ubuntu-latest
     steps:
-      - name: Check out pull request
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      - name: Checkout exact pull request commit
+        env:
+          SOURCE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet --object-format=sha256
+          git remote add origin "https://github.com/${SOURCE_REPOSITORY}.git"
+          git fetch --quiet --no-tags --depth=1 origin "${EXPECTED_SHA}"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
 
       - name: Self-test review-gate logic
         run: python3 .github/scripts/design_review_gate.py --self-test
