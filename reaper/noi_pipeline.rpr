@@ -11,6 +11,7 @@ import "noi_quality_ledger.rpr" as quality_ledger
 # Four unified functional surfaces. The companion Python adapter executes
 # the same versioned contracts and reports unsupported host features honestly.
 import "noi_cinecore_engine.rpr" as cinecore
+import "noi_noir_rendering.rpr" as noir_render
 import "noi_visual_lab.rpr" as visual_lab
 import "noi_motion_review.rpr" as motion_review
 import "noi_studio_control.rpr" as studio_control
@@ -53,6 +54,8 @@ export craft build_playback_plan(media, preferences, host) {
     make focus_result := focus["resolve_focus"](preferences["focus_mode"], media)
     make mod_result := mods["resolve_mod"](preferences["active_mod_id"])
     make scale_result := dind["resolve_scale_plan"](media, preferences, host)
+    make noir_result := noir_render["noi_noir_render_contract"](media, preferences, host)
+    when noir_result[0] != "OK" { yield ["BLOCKED", noir_result] }
     vary deinterlace := "off"
     when media["interlaced"] == true {
         change deinterlace := preferences["deinterlace_profile"]
@@ -68,6 +71,7 @@ export craft build_playback_plan(media, preferences, host) {
         "focus": focus_result,
         "mod": mod_result,
         "scale": scale_result,
+        "noir_render": noir_result[1],
         "color": color_contract(),
         "quality_ledger": quality_ledger["noi_ledger_contract"](),
         "ecosystem": ecosystem["integration_contract"](),
@@ -96,6 +100,7 @@ export craft build_unified_studio_plan(media, preferences, host, adapter_states)
         visual_lab["visual_lab_function"](media, preferences, host),
         motion_review["motion_review_function"](media, preferences),
         studio_control["studio_control_function"](host, adapter_states),
+        noir_render["noi_noir_render_contract"](media, preferences, host),
         quality_ledger["noi_ledger_contract"]()
     ]
 }
