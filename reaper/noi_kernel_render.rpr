@@ -1,14 +1,14 @@
 # Render and post-processing capability negotiation.
-# GPU, HDR, shader and neural capabilities are not enabled without host evidence.
+# A device being present is not the same as a qualified renderer/surface adapter.
 
 export craft resolve_render_plan(media, preferences, host) {
     vary renderer := "ffplay_sdl"
-    when host["vulkan_available"] == true {
+    when host["vulkan_available"] == true and host["vulkan_surface_ready"] == true and host["vulkan_renderer_ready"] == true {
         change renderer := "vulkan"
     }
 
     vary hdr_enabled := false
-    when preferences["hdr_enabled"] == true and host["hdr_output"] == true and host["hdr_metadata"] == true {
+    when preferences["hdr_enabled"] == true and host["hdr_output"] == true and host["hdr_metadata"] == true and host["hdr_renderer_ready"] == true {
         change hdr_enabled := true
     }
 
