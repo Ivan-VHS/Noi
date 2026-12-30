@@ -101,6 +101,7 @@ QualityDecision AdaptiveQualityPolicy::evaluate(std::optional<double> p95_gpu_ms
     }
 
     if (!p95_gpu_ms.has_value()) {
+        stable_frames_ = 0U;
         return {QualityAction::Hold, tier_, stable_frames_};
     }
 
