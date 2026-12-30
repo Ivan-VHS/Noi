@@ -4,7 +4,7 @@
 
 ## Start here
 
-- [Repository overview](../README.md) — product scope, six workspaces, requirements and first launch path.
+- [Repository overview](../README.md) — product scope, six workspaces, requirements and first launch path.\n- [Architecture](../ARCHITECTURE.md) — shared asset/timecode model, action registry and runtime boundaries.
 - [Documentation profile](DOCUMENTATION_PROFILE_V1.md) — Noi-specific requirements for self-contained media, UI and engineering pages.
 - [Build status](../BUILD_STATUS.md) — current build and implementation evidence.
 - [Windows build guide](../WINDOWS-BUILD-RU.md) — Windows-specific build notes.
