@@ -8,6 +8,11 @@ export craft validate_media_descriptor(media) {
     when media["has_video"] != true and media["has_audio"] != true {
         yield {"status": "BLOCKED", "code": "NOI-MEDIA-002", "reason": "no supported audio or video stream was found"}
     }
+
+    vary width := 0
+    vary height := 0
+    vary fps_num := 0
+    vary fps_den := 1
     when media["has_video"] == true {
         when kind(media["width"]) != "number" or kind(media["height"]) != "number" {
             yield {"status": "BLOCKED", "code": "NOI-MEDIA-003", "reason": "video dimensions are missing"}
@@ -21,7 +26,14 @@ export craft validate_media_descriptor(media) {
         when media["fps_num"] < 1 or media["fps_den"] < 1 or media["fps_num"] > 1000000 or media["fps_den"] > 1000 {
             yield {"status": "BLOCKED", "code": "NOI-MEDIA-006", "reason": "frame-rate rational is outside the supported range"}
         }
+        change width := media["width"]
+        change height := media["height"]
+        change fps_num := media["fps_num"]
+        change fps_den := media["fps_den"]
     }
+
+    vary sample_rate := 0
+    vary channels := 0
     when media["has_audio"] == true {
         when kind(media["sample_rate"]) != "number" or kind(media["channels"]) != "number" {
             yield {"status": "BLOCKED", "code": "NOI-MEDIA-007", "reason": "audio sample rate and channel count are missing"}
@@ -32,19 +44,22 @@ export craft validate_media_descriptor(media) {
         when media["channels"] < 1 or media["channels"] > 32 {
             yield {"status": "BLOCKED", "code": "NOI-MEDIA-009", "reason": "audio channel count is outside the supported range"}
         }
+        change sample_rate := media["sample_rate"]
+        change channels := media["channels"]
     }
+
     yield {
         "status": "READY",
         "schema": "noi.media-descriptor.v2",
         "clock_policy": "integer-rational-source-timestamps",
         "has_video": media["has_video"],
         "has_audio": media["has_audio"],
-        "width": media["width"],
-        "height": media["height"],
-        "fps_num": media["fps_num"],
-        "fps_den": media["fps_den"],
-        "sample_rate": media["sample_rate"],
-        "channels": media["channels"],
+        "width": width,
+        "height": height,
+        "fps_num": fps_num,
+        "fps_den": fps_den,
+        "sample_rate": sample_rate,
+        "channels": channels,
         "unknown_duration_is_allowed": true
     }
 }
