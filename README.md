@@ -123,3 +123,7 @@ The current GUI is not a completed C++23/Vulkan desktop renderer. The native C++
 
 ## Contributing and license
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [LICENSE](LICENSE).
+
+## Visual help and quick reference
+
+Open the [Visual Help Atlas](VISUAL_HELP_ATLAS.md) for a compact project overview, the relevant visual reference or screenshot, a workflow diagram, first steps, and troubleshooting links.
