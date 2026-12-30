@@ -10,7 +10,9 @@ SOURCE_ROOT = MODULE_ROOT if (MODULE_ROOT / "reaper").is_dir() else MODULE_ROOT.
 # In a source checkout, keep the human-authored root RPR modules authoritative.
 # In a wheel/PyInstaller build, fall back to the packaged asset copies.
 PROJECT_ROOT = SOURCE_ROOT if (SOURCE_ROOT / "reaper").is_dir() else (MODULE_ROOT / "assets")
-CONTRACT_PATH = MODULE_ROOT / "assets" / "noi_pipeline_contract.v1.json"
+SOURCE_CONTRACT_PATH = MODULE_ROOT / "noi_pipeline_contract.v1.json"
+PACKAGED_CONTRACT_PATH = MODULE_ROOT / "assets" / "noi_pipeline_contract.v1.json"
+CONTRACT_PATH = SOURCE_CONTRACT_PATH if SOURCE_CONTRACT_PATH.is_file() else PACKAGED_CONTRACT_PATH
 
 
 @lru_cache(maxsize=1)
