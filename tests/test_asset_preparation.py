@@ -26,3 +26,11 @@ def test_prepare_assets_copies_runtime_contracts_and_media(tmp_path):
     for filename in FOCUS_SHADERS:
         assert (tmp_path / "assets" / "shaders" / filename).is_file()
     assert (tmp_path / "assets" / "reaper" / "noi_visual_interaction.rpr").is_file()
+
+    package_assets = tmp_path / "src" / "noi" / "assets"
+    for filename in ROOT_ASSETS:
+        assert (package_assets / filename).read_bytes() == filename.encode("utf-8")
+    for filename in FOCUS_SHADERS:
+        assert (package_assets / "shaders" / filename).is_file()
+    assert (package_assets / "reaper" / "noi_visual_interaction.rpr").is_file()
+    assert len(list((package_assets / "mods").glob("*.noi-mod"))) == 33

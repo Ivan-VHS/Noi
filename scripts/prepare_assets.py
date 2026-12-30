@@ -65,6 +65,10 @@ def prepare_assets(root: Path = ROOT) -> dict[str, int]:
     if root == ROOT.resolve() and mod_count != 33:
         raise FileNotFoundError(f"Expected 33 generated .noi-mod packages in {mod_root}, found {mod_count}")
 
+    package_asset_root = root / "src" / "noi" / "assets"
+    package_asset_root.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(asset_root, package_asset_root, dirs_exist_ok=True)
+
     return {
         "root_resources": copied_root_files,
         "focus_shaders": len(FOCUS_SHADERS),
