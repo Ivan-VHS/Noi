@@ -20,8 +20,11 @@ make preferences := {
 }
 make host := {
     "vulkan_available": true,
+    "vulkan_surface_ready": true,
+    "vulkan_renderer_ready": true,
     "hdr_output": false,
     "hdr_metadata": false,
+    "hdr_renderer_ready": false,
     "spatial_scaler_ready": true,
     "neural_upscaler_ready": false,
     "shader_assets_present": true,
