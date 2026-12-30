@@ -24,7 +24,10 @@
     "ui_contract.py playback-state contract",
     "ui_tokens.json semantic token contract",
     "Noi media probe and filter contracts",
-    "VentuSample external audio-production boundary"
+    "VentuSample external audio-production boundary",
+    "Ivan-VHS/Reaper:docs/IVAN_VHS_STYLE_SYSTEM_V1.md",
+    "Ivan-VHS/Reaper:docs/IVHS_MODERN_EDITORIAL_2027.md",
+    "Ivan-VHS/DAK:IVAN_VHS_ENGINEERING_STANDARD.md"
   ],
   "owned_surfaces": [
     "Media library and queue",
