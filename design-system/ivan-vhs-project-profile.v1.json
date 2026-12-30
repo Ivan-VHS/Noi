@@ -15,10 +15,10 @@
     "Local color, look and lens resources"
   ],
   "visual_contract": {
-    "structure_dark": "#151414",
+    "structure_dark": "#0A0A0C",
     "editorial_light": "#F5F1EB",
     "signal_yellow": "#FFE600",
-    "product_accent": "#C38A67",
+    "product_accent": "#F7E5B7",
     "material": [
       "layered surfaces",
       "glass edge highlights",
@@ -50,7 +50,13 @@
         260,
         380
       ]
-    }
+    },
+    "default_appearance": "dark",
+    "rules": [
+      "Preserve the product's existing palette and default appearance as the canonical visual identity.",
+      "Signal yellow is a shared Ivan-VHS semantic and must not replace the product accent.",
+      "Never recolor measured, diagnostic, waveform, proof or game-state data as brand chrome."
+    ]
   },
   "product_focus": [
     "Reliable local playback and transport",
