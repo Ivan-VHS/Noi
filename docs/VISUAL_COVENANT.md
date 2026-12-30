@@ -46,3 +46,12 @@ The app respects `NOI_REDUCED_MOTION` and `NOI_HIGH_CONTRAST` environment overri
 ## Verification
 
 `python -m noi --verify-ui-contract` runs the machine-readable UI gate. `python -m noi --release-check` includes its result in the release receipt. The gate currently checks 22 implementation invariants and fails on missing layer ownership, interaction size, focus/keyboard behavior, state priority, seek snapping, perceptual volume or contrast regressions.
+
+
+## Maximalist art direction
+
+Maximalist visual art direction is mandatory for the application shell, player chrome, media artwork, empty states, documentation visuals and screenshots. The cinema-first composition must feel deliberately art-directed: layered surfaces, dimensional material treatment, expressive typography, rich but meaningful color, refined light, depth and context-specific visual detail.
+
+Do not use empty abstract shapes, primitive human vectors, line-only silhouettes, flat planes or generic gradients as substitutes for full subject matter. When a human, scene or object is shown, render its anatomy, pose, materials, environment, foreground/background separation and lighting with enough detail to communicate its actual meaning. Player controls and the timeline remain legible and fully operable; visual richness must not obscure playback state, timecode, focus or media content.
+
+The 44 px seek/transport interaction targets, existing layer ownership, native FFplay presentation boundary, truthful telemetry rules and reduced-motion behavior remain mandatory. Decorative scope artwork is never to be represented as live measured data. Prefer high-quality authored assets and bounded compositor effects over expensive runtime decoration. See [Maximalist Art Direction Standard](../design-system/MAXIMALIST_ART_DIRECTION_V1.md).
