@@ -9,752 +9,752 @@
     {
       "category": "Majestic",
       "name": "Crown",
-      "path": "assets/luts/majestic/01_crown.cube"
+      "path": "src/noi/assets/luts/majestic/01_crown.cube"
     },
     {
       "category": "Majestic",
       "name": "Regal",
-      "path": "assets/luts/majestic/02_regal.cube"
+      "path": "src/noi/assets/luts/majestic/02_regal.cube"
     },
     {
       "category": "Majestic",
       "name": "Monument",
-      "path": "assets/luts/majestic/03_monument.cube"
+      "path": "src/noi/assets/luts/majestic/03_monument.cube"
     },
     {
       "category": "Majestic",
       "name": "Titanium",
-      "path": "assets/luts/majestic/04_titanium.cube"
+      "path": "src/noi/assets/luts/majestic/04_titanium.cube"
     },
     {
       "category": "Majestic",
       "name": "Grand Hall",
-      "path": "assets/luts/majestic/05_grand_hall.cube"
+      "path": "src/noi/assets/luts/majestic/05_grand_hall.cube"
     },
     {
       "category": "Majestic",
       "name": "Silver Screen",
-      "path": "assets/luts/majestic/06_silver_screen.cube"
+      "path": "src/noi/assets/luts/majestic/06_silver_screen.cube"
     },
     {
       "category": "Majestic",
       "name": "Imperial Gold",
-      "path": "assets/luts/majestic/07_imperial_gold.cube"
+      "path": "src/noi/assets/luts/majestic/07_imperial_gold.cube"
     },
     {
       "category": "Majestic",
       "name": "Velvet",
-      "path": "assets/luts/majestic/08_velvet.cube"
+      "path": "src/noi/assets/luts/majestic/08_velvet.cube"
     },
     {
       "category": "Majestic",
       "name": "Majestic 65",
-      "path": "assets/luts/majestic/09_majestic_65.cube"
+      "path": "src/noi/assets/luts/majestic/09_majestic_65.cube"
     },
     {
       "category": "Majestic",
       "name": "Finale",
-      "path": "assets/luts/majestic/10_finale.cube"
+      "path": "src/noi/assets/luts/majestic/10_finale.cube"
     },
     {
       "category": "Emperor",
       "name": "Sovereign",
-      "path": "assets/luts/emperor/01_sovereign.cube"
+      "path": "src/noi/assets/luts/emperor/01_sovereign.cube"
     },
     {
       "category": "Emperor",
       "name": "Obsidian",
-      "path": "assets/luts/emperor/02_obsidian.cube"
+      "path": "src/noi/assets/luts/emperor/02_obsidian.cube"
     },
     {
       "category": "Emperor",
       "name": "Royal Blue",
-      "path": "assets/luts/emperor/03_royal_blue.cube"
+      "path": "src/noi/assets/luts/emperor/03_royal_blue.cube"
     },
     {
       "category": "Emperor",
       "name": "Amber Throne",
-      "path": "assets/luts/emperor/04_amber_throne.cube"
+      "path": "src/noi/assets/luts/emperor/04_amber_throne.cube"
     },
     {
       "category": "Emperor",
       "name": "Platinum",
-      "path": "assets/luts/emperor/05_platinum.cube"
+      "path": "src/noi/assets/luts/emperor/05_platinum.cube"
     },
     {
       "category": "Emperor",
       "name": "Deep Velvet",
-      "path": "assets/luts/emperor/06_deep_velvet.cube"
+      "path": "src/noi/assets/luts/emperor/06_deep_velvet.cube"
     },
     {
       "category": "Emperor",
       "name": "Dynasty",
-      "path": "assets/luts/emperor/07_dynasty.cube"
+      "path": "src/noi/assets/luts/emperor/07_dynasty.cube"
     },
     {
       "category": "Emperor",
       "name": "Cobalt",
-      "path": "assets/luts/emperor/08_cobalt.cube"
+      "path": "src/noi/assets/luts/emperor/08_cobalt.cube"
     },
     {
       "category": "Emperor",
       "name": "Gilded",
-      "path": "assets/luts/emperor/09_gilded.cube"
+      "path": "src/noi/assets/luts/emperor/09_gilded.cube"
     },
     {
       "category": "Emperor",
       "name": "Emperor Master",
-      "path": "assets/luts/emperor/10_emperor_master.cube"
+      "path": "src/noi/assets/luts/emperor/10_emperor_master.cube"
     },
     {
       "category": "Hit Maker",
       "name": "Chart Gold",
-      "path": "assets/luts/hit_maker/01_chart_gold.cube"
+      "path": "src/noi/assets/luts/hit_maker/01_chart_gold.cube"
     },
     {
       "category": "Hit Maker",
       "name": "Street Luxe",
-      "path": "assets/luts/hit_maker/02_street_luxe.cube"
+      "path": "src/noi/assets/luts/hit_maker/02_street_luxe.cube"
     },
     {
       "category": "Hit Maker",
       "name": "Chrome Flash",
-      "path": "assets/luts/hit_maker/03_chrome_flash.cube"
+      "path": "src/noi/assets/luts/hit_maker/03_chrome_flash.cube"
     },
     {
       "category": "Hit Maker",
       "name": "Night Drive",
-      "path": "assets/luts/hit_maker/04_night_drive.cube"
+      "path": "src/noi/assets/luts/hit_maker/04_night_drive.cube"
     },
     {
       "category": "Hit Maker",
       "name": "Video Classic",
-      "path": "assets/luts/hit_maker/05_video_classic.cube"
+      "path": "src/noi/assets/luts/hit_maker/05_video_classic.cube"
     },
     {
       "category": "Hit Maker",
       "name": "Neon Club",
-      "path": "assets/luts/hit_maker/06_neon_club.cube"
+      "path": "src/noi/assets/luts/hit_maker/06_neon_club.cube"
     },
     {
       "category": "Hit Maker",
       "name": "Heavyweight",
-      "path": "assets/luts/hit_maker/07_heavyweight.cube"
+      "path": "src/noi/assets/luts/hit_maker/07_heavyweight.cube"
     },
     {
       "category": "Hit Maker",
       "name": "Platinum Rush",
-      "path": "assets/luts/hit_maker/08_platinum_rush.cube"
+      "path": "src/noi/assets/luts/hit_maker/08_platinum_rush.cube"
     },
     {
       "category": "Hit Maker",
       "name": "Stage Light",
-      "path": "assets/luts/hit_maker/09_stage_light.cube"
+      "path": "src/noi/assets/luts/hit_maker/09_stage_light.cube"
     },
     {
       "category": "Hit Maker",
       "name": "Hit Maker Master",
-      "path": "assets/luts/hit_maker/10_hit_maker_master.cube"
+      "path": "src/noi/assets/luts/hit_maker/10_hit_maker_master.cube"
     },
     {
       "category": "IMAX Global",
       "name": "Large Format",
-      "path": "assets/luts/imax_global/01_large_format.cube"
+      "path": "src/noi/assets/luts/imax_global/01_large_format.cube"
     },
     {
       "category": "IMAX Global",
       "name": "Clean 70",
-      "path": "assets/luts/imax_global/02_clean_70.cube"
+      "path": "src/noi/assets/luts/imax_global/02_clean_70.cube"
     },
     {
       "category": "IMAX Global",
       "name": "Natural Detail",
-      "path": "assets/luts/imax_global/03_natural_detail.cube"
+      "path": "src/noi/assets/luts/imax_global/03_natural_detail.cube"
     },
     {
       "category": "IMAX Global",
       "name": "Deep Field",
-      "path": "assets/luts/imax_global/04_deep_field.cube"
+      "path": "src/noi/assets/luts/imax_global/04_deep_field.cube"
     },
     {
       "category": "IMAX Global",
       "name": "Wide Gamut",
-      "path": "assets/luts/imax_global/05_wide_gamut.cube"
+      "path": "src/noi/assets/luts/imax_global/05_wide_gamut.cube"
     },
     {
       "category": "IMAX Global",
       "name": "Bright Screen",
-      "path": "assets/luts/imax_global/06_bright_screen.cube"
+      "path": "src/noi/assets/luts/imax_global/06_bright_screen.cube"
     },
     {
       "category": "IMAX Global",
       "name": "Epic Contrast",
-      "path": "assets/luts/imax_global/07_epic_contrast.cube"
+      "path": "src/noi/assets/luts/imax_global/07_epic_contrast.cube"
     },
     {
       "category": "IMAX Global",
       "name": "Neutral Print",
-      "path": "assets/luts/imax_global/08_neutral_print.cube"
+      "path": "src/noi/assets/luts/imax_global/08_neutral_print.cube"
     },
     {
       "category": "IMAX Global",
       "name": "Monumental",
-      "path": "assets/luts/imax_global/09_monumental.cube"
+      "path": "src/noi/assets/luts/imax_global/09_monumental.cube"
     },
     {
       "category": "IMAX Global",
       "name": "IMAX Reference",
-      "path": "assets/luts/imax_global/10_imax_reference.cube"
+      "path": "src/noi/assets/luts/imax_global/10_imax_reference.cube"
     },
     {
       "category": "Paramount",
       "name": "Studio 01",
-      "path": "assets/luts/paramount/01_studio_01.cube"
+      "path": "src/noi/assets/luts/paramount/01_studio_01.cube"
     },
     {
       "category": "Paramount",
       "name": "Studio 02",
-      "path": "assets/luts/paramount/02_studio_02.cube"
+      "path": "src/noi/assets/luts/paramount/02_studio_02.cube"
     },
     {
       "category": "Paramount",
       "name": "Feature Film",
-      "path": "assets/luts/paramount/03_feature_film.cube"
+      "path": "src/noi/assets/luts/paramount/03_feature_film.cube"
     },
     {
       "category": "Paramount",
       "name": "Prestige",
-      "path": "assets/luts/paramount/04_prestige.cube"
+      "path": "src/noi/assets/luts/paramount/04_prestige.cube"
     },
     {
       "category": "Paramount",
       "name": "Blue Hour",
-      "path": "assets/luts/paramount/05_blue_hour.cube"
+      "path": "src/noi/assets/luts/paramount/05_blue_hour.cube"
     },
     {
       "category": "Paramount",
       "name": "Warm Interior",
-      "path": "assets/luts/paramount/06_warm_interior.cube"
+      "path": "src/noi/assets/luts/paramount/06_warm_interior.cube"
     },
     {
       "category": "Paramount",
       "name": "Soft Highlight",
-      "path": "assets/luts/paramount/07_soft_highlight.cube"
+      "path": "src/noi/assets/luts/paramount/07_soft_highlight.cube"
     },
     {
       "category": "Paramount",
       "name": "Action Print",
-      "path": "assets/luts/paramount/08_action_print.cube"
+      "path": "src/noi/assets/luts/paramount/08_action_print.cube"
     },
     {
       "category": "Paramount",
       "name": "Drama Print",
-      "path": "assets/luts/paramount/09_drama_print.cube"
+      "path": "src/noi/assets/luts/paramount/09_drama_print.cube"
     },
     {
       "category": "Paramount",
       "name": "Paramount Master",
-      "path": "assets/luts/paramount/10_paramount_master.cube"
+      "path": "src/noi/assets/luts/paramount/10_paramount_master.cube"
     },
     {
       "category": "Neo Modern",
       "name": "Neo Neutral",
-      "path": "assets/luts/neo_modern/01_neo_neutral.cube"
+      "path": "src/noi/assets/luts/neo_modern/01_neo_neutral.cube"
     },
     {
       "category": "Neo Modern",
       "name": "Glass Skin",
-      "path": "assets/luts/neo_modern/02_glass_skin.cube"
+      "path": "src/noi/assets/luts/neo_modern/02_glass_skin.cube"
     },
     {
       "category": "Neo Modern",
       "name": "Cool Concrete",
-      "path": "assets/luts/neo_modern/03_cool_concrete.cube"
+      "path": "src/noi/assets/luts/neo_modern/03_cool_concrete.cube"
     },
     {
       "category": "Neo Modern",
       "name": "Modern Warm",
-      "path": "assets/luts/neo_modern/04_modern_warm.cube"
+      "path": "src/noi/assets/luts/neo_modern/04_modern_warm.cube"
     },
     {
       "category": "Neo Modern",
       "name": "Clean Digital",
-      "path": "assets/luts/neo_modern/05_clean_digital.cube"
+      "path": "src/noi/assets/luts/neo_modern/05_clean_digital.cube"
     },
     {
       "category": "Neo Modern",
       "name": "Soft Chrome",
-      "path": "assets/luts/neo_modern/06_soft_chrome.cube"
+      "path": "src/noi/assets/luts/neo_modern/06_soft_chrome.cube"
     },
     {
       "category": "Neo Modern",
       "name": "Pastel Film",
-      "path": "assets/luts/neo_modern/07_pastel_film.cube"
+      "path": "src/noi/assets/luts/neo_modern/07_pastel_film.cube"
     },
     {
       "category": "Neo Modern",
       "name": "Modern Noir",
-      "path": "assets/luts/neo_modern/08_modern_noir.cube"
+      "path": "src/noi/assets/luts/neo_modern/08_modern_noir.cube"
     },
     {
       "category": "Neo Modern",
       "name": "Urban Slate",
-      "path": "assets/luts/neo_modern/09_urban_slate.cube"
+      "path": "src/noi/assets/luts/neo_modern/09_urban_slate.cube"
     },
     {
       "category": "Neo Modern",
       "name": "Neo Modern Master",
-      "path": "assets/luts/neo_modern/10_neo_modern_master.cube"
+      "path": "src/noi/assets/luts/neo_modern/10_neo_modern_master.cube"
     },
     {
       "category": "Makestic",
       "name": "Aurora",
-      "path": "assets/luts/makestic/01_aurora.cube"
+      "path": "src/noi/assets/luts/makestic/01_aurora.cube"
     },
     {
       "category": "Makestic",
       "name": "Halo",
-      "path": "assets/luts/makestic/02_halo.cube"
+      "path": "src/noi/assets/luts/makestic/02_halo.cube"
     },
     {
       "category": "Makestic",
       "name": "Opulence",
-      "path": "assets/luts/makestic/03_opulence.cube"
+      "path": "src/noi/assets/luts/makestic/03_opulence.cube"
     },
     {
       "category": "Makestic",
       "name": "Satin",
-      "path": "assets/luts/makestic/04_satin.cube"
+      "path": "src/noi/assets/luts/makestic/04_satin.cube"
     },
     {
       "category": "Makestic",
       "name": "Pearl",
-      "path": "assets/luts/makestic/05_pearl.cube"
+      "path": "src/noi/assets/luts/makestic/05_pearl.cube"
     },
     {
       "category": "Makestic",
       "name": "Copper",
-      "path": "assets/luts/makestic/06_copper.cube"
+      "path": "src/noi/assets/luts/makestic/06_copper.cube"
     },
     {
       "category": "Makestic",
       "name": "Velour",
-      "path": "assets/luts/makestic/07_velour.cube"
+      "path": "src/noi/assets/luts/makestic/07_velour.cube"
     },
     {
       "category": "Makestic",
       "name": "Monarch",
-      "path": "assets/luts/makestic/08_monarch.cube"
+      "path": "src/noi/assets/luts/makestic/08_monarch.cube"
     },
     {
       "category": "Makestic",
       "name": "Euphoria",
-      "path": "assets/luts/makestic/09_euphoria.cube"
+      "path": "src/noi/assets/luts/makestic/09_euphoria.cube"
     },
     {
       "category": "Makestic",
       "name": "Makestic Signature",
-      "path": "assets/luts/makestic/10_makestic_signature.cube"
+      "path": "src/noi/assets/luts/makestic/10_makestic_signature.cube"
     },
     {
       "category": "Kodak Film",
       "name": "2383 Warm",
-      "path": "assets/luts/kodak_film/01_2383_warm.cube"
+      "path": "src/noi/assets/luts/kodak_film/01_2383_warm.cube"
     },
     {
       "category": "Kodak Film",
       "name": "2383 Cool",
-      "path": "assets/luts/kodak_film/02_2383_cool.cube"
+      "path": "src/noi/assets/luts/kodak_film/02_2383_cool.cube"
     },
     {
       "category": "Kodak Film",
       "name": "5219 Day",
-      "path": "assets/luts/kodak_film/03_5219_day.cube"
+      "path": "src/noi/assets/luts/kodak_film/03_5219_day.cube"
     },
     {
       "category": "Kodak Film",
       "name": "5219 Night",
-      "path": "assets/luts/kodak_film/04_5219_night.cube"
+      "path": "src/noi/assets/luts/kodak_film/04_5219_night.cube"
     },
     {
       "category": "Kodak Film",
       "name": "Portra Soft",
-      "path": "assets/luts/kodak_film/05_portra_soft.cube"
+      "path": "src/noi/assets/luts/kodak_film/05_portra_soft.cube"
     },
     {
       "category": "Kodak Film",
       "name": "Portra Rich",
-      "path": "assets/luts/kodak_film/06_portra_rich.cube"
+      "path": "src/noi/assets/luts/kodak_film/06_portra_rich.cube"
     },
     {
       "category": "Kodak Film",
       "name": "Vision Warm",
-      "path": "assets/luts/kodak_film/07_vision_warm.cube"
+      "path": "src/noi/assets/luts/kodak_film/07_vision_warm.cube"
     },
     {
       "category": "Kodak Film",
       "name": "Vision Neutral",
-      "path": "assets/luts/kodak_film/08_vision_neutral.cube"
+      "path": "src/noi/assets/luts/kodak_film/08_vision_neutral.cube"
     },
     {
       "category": "Kodak Film",
       "name": "Print Fade",
-      "path": "assets/luts/kodak_film/09_print_fade.cube"
+      "path": "src/noi/assets/luts/kodak_film/09_print_fade.cube"
     },
     {
       "category": "Kodak Film",
       "name": "Kodak Tribute",
-      "path": "assets/luts/kodak_film/10_kodak_tribute.cube"
+      "path": "src/noi/assets/luts/kodak_film/10_kodak_tribute.cube"
     },
     {
       "category": "Fuji Film",
       "name": "3510 Soft",
-      "path": "assets/luts/fuji_film/01_3510_soft.cube"
+      "path": "src/noi/assets/luts/fuji_film/01_3510_soft.cube"
     },
     {
       "category": "Fuji Film",
       "name": "3510 Rich",
-      "path": "assets/luts/fuji_film/02_3510_rich.cube"
+      "path": "src/noi/assets/luts/fuji_film/02_3510_rich.cube"
     },
     {
       "category": "Fuji Film",
       "name": "Eterna",
-      "path": "assets/luts/fuji_film/03_eterna.cube"
+      "path": "src/noi/assets/luts/fuji_film/03_eterna.cube"
     },
     {
       "category": "Fuji Film",
       "name": "Eterna Bleach",
-      "path": "assets/luts/fuji_film/04_eterna_bleach.cube"
+      "path": "src/noi/assets/luts/fuji_film/04_eterna_bleach.cube"
     },
     {
       "category": "Fuji Film",
       "name": "Velvia Pop",
-      "path": "assets/luts/fuji_film/05_velvia_pop.cube"
+      "path": "src/noi/assets/luts/fuji_film/05_velvia_pop.cube"
     },
     {
       "category": "Fuji Film",
       "name": "Pro 400H",
-      "path": "assets/luts/fuji_film/06_pro_400h.cube"
+      "path": "src/noi/assets/luts/fuji_film/06_pro_400h.cube"
     },
     {
       "category": "Fuji Film",
       "name": "Classic Chrome",
-      "path": "assets/luts/fuji_film/07_classic_chrome.cube"
+      "path": "src/noi/assets/luts/fuji_film/07_classic_chrome.cube"
     },
     {
       "category": "Fuji Film",
       "name": "Muted Green",
-      "path": "assets/luts/fuji_film/08_muted_green.cube"
+      "path": "src/noi/assets/luts/fuji_film/08_muted_green.cube"
     },
     {
       "category": "Fuji Film",
       "name": "Fuji Night",
-      "path": "assets/luts/fuji_film/09_fuji_night.cube"
+      "path": "src/noi/assets/luts/fuji_film/09_fuji_night.cube"
     },
     {
       "category": "Fuji Film",
       "name": "Fuji Tribute",
-      "path": "assets/luts/fuji_film/10_fuji_tribute.cube"
+      "path": "src/noi/assets/luts/fuji_film/10_fuji_tribute.cube"
     },
     {
       "category": "Teal & Orange",
       "name": "Teal Gold",
-      "path": "assets/luts/teal_orange/01_teal_gold.cube"
+      "path": "src/noi/assets/luts/teal_orange/01_teal_gold.cube"
     },
     {
       "category": "Teal & Orange",
       "name": "Soft Teal",
-      "path": "assets/luts/teal_orange/02_soft_teal.cube"
+      "path": "src/noi/assets/luts/teal_orange/02_soft_teal.cube"
     },
     {
       "category": "Teal & Orange",
       "name": "Bold Teal",
-      "path": "assets/luts/teal_orange/03_bold_teal.cube"
+      "path": "src/noi/assets/luts/teal_orange/03_bold_teal.cube"
     },
     {
       "category": "Teal & Orange",
       "name": "Desert Heat",
-      "path": "assets/luts/teal_orange/04_desert_heat.cube"
+      "path": "src/noi/assets/luts/teal_orange/04_desert_heat.cube"
     },
     {
       "category": "Teal & Orange",
       "name": "Blue Steel",
-      "path": "assets/luts/teal_orange/05_blue_steel.cube"
+      "path": "src/noi/assets/luts/teal_orange/05_blue_steel.cube"
     },
     {
       "category": "Teal & Orange",
       "name": "Copper Sky",
-      "path": "assets/luts/teal_orange/06_copper_sky.cube"
+      "path": "src/noi/assets/luts/teal_orange/06_copper_sky.cube"
     },
     {
       "category": "Teal & Orange",
       "name": "Cyan Shadow",
-      "path": "assets/luts/teal_orange/07_cyan_shadow.cube"
+      "path": "src/noi/assets/luts/teal_orange/07_cyan_shadow.cube"
     },
     {
       "category": "Teal & Orange",
       "name": "Amber Skin",
-      "path": "assets/luts/teal_orange/08_amber_skin.cube"
+      "path": "src/noi/assets/luts/teal_orange/08_amber_skin.cube"
     },
     {
       "category": "Teal & Orange",
       "name": "Action Teal",
-      "path": "assets/luts/teal_orange/09_action_teal.cube"
+      "path": "src/noi/assets/luts/teal_orange/09_action_teal.cube"
     },
     {
       "category": "Teal & Orange",
       "name": "Teal Master",
-      "path": "assets/luts/teal_orange/10_teal_master.cube"
+      "path": "src/noi/assets/luts/teal_orange/10_teal_master.cube"
     },
     {
       "category": "Monochrome",
       "name": "Silver",
-      "path": "assets/luts/monochrome/01_silver.cube"
+      "path": "src/noi/assets/luts/monochrome/01_silver.cube"
     },
     {
       "category": "Monochrome",
       "name": "Graphite",
-      "path": "assets/luts/monochrome/02_graphite.cube"
+      "path": "src/noi/assets/luts/monochrome/02_graphite.cube"
     },
     {
       "category": "Monochrome",
       "name": "Carbon",
-      "path": "assets/luts/monochrome/03_carbon.cube"
+      "path": "src/noi/assets/luts/monochrome/03_carbon.cube"
     },
     {
       "category": "Monochrome",
       "name": "Warm Print",
-      "path": "assets/luts/monochrome/04_warm_print.cube"
+      "path": "src/noi/assets/luts/monochrome/04_warm_print.cube"
     },
     {
       "category": "Monochrome",
       "name": "Cool Print",
-      "path": "assets/luts/monochrome/05_cool_print.cube"
+      "path": "src/noi/assets/luts/monochrome/05_cool_print.cube"
     },
     {
       "category": "Monochrome",
       "name": "Soft Matte",
-      "path": "assets/luts/monochrome/06_soft_matte.cube"
+      "path": "src/noi/assets/luts/monochrome/06_soft_matte.cube"
     },
     {
       "category": "Monochrome",
       "name": "Hard Noir",
-      "path": "assets/luts/monochrome/07_hard_noir.cube"
+      "path": "src/noi/assets/luts/monochrome/07_hard_noir.cube"
     },
     {
       "category": "Monochrome",
       "name": "Fine Grain",
-      "path": "assets/luts/monochrome/08_fine_grain.cube"
+      "path": "src/noi/assets/luts/monochrome/08_fine_grain.cube"
     },
     {
       "category": "Monochrome",
       "name": "Pearly B&W",
-      "path": "assets/luts/monochrome/09_pearly_b_w.cube"
+      "path": "src/noi/assets/luts/monochrome/09_pearly_b_w.cube"
     },
     {
       "category": "Monochrome",
       "name": "Monochrome Master",
-      "path": "assets/luts/monochrome/10_monochrome_master.cube"
+      "path": "src/noi/assets/luts/monochrome/10_monochrome_master.cube"
     },
     {
       "category": "Vintage",
       "name": "Faded Print",
-      "path": "assets/luts/vintage/01_faded_print.cube"
+      "path": "src/noi/assets/luts/vintage/01_faded_print.cube"
     },
     {
       "category": "Vintage",
       "name": "Sepia Light",
-      "path": "assets/luts/vintage/02_sepia_light.cube"
+      "path": "src/noi/assets/luts/vintage/02_sepia_light.cube"
     },
     {
       "category": "Vintage",
       "name": "Sepia Deep",
-      "path": "assets/luts/vintage/03_sepia_deep.cube"
+      "path": "src/noi/assets/luts/vintage/03_sepia_deep.cube"
     },
     {
       "category": "Vintage",
       "name": "Old Cinema",
-      "path": "assets/luts/vintage/04_old_cinema.cube"
+      "path": "src/noi/assets/luts/vintage/04_old_cinema.cube"
     },
     {
       "category": "Vintage",
       "name": "Dusty Rose",
-      "path": "assets/luts/vintage/05_dusty_rose.cube"
+      "path": "src/noi/assets/luts/vintage/05_dusty_rose.cube"
     },
     {
       "category": "Vintage",
       "name": "Golden Age",
-      "path": "assets/luts/vintage/06_golden_age.cube"
+      "path": "src/noi/assets/luts/vintage/06_golden_age.cube"
     },
     {
       "category": "Vintage",
       "name": "Retro Warm",
-      "path": "assets/luts/vintage/07_retro_warm.cube"
+      "path": "src/noi/assets/luts/vintage/07_retro_warm.cube"
     },
     {
       "category": "Vintage",
       "name": "Retro Cool",
-      "path": "assets/luts/vintage/08_retro_cool.cube"
+      "path": "src/noi/assets/luts/vintage/08_retro_cool.cube"
     },
     {
       "category": "Vintage",
       "name": "Soft Archive",
-      "path": "assets/luts/vintage/09_soft_archive.cube"
+      "path": "src/noi/assets/luts/vintage/09_soft_archive.cube"
     },
     {
       "category": "Vintage",
       "name": "Vintage Master",
-      "path": "assets/luts/vintage/10_vintage_master.cube"
+      "path": "src/noi/assets/luts/vintage/10_vintage_master.cube"
     },
     {
       "category": "Portrait",
       "name": "Soft Skin",
-      "path": "assets/luts/portrait/01_soft_skin.cube"
+      "path": "src/noi/assets/luts/portrait/01_soft_skin.cube"
     },
     {
       "category": "Portrait",
       "name": "Warm Skin",
-      "path": "assets/luts/portrait/02_warm_skin.cube"
+      "path": "src/noi/assets/luts/portrait/02_warm_skin.cube"
     },
     {
       "category": "Portrait",
       "name": "Neutral Skin",
-      "path": "assets/luts/portrait/03_neutral_skin.cube"
+      "path": "src/noi/assets/luts/portrait/03_neutral_skin.cube"
     },
     {
       "category": "Portrait",
       "name": "Golden Skin",
-      "path": "assets/luts/portrait/04_golden_skin.cube"
+      "path": "src/noi/assets/luts/portrait/04_golden_skin.cube"
     },
     {
       "category": "Portrait",
       "name": "Rosy Skin",
-      "path": "assets/luts/portrait/05_rosy_skin.cube"
+      "path": "src/noi/assets/luts/portrait/05_rosy_skin.cube"
     },
     {
       "category": "Portrait",
       "name": "Clean Beauty",
-      "path": "assets/luts/portrait/06_clean_beauty.cube"
+      "path": "src/noi/assets/luts/portrait/06_clean_beauty.cube"
     },
     {
       "category": "Portrait",
       "name": "Window Light",
-      "path": "assets/luts/portrait/07_window_light.cube"
+      "path": "src/noi/assets/luts/portrait/07_window_light.cube"
     },
     {
       "category": "Portrait",
       "name": "Studio Soft",
-      "path": "assets/luts/portrait/08_studio_soft.cube"
+      "path": "src/noi/assets/luts/portrait/08_studio_soft.cube"
     },
     {
       "category": "Portrait",
       "name": "Muted Portrait",
-      "path": "assets/luts/portrait/09_muted_portrait.cube"
+      "path": "src/noi/assets/luts/portrait/09_muted_portrait.cube"
     },
     {
       "category": "Portrait",
       "name": "Portrait Master",
-      "path": "assets/luts/portrait/10_portrait_master.cube"
+      "path": "src/noi/assets/luts/portrait/10_portrait_master.cube"
     },
     {
       "category": "Night",
       "name": "Neon Night",
-      "path": "assets/luts/night/01_neon_night.cube"
+      "path": "src/noi/assets/luts/night/01_neon_night.cube"
     },
     {
       "category": "Night",
       "name": "Blue Night",
-      "path": "assets/luts/night/02_blue_night.cube"
+      "path": "src/noi/assets/luts/night/02_blue_night.cube"
     },
     {
       "category": "Night",
       "name": "Warm Night",
-      "path": "assets/luts/night/03_warm_night.cube"
+      "path": "src/noi/assets/luts/night/03_warm_night.cube"
     },
     {
       "category": "Night",
       "name": "Moonlight",
-      "path": "assets/luts/night/04_moonlight.cube"
+      "path": "src/noi/assets/luts/night/04_moonlight.cube"
     },
     {
       "category": "Night",
       "name": "City Rain",
-      "path": "assets/luts/night/05_city_rain.cube"
+      "path": "src/noi/assets/luts/night/05_city_rain.cube"
     },
     {
       "category": "Night",
       "name": "Low Key",
-      "path": "assets/luts/night/06_low_key.cube"
+      "path": "src/noi/assets/luts/night/06_low_key.cube"
     },
     {
       "category": "Night",
       "name": "Midnight",
-      "path": "assets/luts/night/07_midnight.cube"
+      "path": "src/noi/assets/luts/night/07_midnight.cube"
     },
     {
       "category": "Night",
       "name": "Night Chrome",
-      "path": "assets/luts/night/08_night_chrome.cube"
+      "path": "src/noi/assets/luts/night/08_night_chrome.cube"
     },
     {
       "category": "Night",
       "name": "Shadow Lift",
-      "path": "assets/luts/night/09_shadow_lift.cube"
+      "path": "src/noi/assets/luts/night/09_shadow_lift.cube"
     },
     {
       "category": "Night",
       "name": "Night Master",
-      "path": "assets/luts/night/10_night_master.cube"
+      "path": "src/noi/assets/luts/night/10_night_master.cube"
     },
     {
       "category": "Documentary",
       "name": "Natural 01",
-      "path": "assets/luts/documentary/01_natural_01.cube"
+      "path": "src/noi/assets/luts/documentary/01_natural_01.cube"
     },
     {
       "category": "Documentary",
       "name": "Natural 02",
-      "path": "assets/luts/documentary/02_natural_02.cube"
+      "path": "src/noi/assets/luts/documentary/02_natural_02.cube"
     },
     {
       "category": "Documentary",
       "name": "Field Neutral",
-      "path": "assets/luts/documentary/03_field_neutral.cube"
+      "path": "src/noi/assets/luts/documentary/03_field_neutral.cube"
     },
     {
       "category": "Documentary",
       "name": "Overcast",
-      "path": "assets/luts/documentary/04_overcast.cube"
+      "path": "src/noi/assets/luts/documentary/04_overcast.cube"
     },
     {
       "category": "Documentary",
       "name": "Earth Tone",
-      "path": "assets/luts/documentary/05_earth_tone.cube"
+      "path": "src/noi/assets/luts/documentary/05_earth_tone.cube"
     },
     {
       "category": "Documentary",
       "name": "Greenland",
-      "path": "assets/luts/documentary/06_greenland.cube"
+      "path": "src/noi/assets/luts/documentary/06_greenland.cube"
     },
     {
       "category": "Documentary",
       "name": "Desert",
-      "path": "assets/luts/documentary/07_desert.cube"
+      "path": "src/noi/assets/luts/documentary/07_desert.cube"
     },
     {
       "category": "Documentary",
       "name": "Archive Scan",
-      "path": "assets/luts/documentary/08_archive_scan.cube"
+      "path": "src/noi/assets/luts/documentary/08_archive_scan.cube"
     },
     {
       "category": "Documentary",
       "name": "Broadcast Safe",
-      "path": "assets/luts/documentary/09_broadcast_safe.cube"
+      "path": "src/noi/assets/luts/documentary/09_broadcast_safe.cube"
     },
     {
       "category": "Documentary",
       "name": "Documentary Master",
-      "path": "assets/luts/documentary/10_documentary_master.cube"
+      "path": "src/noi/assets/luts/documentary/10_documentary_master.cube"
     }
   ]
 }

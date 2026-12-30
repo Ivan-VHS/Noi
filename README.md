@@ -4,7 +4,7 @@
 
 **Product roadmap:** [Current capabilities, architecture boundaries and staged roadmap](docs/ROADMAP.md).
 
-**Noi** is an offline-first desktop video player built around FFplay / FFmpeg. This release repairs the playback layout and condenses navigation without removing specialist functions.
+**Noi** is one offline-first desktop video application built around FFplay / FFmpeg. Its player, image, look, lens, motion and tools workspaces share one runtime and one canonical `assets/` tree for LUTs, shaders, safe mods and UI contracts.
 
 ## Compact, full-bleed interface
 

@@ -304,7 +304,7 @@ def generate() -> dict[str, object]:
         "shaders": len(SHADERS),
         "entries": generated,
     }
-    (ROOT / "src/noi/assets/lookdev_manifest.v1.json").write_text(
+    (ROOT / "assets/lookdev_manifest.v1.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     return manifest
