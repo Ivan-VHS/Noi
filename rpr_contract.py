@@ -44,5 +44,6 @@ def validate_rpr_sources() -> tuple[bool, list[str]]:
 
 
 PIPELINE_ORDER = tuple(load_contract()["pipeline_order"])
+KERNEL_PIPELINE_ORDER = tuple(load_contract()["kernel_pipeline_order"])
 ALLOWED_MOD_STEPS = frozenset(load_contract()["allowed_mod_steps"])
 FOCUS_MODES = tuple(load_contract()["focus_modes"])
