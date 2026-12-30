@@ -2,7 +2,7 @@ import json, sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ecosystem_foundation import PlaybackSession, PlaybackState, analyze_project, consolidation_plan, decode_pcm_wave, encode_pcm16_wave, improve_files, load_profile, probe_media, record_event, MediaBackendRegistry
-PROFILE={"schema":"ecosystem-foundation.profile.v1","repository":{"name":"Noi"},"subsystems":[{"id":"decoder","domain":"media"},{"id":"transport","domain":"playback"}],"observability":{"enabled":False,"mode":"local"}}
+PROFILE={"schema":"ecosystem-foundation.profile.v1","repository":{"name":"Noi"},"subsystems":[{"id":"decoder","domain":"media"},{"id":"transport","domain":"media-io"}],"observability":{"enabled":False,"mode":"local"}}
 class FoundationTests(unittest.TestCase):
  def test_wav_decode(self):
   with tempfile.TemporaryDirectory() as t:
@@ -14,7 +14,11 @@ class FoundationTests(unittest.TestCase):
  def test_project_analysis(self):
   with tempfile.TemporaryDirectory() as t:
    root=Path(t); (root/"player.py").write_text("pass\\n",encoding="utf-8"); self.assertEqual(analyze_project(root,PROFILE)["inventory"]["languages"]["Python"],1)
- def test_consolidation_review(self): self.assertTrue(consolidation_plan(PROFILE)["proposals"][0]["requires_review"])
+ def test_consolidation_review(self):
+  plan=consolidation_plan(PROFILE)
+  self.assertEqual(plan["proposals"][0]["domain"],"media")
+  self.assertEqual(plan["proposals"][0]["members"],["decoder","transport"])
+  self.assertTrue(plan["proposals"][0]["requires_review"])
  def test_improver_backup(self):
   with tempfile.TemporaryDirectory() as t:
    root=Path(t); (root/"prefs.json").write_text('{"x":1}',encoding="utf-8"); out=improve_files(root,apply=True); self.assertTrue((root/out["changes"][0]["backup"]).is_file())
