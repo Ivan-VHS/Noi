@@ -1,0 +1,54 @@
+{
+  "schema": "reaper.ecosystem.integration.v1",
+  "version": "1.0.0",
+  "updated_at": "2026-12-30",
+  "toolchain": {
+    "repository": "Ivan-VHS/Reaper",
+    "checkout_path": "ecosystem/Reaper",
+    "pinned_commit": "feb5293fcedcd3c987ce2ec32b7ffb8259902f6e",
+    "source_extension": ".rpr",
+    "flow_operator": "::",
+    "minimum_python": "3.10",
+    "install": "python -m pip install --no-deps -e ecosystem/Reaper",
+    "check": "python -m reaper --check ecosystem/Reaper/tests/repository_fabric_v1.rpr",
+    "conformance": "python -m reaper ecosystem/Reaper/tests/repository_fabric_v1.rpr",
+    "checkout_mode": "separate-pinned-checkout-for-cross-object-format-compatibility"
+  },
+  "integration_model": "canonical-reaper-source-with-versioned-domain-adapters",
+  "project": {
+    "id": "noi",
+    "role": "Offline-first video playback and look-development workstation",
+    "namespaces": [
+      "std.media",
+      "std.image",
+      "std.color",
+      "std.workspace"
+    ],
+    "adapter_state": "contract-only",
+    "native_boundaries": [
+      "FFplay/FFmpeg media playback and decoding host",
+      "Tk/Canvas desktop frontend and native C++20 helper"
+    ],
+    "reaper_targets": [
+      "workspace, look, lens, asset and review records",
+      "color/look metadata validation and safe local workflows",
+      "tool orchestration and deterministic media-review plans"
+    ],
+    "constraints": [
+      "preserve FFplay/FFmpeg playback timing and native media path until verified replacement parity exists",
+      "offline-first behavior and local asset semantics remain authoritative",
+      "do not report optional neural upscalers or GPU backends as installed when absent",
+      "do not confuse metadata planning with image/video rendering or playback"
+    ]
+  },
+  "migration": {
+    "target": "repository-owned executable desktop workflows, CLI actions, validators, generators, tests and automation authored in Reaper .rpr",
+    "method": "vertical slices with UI contract tests, media metadata goldens, offline-path checks and adapter differential tests",
+    "legacy_retirement": "blocked until all evidence gates pass",
+    "third_party": "retain third-party code and licenses; do not copy or rewrite it"
+  },
+  "effects": {
+    "default": "pure",
+    "media_playback": "explicit host playback adapter; local/offline by default"
+  }
+}
