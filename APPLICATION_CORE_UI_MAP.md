@@ -7,13 +7,13 @@
 **Native shell:** Tkinter/ttk with the existing custom Canvas-based controls and media components.  
 **Domain modules:** the existing Python media, color, look-development, playback, materials and integration modules.
 
-The repository already has a single desktop entry point. The task is to make its complete implemented service set discoverable and reachable through this shell, not to add another application launcher.
+The repository already has a single desktop entry point and a searchable Ctrl+K Command Deck. The deck is the canonical action registry; it includes base workflows plus commands generated from the live LUT, shader, lens, upscale, deinterlace, color, mod and workspace catalogs. Do not create a competing command list.
 
 ## Application kernel
 
 The application kernel owns project/media lifecycle, service and filter registration, task dispatch/cancellation, playback state, settings, accessibility, recent items, module integration and operation/error reporting. Media/color/lookdev semantics stay in their domain modules.
 
-## Module-to-UI map
+## Implemented command reachability\n\nThe native Command Deck is opened with Ctrl+K. It provides fuzzy search, recent actions, and direct callbacks to the same services used by the visible inspector workspaces. The current deck declares more than 70 base actions and appends catalog-driven families for time seek, playback speed, aspect ratio, zoom, rotation, sync, subtitle/audio offsets, volume, decoder modes, picture presets, LUT categories/entries, lens profiles, upscalers, deinterlacers, color modes, mods, shaders and accessibility.\n\n## Module-to-UI map
 
 | Module | Main UI destination | Required reachable actions |
 |---|---|---|
