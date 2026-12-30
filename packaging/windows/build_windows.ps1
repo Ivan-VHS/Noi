@@ -30,12 +30,6 @@ $Py = Join-Path $Venv 'Scripts/python.exe'
 if ($LASTEXITCODE -ne 0) { throw 'Python build tooling upgrade failed.' }
 & $Py -m pip install --requirement (Join-Path $Root 'requirements-build.txt')
 if ($LASTEXITCODE -ne 0) { throw 'Build dependency installation failed.' }
-& $Py (Join-Path $Root 'scripts/generate_looks.py')
-if ($LASTEXITCODE -ne 0) { throw 'LUT and shader asset generation failed.' }
-& $Py (Join-Path $Root 'scripts/generate_mods.py')
-if ($LASTEXITCODE -ne 0) { throw 'Mod asset generation failed.' }
-& $Py (Join-Path $Root 'scripts/prepare_assets.py')
-if ($LASTEXITCODE -ne 0) { throw 'Runtime asset preparation failed.' }
 & $Py -m pip install --no-deps --no-build-isolation .
 if ($LASTEXITCODE -ne 0) { throw 'Noi package installation failed.' }
 
@@ -51,8 +45,8 @@ Remove-Item (Join-Path $Root 'dist/Noi') -Recurse -Force -ErrorAction SilentlyCo
 Remove-Item (Join-Path $Root 'dist/installer') -Recurse -Force -ErrorAction SilentlyContinue
 $PyInstallerArgs = @(
     '-m', 'PyInstaller', '--noconfirm', '--clean', '--windowed', '--onedir',
-    '--name', 'Noi', '--paths', $Root, '--collect-all', 'noi',
-    '--add-data', "$(Join-Path $Root 'assets');noi/assets",
+    '--name', 'Noi', '--paths', (Join-Path $Root 'src'), '--collect-all', 'noi',
+    '--add-data', "$(Join-Path $Root 'src/noi/assets');noi/assets",
     (Join-Path $Root 'packaging/windows/entrypoint.py')
 )
 & $Py @PyInstallerArgs

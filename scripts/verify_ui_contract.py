@@ -26,7 +26,7 @@ def contrast_ratio(foreground: str, background: str) -> float:
 
 
 def verify() -> dict:
-    tokens = json.loads((ROOT / "assets/ui_tokens.json").read_text(encoding="utf-8"))
+    tokens = json.loads((ROOT / "src/noi/assets/ui_tokens.json").read_text(encoding="utf-8"))
     covenant = json.loads((ROOT / "design/visual-covenant.v1.json").read_text(encoding="utf-8"))
     color_covenant = json.loads((ROOT / "design/color-covenant-2026.v1.json").read_text(encoding="utf-8"))
     interaction_pact = json.loads((ROOT / "design/interaction-pact-2026.v1.json").read_text(encoding="utf-8"))

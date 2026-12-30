@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from lookdev import LUT_CATEGORIES, LUT_ROOT, SHADER_NAMES, SHADER_ROOT, lut_path  # noqa: E402
+sys.path.insert(0, str(ROOT / "src"))
+from noi.lookdev import LUT_CATEGORIES, LUT_ROOT, SHADER_NAMES, SHADER_ROOT, lut_path  # noqa: E402
 
 SIZE = 17
 
@@ -286,7 +286,6 @@ vec4 hook() {
 }
 
 
-
 def generate() -> dict[str, object]:
     generated = []
     for category, names in LUT_CATEGORIES.items():
@@ -304,7 +303,7 @@ def generate() -> dict[str, object]:
         "shaders": len(SHADERS),
         "entries": generated,
     }
-    (ROOT / "assets/lookdev_manifest.v1.json").write_text(
+    (ROOT / "src/noi/assets/lookdev_manifest.v1.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     return manifest

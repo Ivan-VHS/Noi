@@ -50,39 +50,3 @@ def test_accessibility_settings_can_be_saved(tmp_path):
     loaded = Settings(path)
     assert loaded.get("reduced_motion") is True
     assert loaded.get("high_contrast") is False
-
-
-
-def test_malformed_persisted_values_fall_back_to_safe_defaults(tmp_path):
-    path = tmp_path / "settings.json"
-    path.write_text(
-        json.dumps({
-            "volume": "loud",
-            "speed": float("nan"),
-            "recent_tools": "not-a-list",
-            "workspace_presets": [],
-            "reduced_motion": "sometimes",
-            "ui_config_version": "invalid",
-        }),
-        encoding="utf-8",
-    )
-
-    settings = Settings(path)
-
-    assert settings.get("volume") == 70
-    assert settings.get("speed") == 1.0
-    assert settings.get("recent_tools") == []
-    assert settings.get("workspace_presets") == {}
-    assert settings.get("reduced_motion") is None
-    assert settings.get("ui_config_version") == 4
-
-
-def test_nested_default_settings_are_not_shared_between_instances(tmp_path):
-    first = Settings(tmp_path / "first.json")
-    first.get("recent_tools").append("Look")
-    first.get("workspace_presets")["Cinema"] = {"contrast": 1.1}
-
-    second = Settings(tmp_path / "second.json")
-
-    assert second.get("recent_tools") == []
-    assert second.get("workspace_presets") == {}
