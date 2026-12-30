@@ -37,3 +37,20 @@ Keep the current Tkinter/ttk native desktop runtime and existing media component
 ## Completion gate
 
 Enumerate all public functions and presets in the imported modules, then bind every implemented user capability to a native page/action and test. Require real media playback, accurate timecode, filter parameter persistence, LUT/shader discovery, AI backend unavailable/error states, mod import validation, accessibility scaling, and a clean packaged launch.
+
+## Application Kernel v2 integration
+
+The Reaper composition root is reaper/noi_kernel.rpr. It composes lifecycle, media descriptor, frame lease, renderer, audio and scheduler policies. build_kernelled_studio_plan is the additive entry point for a normalized noi.media-descriptor.v2 record; the legacy playback plan remains available.
+
+The native C++20 media lifecycle is compiled into noi_cinecore. It provides synchronized session state, monotonically increasing media generations, stale decoder-result rejection and checked rational frame timestamps. It does not own FFmpeg or Vulkan device objects.
+
+| Boundary | Owner | Integration status |
+|---|---|---|
+| Playback policy and validation | Reaper modules | Added in kernel v2 |
+| Session lifecycle and frame clock | native MediaKernel | Compiled native target; adapter binding remains a separate step |
+| Demux/decode/audio output | FFmpeg/FFplay host | Active backend |
+| Window and desktop UI | Python/Tk/ttk + Canvas | Active frontend |
+| GPU resources and presentation | platform adapter | Host-negotiated; Vulkan is not assumed active |
+| Neural inference | optional local backend | Enabled only when backend and model are verified |
+
+The application must project FFprobe output into the versioned media descriptor before calling build_kernelled_studio_plan. Unknown capability values remain unavailable; no fake GPU, HDR, thermal or AI measurements are allowed.
