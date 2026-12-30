@@ -1,0 +1,39 @@
+# Noi — Application Core & UI Reachability Map
+
+## Product boundary
+
+**One product:** Noi desktop application.  
+**Canonical entry:** `application.py` → `app.py`.  
+**Native shell:** Tkinter/ttk with the existing custom Canvas-based controls and media components.  
+**Domain modules:** the existing Python media, color, look-development, playback, materials and integration modules.
+
+The repository already has a single desktop entry point. The task is to make its complete implemented service set discoverable and reachable through this shell, not to add another application launcher.
+
+## Application kernel
+
+The application kernel owns project/media lifecycle, service and filter registration, task dispatch/cancellation, playback state, settings, accessibility, recent items, module integration and operation/error reporting. Media/color/lookdev semantics stay in their domain modules.
+
+## Module-to-UI map
+
+| Module | Main UI destination | Required reachable actions |
+|---|---|---|
+| Media Probe / Library | Media | Import, inspect metadata, classify and organize source media |
+| FFmpeg Player | Viewer / Transport | Play, seek, inspect playback state and handle unavailable codecs |
+| Color Pipeline | Color | Select and inspect color modes and pipeline state |
+| Filters | Effects | Configure picture settings and apply/preview filter presets |
+| Lookdev | Look Development | Browse LUTs, lens/deinterlace/upscale profiles and shaders |
+| Materials | Materials Lab | Use native signal scopes, seek/fader controls and accessibility-aware widgets |
+| AI Scale | AI Upscale | Discover backend capability, preview scale jobs and report provider state |
+| Mods | Extensions | List, import, validate and remove user mods with clear scope |
+| Study | Markers / Study | Create and browse study markers and saved references |
+| Studio Fabric | Visual Lab | Reach visual-lab functions and timecode utilities |
+| Hardware / Ecosystem | System / Integrations | Inspect hardware capability and integration readiness |
+| Export / Release Gate | Export | Produce and verify final output receipts |
+
+## Native rules
+
+Keep the current Tkinter/ttk native desktop runtime and existing media components. No HTML/CSS/JavaScript runtime surface. Long media and AI tasks must not block the UI event loop; use cancellable background workers and marshal results to the UI thread. Missing external backends must appear as unavailable, not as fake success.
+
+## Completion gate
+
+Enumerate all public functions and presets in the imported modules, then bind every implemented user capability to a native page/action and test. Require real media playback, accurate timecode, filter parameter persistence, LUT/shader discovery, AI backend unavailable/error states, mod import validation, accessibility scaling, and a clean packaged launch.
