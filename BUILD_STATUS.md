@@ -52,7 +52,7 @@ The generators create 150 .cube LUTs, 12 standard shaders, 3 focus-peaking shade
 ## Feature inventory
 
 - 150 LUTs across 15 categories; 12 standard shader resources and 3 focus resources.
-- 27 optical profiles, 33 safe data-only mod packages and 11 Reaper domain modules.
+- 27 optical profiles, 33 safe data-only mod packages and 18 Reaper domain modules (including the seven-module application-kernel v2 set).
 - Audio playback, stream selection, volume and A/V synchronization remain in Noi. Audio mastering/production is out of scope.
 - The native C++20 helper provides rational timecode, keyframe evaluation and image/scope analysis; it is not the active desktop GUI renderer.
 
@@ -82,3 +82,10 @@ $env:NOI_FFMPEG_DIR = 'C:\Tools\ffmpeg\bin'
 Expected outputs: `dist\Noi\Noi.exe` and `dist\installer\Noi-Setup-1.5.2-x64.exe`. These Windows PE files are not included as prebuilt artifacts in this Linux release.
 
 This status page records build evidence; it does not itself publish a remote release.
+
+
+## Application Kernel v2 integration branch
+
+The integration branch adds a Reaper composition root and separate lifecycle, media-descriptor, frame-lease, renderer, audio and scheduler policy modules. A C++20 MediaKernel is linked into the existing static native library and its smoke test covers media generations, stale decoder completions, rational frame timestamps and lifecycle transitions.
+
+This is an additive kernel foundation, not a claim that the desktop has already switched to a native decoder or renderer. FFplay/FFmpeg and Tk/ttk + Canvas remain the active playback and desktop paths. Vulkan, HDR, neural inference and shader execution remain capability-gated and unavailable unless a host adapter supplies evidence. The new Reaper conformance fixture must be run with the matching Reaper toolchain before the Reaper source is described as parser-verified.
