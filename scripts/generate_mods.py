@@ -5,6 +5,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "assets" / "mods"
+ROOT.mkdir(parents=True, exist_ok=True)
 
 # All recipes are original, bounded FFmpeg filter chains. No native code, scripts,
 # network calls or arbitrary shader uploads are accepted by the .noi-mod protocol.
