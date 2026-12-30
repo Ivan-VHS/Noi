@@ -47,7 +47,7 @@ LOG = logging.getLogger(__name__)
 
 # Single source of truth: versioned semantic roles, loaded from packaged tokens.
 def _load_ui_token_document() -> dict[str, Any]:
-    token_path = Path(__file__).resolve().parent / "assets" / "ui_tokens.json"
+    token_path = Path(__file__).resolve().parent / "ui_tokens.json"
     try:
         payload = json.loads(token_path.read_text(encoding="utf-8"))
         if payload.get("schema") == "noi.ui-tokens.v2":
