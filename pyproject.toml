@@ -37,6 +37,7 @@ noi = [
   "color-covenant-2026.v1.json",
   "interaction-pact-2026.v1.json",
   "reaper/*.rpr",
+  "noi_pipeline_contract.v1.json",
   "assets/*.json",
   "assets/*.png",
   "assets/*.svg",
