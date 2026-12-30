@@ -1,4 +1,6 @@
 from pathlib import Path
+import json
+import zipfile
 
 from scripts.prepare_assets import FOCUS_SHADERS, ROOT_ASSETS, prepare_assets
 
@@ -17,6 +19,22 @@ def test_prepare_assets_copies_runtime_contracts_and_media(tmp_path):
     reaper_source = tmp_path / "reaper" / "noi_visual_interaction.rpr"
     reaper_source.parent.mkdir(parents=True, exist_ok=True)
     reaper_source.write_text("export craft\nyield\n", encoding="utf-8")
+
+    generated_mods = tmp_path / "assets" / "mods"
+    generated_mods.mkdir(parents=True, exist_ok=True)
+    for index in range(33):
+        path = generated_mods / f"fixture-{index:02d}.noi-mod"
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr(
+                "manifest.json",
+                json.dumps({
+                    "schema": "noi.mod.v1",
+                    "id": f"fixture-{index:02d}",
+                    "name": f"Fixture {index:02d}",
+                    "version": "1.0.0",
+                    "pipeline": [{"type": "eq", "contrast": 1.0}],
+                }),
+            )
 
     result = prepare_assets(tmp_path)
 
