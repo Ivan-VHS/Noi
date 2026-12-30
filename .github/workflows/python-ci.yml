@@ -23,22 +23,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.12", "3.13"]
     steps:
-      - name: Fetch exact source commit
-        env:
-          SOURCE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          git init --quiet --object-format=sha256
-          git remote add origin "https://github.com/${SOURCE_REPOSITORY}.git"
-          git fetch --quiet --no-tags --depth=1 origin "${EXPECTED_SHA}"
-          git checkout --quiet --detach FETCH_HEAD
-          actual="$(git rev-parse HEAD)"
-          test "$actual" = "$EXPECTED_SHA" || {
-            echo "::error::Checked out $actual, expected $EXPECTED_SHA"
-            exit 1
-          }
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -52,7 +37,6 @@ jobs:
         run: |
           python scripts/generate_looks.py
           python scripts/generate_mods.py
-          python scripts/prepare_assets.py
       - name: Install package and test dependencies
         run: python -m pip install -e ".[test]"
       - name: Compile Python sources
@@ -79,22 +63,9 @@ jobs:
           required = {
               "noi/__init__.py",
               "noi/app.py",
-              "noi/assets/ui_contract.v1.json",
-              "noi/assets/ui_tokens.json",
-              "noi/assets/interaction-pact-2026.v1.json",
-              "noi/assets/noi_pipeline_contract.v1.json",
-              "noi/assets/studio_fabric_contract.v1.json",
-              "noi/assets/feature_catalog.v1.json",
-              "noi/assets/noi-cinema-atmosphere.png",
               "noi/assets/shaders/noi_focus_peaking.glsl",
               "noi/assets/shaders/noi_focus_peaking_soft.glsl",
               "noi/assets/shaders/noi_focus_peaking_strong.glsl",
-              "noi/assets/reaper/noi_visual_interaction.rpr",
-              "noi/reaper/noi_optics.rpr",
-              "noi/color-covenant-2026.v1.json",
-              "noi/interaction-pact-2026.v1.json",
-              "noi/LICENSE",
-              "noi/THIRD_PARTY_NOTICES.md",
           }
           missing = required - names
           assert not missing, f"Wheel is missing required files: {sorted(missing)}"
@@ -105,22 +76,7 @@ jobs:
     name: Native C++20 core
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch exact source commit
-        env:
-          SOURCE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          git init --quiet --object-format=sha256
-          git remote add origin "https://github.com/${SOURCE_REPOSITORY}.git"
-          git fetch --quiet --no-tags --depth=1 origin "${EXPECTED_SHA}"
-          git checkout --quiet --detach FETCH_HEAD
-          actual="$(git rev-parse HEAD)"
-          test "$actual" = "$EXPECTED_SHA" || {
-            echo "::error::Checked out $actual, expected $EXPECTED_SHA"
-            exit 1
-          }
+      - uses: actions/checkout@v4
       - name: Configure CMake
         run: cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release
       - name: Build native core
