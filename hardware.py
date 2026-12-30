@@ -20,6 +20,9 @@ class HardwareReport:
     ffmpeg_hwaccels: tuple[str, ...]
     nvidia_smi: str | None
     vulkaninfo: str | None
+    amd_smi: str | None
+    rocminfo: str | None
+    hipcc: str | None
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -51,4 +54,7 @@ def collect_hardware_report() -> HardwareReport:
         ffmpeg_hwaccels=accelerators,
         nvidia_smi=shutil.which("nvidia-smi"),
         vulkaninfo=shutil.which("vulkaninfo"),
+        amd_smi=shutil.which("amd-smi"),
+        rocminfo=shutil.which("rocminfo"),
+        hipcc=shutil.which("hipcc"),
     )
