@@ -7,7 +7,7 @@ namespace {
 
 constexpr std::uint32_t kMaxDimension = 16'384;
 constexpr std::uint32_t kMaxRateNumerator = 1'000'000;
-constexpr std::uint32_t kMaxRateDenominator = 1'000;
+constexpr std::uint32_t kMaxRateDenominator = 1'001;
 constexpr std::uint32_t kMinSampleRate = 8'000;
 constexpr std::uint32_t kMaxSampleRate = 384'000;
 constexpr std::uint16_t kMaxAudioChannels = 32;
