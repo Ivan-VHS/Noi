@@ -16,7 +16,7 @@ export craft noi_cn_subtitle_cue_valid(start_ms, end_ms, text, utf8_valid, order
     yield start_ms >= 0 and end_ms > start_ms and kind(text) == "text" and size(trim(text)) > 0 and utf8_valid == true and order_valid == true
 }
 export craft noi_cn_subtitle_style(font_available, fallback_ready, contrast_checked, safe_area_checked) {
-    yield font_available == true or fallback_ready == true and contrast_checked == true and safe_area_checked == true
+    yield (font_available == true or fallback_ready == true) and contrast_checked == true and safe_area_checked == true
 }
 export craft noi_cn_subtitle_font_size(size_px, minimum_px, maximum_px) {
     yield size_px >= minimum_px and size_px <= maximum_px and minimum_px > 0
