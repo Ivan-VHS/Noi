@@ -4,28 +4,9 @@
 **Target:** Windows and Linux desktop source release  
 **Verification environment:** Linux x86_64, Python 3.13, GNU C++ 14.2.0, FFmpeg/FFplay/ffprobe, Tk under Xvfb.
 
-## Reproducible clean-checkout build
+## Verified in this environment
 
-The Python package modules live at the repository root and are mapped to the installed `noi` package by setuptools. LUT, shader and mod payloads are deterministic generated resources, not manually maintained binary copies in Git.
-
-Run these commands from a fresh checkout before testing or packaging:
-
-```sh
-python scripts/generate_looks.py
-python scripts/generate_mods.py
-python scripts/prepare_assets.py
-python -m pip install -e ".[test]"
-python -m pytest -q
-python scripts/verify_ui_contract.py
-python -m noi --self-check
-python -m noi --release-check
-```
-
-The generators create 150 .cube LUTs, 12 standard shaders, 3 focus-peaking shaders and 33 safe .noi-mod archives beneath `assets/`. The release workflow verifies that these files are included in the wheel.
-
-## Previous release validation record (re-run by CI for this source revision)
-
-- Python test suite: **69 passed** (`python -m pytest -q`).
+- Python test suite: **69 passed** (`PYTHONPATH=src python -m pytest -q`).
 - `noi --self-check`: passed; 15 LUT categories, 150 LUTs, 12 standard shader resources, 27 lens profiles and 33 safe data-only mods.
 - `noi --release-check`: **PASS WITH WARNINGS**; no hard failures. A compatible local neural AI upscaler is not installed, so AI scaling remains unavailable.
 - UI contract: **32/32 invariants passed**; all 50 color rules and 50 interaction rules loaded and audited. WCAG AA contrast ratios pass; official APCA calibration still requires a target display.
@@ -81,4 +62,4 @@ $env:NOI_FFMPEG_DIR = 'C:\Tools\ffmpeg\bin'
 
 Expected outputs: `dist\Noi\Noi.exe` and `dist\installer\Noi-Setup-1.5.2-x64.exe`. These Windows PE files are not included as prebuilt artifacts in this Linux release.
 
-This status page records build evidence; it does not itself publish a remote release.
+No GitHub writes, commits, pushes or remote releases were performed by this local packaging task.

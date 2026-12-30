@@ -1,31 +1,24 @@
-# Noi: Offline-First Video Player and Look-Development Workstation
+# Noi 1.5.2 — CineCore Compact
 
-> A local desktop media application for video playback, visual review, image looks, lens profiles and motion-oriented tools.
+**Noi** is an offline-first desktop video player built around FFplay / FFmpeg. This release repairs the playback layout and condenses navigation without removing specialist functions.
 
-**English** · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
+## Compact, full-bleed interface
 
-## Features
-- Offline-first desktop video playback through FFplay/FFmpeg.
-- A full-stage 16:9 player with floating timeline, transport and contextual drawers.
-- Workspaces for Player, Image, Look, Lens, Motion and Tools.
-- Local look-development resources: 150 LUTs across 15 categories.
-- Lens and image resources, including 27 optical profiles.
-- Safe data-only mod packages and local review utilities.
-- A native C++20 helper for selected timecode, keyframe and image-analysis operations.
+The film owns the entire 16:9 client stage. Header, media metadata, time axis and transport are independent floating control surfaces; they no longer take height away from the video. Queue and inspector open as floating drawers and do not change the video viewport geometry.
 
-## Requirements
-- Python 3.10 or newer.
-- Pillow 10.4 or newer.
-- FFplay from FFmpeg on PATH for media playback.
-- A desktop environment supported by Tk/ttk.
-
-The repository supports Windows and Linux source workflows. The active desktop frontend is Tk/ttk and Canvas with FFplay/SDL playback.
+![Noi 1.5.2 — compact CineCore player](docs/screenshots/Noi-1.5.2-compact-player.png)
 
 The six workspaces are **Player**, **Image**, **Look**, **Lens**, **Motion** and **Tools**. Queue, Command Deck, inspector and fullscreen remain fixed in the header. The lower transport is grouped by task: open/queue/review on the left, stream movement in the centre, speed/mute/volume on the right.
 
 The queue and Tools drawer are examples of the advanced workspaces:
 
-See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the consolidated roadmap and capability-status rules. See [`docs/COMPACT-CINECORE-UI.md`](docs/COMPACT-CINECORE-UI.md) for the layout map and the full feature-to-workspace matrix. The 50-point input/interaction recommendations are tracked in [`docs/INTERACTION-PACT.md`](docs/INTERACTION-PACT.md); rules that require a GPU compositor, native accessibility bridge or specialized hardware are explicitly marked rather than represented as completed.
+![Noi 1.5.2 — Tools drawer](docs/screenshots/Noi-1.5.2-tools-drawer.png)
+
+Live media playback was also captured from an embedded FFplay session (the timestamp is rendered by the running player):
+
+![Noi 1.5.2 — live playback](docs/screenshots/Noi-1.5.2-live-playback.png)
+
+See [`docs/COMPACT-CINECORE-UI.md`](docs/COMPACT-CINECORE-UI.md) for the layout map and the full feature-to-workspace matrix. The 50-point input/interaction recommendations are tracked in [`docs/INTERACTION-PACT.md`](docs/INTERACTION-PACT.md); rules that require a GPU compositor, native accessibility bridge or specialized hardware are explicitly marked rather than represented as completed.
 
 ### All player functions remain available
 
@@ -81,11 +74,7 @@ The active desktop shell remains Tk/ttk with custom native Canvas controls; the 
 
 ```powershell
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe scripts/generate_looks.py
-.\.venv\Scripts\python.exe scripts/generate_mods.py
-.\.venv\Scripts\python.exe scripts/prepare_assets.py
-.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+.\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\python.exe -m noi
 ```
 
@@ -94,36 +83,54 @@ py -3 -m venv .venv
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --upgrade pip
-python scripts/generate_looks.py
-python scripts/generate_mods.py
-python scripts/prepare_assets.py
-python -m pip install -e ".[test]"
+python -m pip install -e .
 python -m noi
-~~~
+```
 
-## Verify the installation
-~~~bash
-python -m pytest -q
-python scripts/verify_ui_contract.py
+Python 3.10+ with Tk and FFmpeg (`ffplay`, `ffmpeg`, and preferably `ffprobe`) are required. Noi looks for FFplay in its app directory, `NOI_FFMPEG_DIR` or `PATH`.
+
+## Verification
+
+```bash
 python -m noi --self-check
+python -m noi --verify-ui-contract
 python -m noi --release-check
-~~~
+python scripts/verify_ui_contract.py
+python scripts/verify_gui.py
+python -m pytest -q
+cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release
+cmake --build build/native --config Release
+ctest --test-dir build/native --output-on-failure
+python scripts/verify_release_artifacts.py
+```
 
-The release check reports missing optional capabilities separately; an unavailable local neural upscaler does not mean that AI scaling is installed or enabled.
+`verify_gui.py` automatically launches under Xvfb when Linux has no working display connection.
 
-## Implementation boundaries
-The current GUI is not a completed C++23/Vulkan desktop renderer. The native C++20 helper supplements the Python/Tk frontend; it is not the active GUI renderer. Playback uses the local FFplay/SDL path. Telemetry and hardware values are not invented when no measurement adapter is present.
+## Built Linux packages
 
-## Documentation
-- [Build and release status](BUILD_STATUS.md)
-- [Feature matrix](FEATURE_MATRIX.md)
-- [Architecture and implementation notes](ARCHITECTURE.md)
-- [Security](SECURITY.md)
+The archive also contains verified Linux install artifacts in `release/`:
 
-## Contributing and license
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [LICENSE](LICENSE).
+- `release/Noi-1.5.2-amd64.deb` — Debian/Ubuntu package with a system launcher, desktop entry and icon. Dependencies include Python/Tk, Pillow and FFmpeg.
+- `release/noi_video_player-1.5.2-py3-none-any.whl` — Python wheel with the app and its media resources.
 
-## Visual help and quick reference
+See [`release/README.md`](release/README.md) for installation commands and exact package boundaries.
 
-Open the [Visual Help Atlas](VISUAL_HELP_ATLAS.md) for a compact project overview, the relevant visual reference or screenshot, a workflow diagram, first steps, and troubleshooting links.
+## Windows EXE and installer
+
+The archive includes `Build-Noi-Windows.cmd`, the PowerShell PyInstaller build and the Inno Setup 6 recipe. Build on Windows 10/11 x64 with Python 3.10+ (Tk enabled), a full shared FFmpeg `bin` runtime and Inno Setup 6:
+
+```powershell
+$env:NOI_FFMPEG_DIR = 'C:\Tools\ffmpeg\bin'
+.\Build-Noi-Windows.cmd
+```
+
+Expected outputs:
+
+- `dist\Noi\Noi.exe` — onedir app, with its PyInstaller runtime and FFmpeg DLLs beside it.
+- `dist\installer\Noi-Setup-1.5.2-x64.exe` — Inno Setup installer.
+
+These Windows binaries are not included as prebuilt files from this Linux build. The recipe verifies the FFmpeg binaries and runtime DLLs and refuses to produce a knowingly incomplete package.
+
+## Privacy, licensing and provenance
+
+Noi is local-first: no account, ads, analytics or telemetry service. App code is MIT. FFmpeg is a separate third-party project; redistribution obligations depend on the exact FFmpeg binary distribution. See `LICENSE`, `THIRD_PARTY_NOTICES.md` and `SECURITY.md`.
