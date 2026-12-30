@@ -1,0 +1,33 @@
+name: Noi Native Media Kernel
+
+on:
+  pull_request:
+    paths:
+      - "native/**"
+      - ".github/workflows/noi-native-media-kernel.yml"
+  push:
+    branches: [main]
+    paths:
+      - "native/**"
+      - ".github/workflows/noi-native-media-kernel.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-kernel:
+    name: CMake / C++20 / CTest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/native --config Release --parallel 2
+      - name: Test
+        run: ctest --test-dir build/native --build-config Release --output-on-failure
