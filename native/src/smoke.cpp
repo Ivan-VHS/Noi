@@ -61,6 +61,18 @@ int main() {
         std::cerr << "over-budget GPU timing did not lower quality\\n";
         return 1;
     }
+    for (std::uint32_t frame = 0; frame < 40U; ++frame) {
+        (void)quality_policy.evaluate(12.0);
+    }
+    if (quality_policy.stable_frames() != 40U) {
+        std::cerr << "stable GPU headroom counter mismatch\\n";
+        return 1;
+    }
+    if (quality_policy.evaluate(std::nullopt).stable_frames != 0U) {
+        std::cerr << "missing GPU timing did not reset the stable-headroom streak\\n";
+        return 1;
+    }
+
     QualityDecision quality_decision{};
     for (std::uint32_t frame = 0; frame < kQualityUpgradeStableFrames; ++frame) {
         quality_decision = quality_policy.evaluate(12.0);
