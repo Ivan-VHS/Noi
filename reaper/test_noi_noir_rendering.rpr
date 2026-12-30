@@ -20,6 +20,7 @@ assert(fallback[1].hdr_requested == true, "HDR request must be preserved")
 assert(fallback[1].hdr_state == "unavailable-sdr-fallback", "unverified FFplay output must not be labelled HDR")
 assert(fallback[1].shader_state == "source-only", "GLSL assets must not be claimed as active FFplay shaders")
 assert(fallback[1].shader_execution_verified == false, "missing GPU presenter must deny shader execution")
+assert(fallback[1].provider_receipt_valid == false, "unversioned FFplay host must not become a GPU provider")
 assert(fallback[1].gpu_timing_verified == false and fallback[1].adaptive_quality_enabled == false, "missing GPU telemetry must disable adaptive quality")
 
 make hdr_metadata := {
@@ -42,6 +43,9 @@ make output_profile := {
     "reference_white_nits": 100
 }
 make verified_gpu_host := {
+    "schema": "noi.host-provider.v1",
+    "provider_id": "noir-native-gpu",
+    "provider_generation": 3,
     "playback_backend": "native-provider",
     "active_presenter": "noi-native-gpu-presenter.v1",
     "capabilities": [
@@ -59,6 +63,7 @@ make verified_gpu_host := {
 make verified := noir["noi_noir_render_contract"]({}, preferences, verified_gpu_host)
 assert(verified[0] == "OK", "qualified provider evidence must produce a valid render contract")
 assert(verified[1].hdr_state == "verified-active", "HDR activates only after output verification")
+assert(verified[1].provider_receipt_valid == true and verified[1].provider_generation == 3, "hardware claims must be bound to an explicit provider generation")
 assert(verified[1].shader_execution_verified == true, "shader execution requires a verified native presenter")
 assert(verified[1].adaptive_quality_enabled == true, "adaptive quality requires verified GPU timing and memory budget")
 
