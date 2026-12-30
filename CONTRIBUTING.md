@@ -6,3 +6,7 @@
 4. Keep user mods data-only and bounded; no arbitrary executable hooks.
 5. Preserve offline-first behavior and zero telemetry.
 6. Run `python -m pytest -q`, `python -m noi --self-check`, and `python -m noi --release-check` before packaging.
+
+## Shared Ivan-VHS style contract
+
+Apply the shared [Ivan-VHS / Infernal Systems Manifesto](IVAN_VHS_STYLE_MANIFESTO.md) and repository [AI context](SYSTEM_CONTEXT.prompt). This shared layer supplements, and never weakens, this repository's local architecture, safety, security, licensing, API/ABI, source-of-truth and verification requirements. Reuse existing capabilities before introducing new subsystems; keep side effects, resource limits and maturity evidence explicit; update tests and documentation with affected contracts.
