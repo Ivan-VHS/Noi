@@ -23,7 +23,7 @@ export craft validate_media_descriptor(media) {
         when kind(media["fps_num"]) != "number" or kind(media["fps_den"]) != "number" {
             yield {"status": "BLOCKED", "code": "NOI-MEDIA-005", "reason": "frame rate must be an exact rational"}
         }
-        when media["fps_num"] < 1 or media["fps_den"] < 1 or media["fps_num"] > 1000000 or media["fps_den"] > 1000 {
+        when media["fps_num"] < 1 or media["fps_den"] < 1 or media["fps_num"] > 1000000 or media["fps_den"] > 1001 {
             yield {"status": "BLOCKED", "code": "NOI-MEDIA-006", "reason": "frame-rate rational is outside the supported range"}
         }
         change width := media["width"]
