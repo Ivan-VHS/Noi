@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 MODULE_ROOT = Path(__file__).resolve().parent
-SOURCE_ROOT = MODULE_ROOT.parents[1]
+SOURCE_ROOT = MODULE_ROOT if (MODULE_ROOT / "reaper").is_dir() else MODULE_ROOT.parents[1]
 # In a source checkout, keep the human-authored root RPR modules authoritative.
 # In a wheel/PyInstaller build, fall back to the packaged asset copies.
 PROJECT_ROOT = SOURCE_ROOT if (SOURCE_ROOT / "reaper").is_dir() else (MODULE_ROOT / "assets")

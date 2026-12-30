@@ -37,6 +37,7 @@ jobs:
         run: |
           python scripts/generate_looks.py
           python scripts/generate_mods.py
+          python scripts/prepare_assets.py
       - name: Install package and test dependencies
         run: python -m pip install -e ".[test]"
       - name: Compile Python sources
@@ -63,9 +64,22 @@ jobs:
           required = {
               "noi/__init__.py",
               "noi/app.py",
+              "noi/assets/ui_contract.v1.json",
+              "noi/assets/ui_tokens.json",
+              "noi/assets/interaction-pact-2026.v1.json",
+              "noi/assets/noi_pipeline_contract.v1.json",
+              "noi/assets/studio_fabric_contract.v1.json",
+              "noi/assets/feature_catalog.v1.json",
+              "noi/assets/noi-cinema-atmosphere.png",
               "noi/assets/shaders/noi_focus_peaking.glsl",
               "noi/assets/shaders/noi_focus_peaking_soft.glsl",
               "noi/assets/shaders/noi_focus_peaking_strong.glsl",
+              "noi/assets/reaper/noi_visual_interaction.rpr",
+              "noi/reaper/noi_optics.rpr",
+              "noi/color-covenant-2026.v1.json",
+              "noi/interaction-pact-2026.v1.json",
+              "noi/LICENSE",
+              "noi/THIRD_PARTY_NOTICES.md",
           }
           missing = required - names
           assert not missing, f"Wheel is missing required files: {sorted(missing)}"

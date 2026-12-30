@@ -1,4 +1,4 @@
-include README.md FEATURE_MATRIX.md LICENSE THIRD_PARTY_NOTICES.md
+include README.md FEATURE_MATRIX.md LICENSE THIRD_PARTY_NOTICES.md color-covenant-2026.v1.json interaction-pact-2026.v1.json
 recursive-include reaper *.rpr
 recursive-include docs *.md
 recursive-include packaging *
