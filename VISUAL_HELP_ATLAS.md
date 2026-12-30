@@ -33,4 +33,4 @@ flowchart LR
 
 ## Useful links
 
-[README](README.md) · [Quick start](БЫСТРЫЙ-СТАРТ-RU.md) · [Feature matrix](FEATURE_MATRIX.md) · [Build status](BUILD_STATUS.md) · [Support](SUPPORT.md)
+[README](README.md) · [Quick start](БЫСТРЫЙ-СТАРТ-RU.md) · [Feature matrix](FEATURE_MATRIX.md) · [Build status](BUILD_STATUS.md)
