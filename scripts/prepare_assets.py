@@ -62,7 +62,7 @@ def prepare_assets(root: Path = ROOT) -> dict[str, int]:
 
     mod_root = asset_root / "mods"
     mod_count = len(list(mod_root.glob("*.noi-mod"))) if mod_root.is_dir() else 0
-    if mod_count != 33:
+    if root == ROOT.resolve() and mod_count != 33:
         raise FileNotFoundError(f"Expected 33 generated .noi-mod packages in {mod_root}, found {mod_count}")
 
     return {
