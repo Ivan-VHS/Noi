@@ -33,7 +33,7 @@ int main() {
         const double gpu_ms = frame == 120 ? 20.0 : 10.0;
         if (!frame_metrics.record({frame, 3.0 + static_cast<double>(frame) / 100.0,
                                    gpu_ms, std::nullopt})) {
-            std::cerr << "frame telemetry rejected a valid sample\\n";
+            std::cerr << "frame telemetry rejected a valid sample\n";
             return 1;
         }
     }
@@ -41,35 +41,35 @@ int main() {
         !frame_metrics.p95_gpu_ms().has_value() ||
         std::abs(*frame_metrics.p95_gpu_ms() - 10.0) > 1e-9 ||
         frame_metrics.p95_present_ms().has_value()) {
-        std::cerr << "frame telemetry percentile mismatch\\n";
+        std::cerr << "frame telemetry percentile mismatch\n";
         return 1;
     }
     if (frame_metrics.record({120, 3.0, 10.0, std::nullopt}) ||
         frame_metrics.record({121, -1.0, 10.0, std::nullopt})) {
-        std::cerr << "frame telemetry accepted a duplicate or invalid sample\\n";
+        std::cerr << "frame telemetry accepted a duplicate or invalid sample\n";
         return 1;
     }
 
     AdaptiveQualityPolicy quality_policy({60, 1});
     if (quality_policy.evaluate(std::nullopt).tier != QualityTier::Ultra) {
-        std::cerr << "missing GPU timing changed quality\\n";
+        std::cerr << "missing GPU timing changed quality\n";
         return 1;
     }
     const auto downgrade = quality_policy.evaluate(18.0);
     if (downgrade.action != QualityAction::Downgrade ||
         downgrade.tier != QualityTier::High) {
-        std::cerr << "over-budget GPU timing did not lower quality\\n";
+        std::cerr << "over-budget GPU timing did not lower quality\n";
         return 1;
     }
     for (std::uint32_t frame = 0; frame < 40U; ++frame) {
         (void)quality_policy.evaluate(12.0);
     }
     if (quality_policy.stable_frames() != 40U) {
-        std::cerr << "stable GPU headroom counter mismatch\\n";
+        std::cerr << "stable GPU headroom counter mismatch\n";
         return 1;
     }
     if (quality_policy.evaluate(std::nullopt).stable_frames != 0U) {
-        std::cerr << "missing GPU timing did not reset the stable-headroom streak\\n";
+        std::cerr << "missing GPU timing did not reset the stable-headroom streak\n";
         return 1;
     }
 
@@ -79,7 +79,7 @@ int main() {
     }
     if (quality_decision.action != QualityAction::Upgrade ||
         quality_decision.tier != QualityTier::Ultra) {
-        std::cerr << "stable GPU headroom did not restore one quality tier\\n";
+        std::cerr << "stable GPU headroom did not restore one quality tier\n";
         return 1;
     }
 
