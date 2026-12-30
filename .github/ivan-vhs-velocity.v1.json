@@ -1,0 +1,91 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Ivan-VHS/Builder-UPT/main/schemas/ivan-vhs-velocity-profile.v1.schema.json",
+  "schema": "ivan-vhs.velocity-profile.v1",
+  "version": 1,
+  "project": {
+    "id": "noi",
+    "repository": "Ivan-VHS/Noi",
+    "role": "Offline-first desktop video playback, image look-development, lens and motion review workstation.",
+    "primary_lane": "Desktop Media & Look Development"
+  },
+  "style": {
+    "signature": "Ivan-VHS / VHS Signal Architect",
+    "operating_mode": [
+      "high-agency",
+      "builder-first",
+      "low-ceremony",
+      "evidence-led",
+      "reversible-by-default"
+    ],
+    "code": "Human-written, direct, cohesive functions, expressive names, no ornamental abstractions or generated-template sludge.",
+    "visual": "Black/graphite, white and signal-yellow; restrained VHS texture, clean hierarchy and low visual noise.",
+    "interaction": "Keyboard-first, fast feedback, a clear command surface and user-directed control."
+  },
+  "autonomy": {
+    "default_required_approvals_for_routine_changes": 0,
+    "do_not_forge_github_reviews": true,
+    "fast_lane": {
+      "enabled": true,
+      "opt_in_marker": "[VHS-FASTLANE]",
+      "label": "vhs:auto-merge",
+      "merge_method": "squash",
+      "requires_same_repository_branch": true,
+      "requires_all_workflows_success": true,
+      "requires_all_check_runs_success": true,
+      "docs_only": true,
+      "allowed_prefixes": [
+        "docs/"
+      ],
+      "allowed_root_files": [
+        "README.md",
+        "README.ru.md",
+        "README.uk.md",
+        "README.zh-CN.md",
+        "CHANGELOG.md"
+      ],
+      "blocked_prefixes": [
+        ".github/",
+        "app.py",
+        "application.py",
+        "ai_scale.py",
+        "color_pipeline.py",
+        "ffmpeg_player.py",
+        "filters.py",
+        "hardware.py",
+        "lookdev.py",
+        "materials.py",
+        "native/",
+        "shaders/",
+        "tests/",
+        "resources/",
+        "schemas/",
+        "ui_runtime.py",
+        "ui_contract.py",
+        "ui_tokens.json",
+        "docs/interaction/",
+        "docs/color-contract/"
+      ],
+      "max_changed_files": 25,
+      "max_changed_lines": 500
+    },
+    "human_review_required_for": [
+      "Preserve offline-first playback and current FFmpeg/FFplay integration contract.",
+      "Do not silently change color pipeline, LUT, lens, motion, timecode or media import semantics.",
+      "Keep claims about GPU compositor, hardware acceleration and accessibility evidence-based."
+    ]
+  },
+  "delivery": {
+    "build_orchestrator": "Builder-UPT",
+    "manifest": "builder-upt.json",
+    "fast_feedback": [
+      "python -m compileall -q .",
+      "python -m pytest -q"
+    ],
+    "verification_status": "partial-unverified-on-this-run"
+  },
+  "boundaries": [
+    "Preserve offline-first playback and current FFmpeg/FFplay integration contract.",
+    "Do not silently change color pipeline, LUT, lens, motion, timecode or media import semantics.",
+    "Keep claims about GPU compositor, hardware acceleration and accessibility evidence-based."
+  ]
+}
