@@ -14,11 +14,14 @@ class FoundationTests(unittest.TestCase):
  def test_project_analysis(self):
   with tempfile.TemporaryDirectory() as t:
    root=Path(t); (root/"player.py").write_text("pass\\n",encoding="utf-8"); self.assertEqual(analyze_project(root,PROFILE)["inventory"]["languages"]["Python"],1)
- def test_consolidation_review(self):
+ def test_consolidation_skips_distinct_domains(self):
   plan=consolidation_plan(PROFILE)
-  self.assertEqual(plan["proposals"][0]["domain"],"media")
-  self.assertEqual(plan["proposals"][0]["members"],["decoder","transport"])
-  self.assertTrue(plan["proposals"][0]["requires_review"])
+  self.assertEqual(plan["proposals"], [])
+  self.assertEqual({group["domain"] for group in plan["subsystem_groups"]}, {"media", "playback"})
+ def test_consolidation_marks_overlapping_domains_for_review(self):
+  profile={**PROFILE, "subsystems":[{"id":"decoder","domain":"media"},{"id":"encoder","domain":"media"}]}
+  proposal=consolidation_plan(profile)["proposals"][0]
+  self.assertTrue(proposal["requires_review"])
  def test_improver_backup(self):
   with tempfile.TemporaryDirectory() as t:
    root=Path(t); (root/"prefs.json").write_text('{"x":1}',encoding="utf-8"); out=improve_files(root,apply=True); self.assertTrue((root/out["changes"][0]["backup"]).is_file())

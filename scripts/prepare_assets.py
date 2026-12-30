@@ -12,6 +12,8 @@ ROOT_ASSETS = (
     "color-covenant-2026.v1.json",
     "feature_catalog.v1.json",
     "interaction-pact-2026.v1.json",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
     "noi-cinema-atmosphere.png",
     "noi-cinema-placeholder.png",
     "noi_pipeline_contract.v1.json",
@@ -57,6 +59,11 @@ def prepare_assets(root: Path = ROOT) -> dict[str, int]:
         raise FileNotFoundError(f"No Reaper modules found in {source_reaper}")
     for source in reaper_files:
         shutil.copy2(source, reaper_root / source.name)
+
+    mod_root = asset_root / "mods"
+    mod_count = len(list(mod_root.glob("*.noi-mod"))) if mod_root.is_dir() else 0
+    if root == ROOT.resolve() and mod_count != 33:
+        raise FileNotFoundError(f"Expected 33 generated .noi-mod packages in {mod_root}, found {mod_count}")
 
     return {
         "root_resources": copied_root_files,

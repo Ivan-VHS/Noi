@@ -38,7 +38,7 @@ def test_packaged_reaper_modules_match_normative_sources():
     from noi.rpr_contract import PROJECT_ROOT
 
     source_root = Path(__file__).resolve().parents[1] / "reaper"
-    packaged_root = Path(__file__).resolve().parents[1] / "src" / "noi" / "assets" / "reaper"
+    packaged_root = Path(__file__).resolve().parents[1] / "assets" / "reaper"
     assert PROJECT_ROOT == Path(__file__).resolve().parents[1]
     for source in source_root.glob("*.rpr"):
         assert (packaged_root / source.name).read_bytes() == source.read_bytes()
