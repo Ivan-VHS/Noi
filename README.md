@@ -65,3 +65,8 @@ Open the [Visual Help Atlas](VISUAL_HELP_ATLAS.md) for a compact project overvie
 ## Product visibility and creator growth
 
 See the [Noi SEO, Google visibility, SERM, SMM, CRM and ROI playbook](docs/GROWTH_VISIBILITY_PLAYBOOK_2026.md), [offline HTML audit tool](growth/search_visibility_audit.py) and [Google Sheets measurement workbook](growth/google_sheets_dashboard.gs). Noi is a local offline-first desktop app; its local media workflow is not presented as a public web service.
+
+
+## Market, enterprise and growth strategy
+
+See the [2027 market positioning, enterprise packaging, SaaS fit, SEO and 90-day growth plan](docs/GROWTH_VISIBILITY_PLAYBOOK_2026.md). It distinguishes current capabilities from commercial roadmap items and defines measurable adoption goals.
