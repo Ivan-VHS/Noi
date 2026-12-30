@@ -17,6 +17,26 @@ import "noi_kernel.rpr" as application_kernel
 
 export craft pipeline_order() {
     yield [
+        "demux_and_decode",
+        "field_order_analysis",
+        "motion_adaptive_deinterlace",
+        "source_cleanup_and_detail_recovery",
+        "bounded_user_mod_stages",
+        "optical_character_filtering",
+        "display_referred_3d_lut",
+        "ffmpeg_native_spatial_scaling",
+        "ffmpeg_focus_peaking_overlay",
+        "glsl_library_assets_not_executed_by_ffplay",
+        "display_color_management",
+        "presentation_and_telemetry",
+        "perceptual_ledger_reconciliation",
+        "automatic_quality_gap_work_orders",
+        "verified_delivery_gate"
+    ]
+}
+
+export craft kernel_pipeline_order() {
+    yield [
         "kernel_media_validation",
         "session_generation_guard",
         "demux_and_decode",
@@ -113,6 +133,7 @@ export craft build_kernelled_studio_plan(media, media_descriptor, preferences, h
     yield ["NOI_KERNELLED_STUDIO_PLAN", {
         "schema": "noi.kernelled-studio-plan.v2",
         "kernel": kernel_result[1],
+        "pipeline_order": kernel_pipeline_order(),
         "studio": studio_result,
         "execution_owner": "NOI_APPLICATION_KERNEL",
         "decoder_backend": "FFPLAY_FFMPEG_UNTIL_NATIVE_DECODER_QUALIFICATION"
