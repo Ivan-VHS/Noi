@@ -1,6 +1,4 @@
-"""Run the single Noi desktop application and its diagnostic commands."""
-
-from .application import main
+from .app import main
 
 if __name__ == "__main__":
     raise SystemExit(main())

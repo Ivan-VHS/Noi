@@ -57,7 +57,7 @@ def build_release_receipt() -> dict[str, Any]:
         absent_ids = [profile_id for profile_id in LENS_PROFILE_IDS.values() if f'"{profile_id}"' not in optics_source]
         if absent_ids:
             failures.append(f"Reaper optics catalogue is missing {len(absent_ids)} GUI profile ID(s)")
-    if not (ROOT / "THIRD_PARTY_NOTICES.md").is_file() or not (ROOT / "LICENSE").is_file():
+    if not (ASSET_ROOT / "THIRD_PARTY_NOTICES.md").is_file() or not (ASSET_ROOT / "LICENSE").is_file():
         failures.append("Packaged license or third-party notices are missing")
     ui_receipt = build_ui_contract_receipt()
     if ui_receipt["status"] == "FAIL":
@@ -127,7 +127,7 @@ def build_release_receipt() -> dict[str, Any]:
             "ui_contract_checks_passed": ui_receipt["passed"],
             "ui_contract_checks_total": ui_receipt["total"],
             "ui_contract_status": ui_receipt["status"],
-            "color_rules": sum(len(section.get("rules", [])) for section in json.loads((ROOT / "color-covenant-2026.v1.json").read_text(encoding="utf-8")).get("sections", [])),
+            "color_rules": sum(len(section.get("rules", [])) for section in json.loads((ASSET_ROOT / "color-covenant-2026.v1.json").read_text(encoding="utf-8")).get("sections", [])),
         },
         "failures": failures,
         "warnings": warnings,
