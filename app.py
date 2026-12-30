@@ -5,7 +5,6 @@ import json
 import logging
 import math
 import os
-import queue
 import re
 import subprocess
 import sys
@@ -16,6 +15,7 @@ from tkinter import filedialog, messagebox, simpledialog, ttk
 from typing import Any
 
 from . import APP_NAME, __version__
+from .application_kernel import ApplicationKernel, CancellationToken
 from .ai_scale import discover_backend
 from .ecosystem import integration_report, integration_statuses
 from .color_pipeline import COLOR_MODES, get_color_mode
@@ -149,6 +149,9 @@ class NoiApp:
         setup_logging()
         self.root = root
         self.settings = Settings()
+        self.kernel = ApplicationKernel(max_workers=2)
+        self.kernel.register_service("settings", self.settings)
+        self.kernel.register_service("media_probe", probe_media)
         self.player: FFmpegPlayer | None = None
         self.engine_error = ""
         self.queue: list[str] = []
@@ -162,11 +165,9 @@ class NoiApp:
         self.last_track_list: list[dict[str, Any]] = []
         self.audio_track_map: dict[str, int | str] = {}
         self.subtitle_track_map: dict[str, int | str] = {}
-        self._event_queue: queue.Queue[dict[str, Any]] = queue.Queue()
         self._closing = False
         self._resume_pending = 0.0
         self._last_ui_update = 0.0
-        self._media_info_queue: queue.Queue[MediaInfo] = queue.Queue()
         self.current_media_info: MediaInfo | None = None
         self.last_visual_plan: dict[str, Any] = {}
         self.study_store = StudyMarkerStore()
@@ -1798,6 +1799,7 @@ class NoiApp:
             self.player = FFmpegPlayer(video_widget_id=widget_id)
             self.player.set_viewport_size(self.video_frame.winfo_width(), self.video_frame.winfo_height())
             self.player.start(binary)
+            self.kernel.register_service("playback", self.player, replace=True)
             self.engine_error = ""
             self.engine_hint.configure(text=f"NOI MEDIA CORE  ·  {Path(binary).name}", fg=GREEN, cursor="arrow")
             self.status_text.configure(text="NOI MEDIA CORE ONLINE  ·  FFMPEG DECODE  ·  SDL VIDEO / AUDIO OUTPUT  ·  LOCAL FIRST")
@@ -1809,6 +1811,7 @@ class NoiApp:
             self._apply_video_pipeline()
             LOG.info("Noi FFmpeg playback core initialized without MPV")
         except Exception as exc:
+            self.kernel.unregister_service("playback")
             self.player = None
             self.engine_error = str(exc)
             self.engine_hint.configure(text="NOI MEDIA CORE FAILED  ·  SEE LOCAL LOG", fg=RED)
@@ -1819,6 +1822,13 @@ class NoiApp:
     def command(self, payload: list[Any]) -> None:
         if self.player and self.player.running:
             self.player.command(payload)
+
+    def _probe_media_task(self, token: CancellationToken, path: str) -> MediaInfo:
+        token.raise_if_cancelled()
+        probe = self.kernel.resolve_service("media_probe")
+        info = probe(path, is_cancelled=lambda: token.cancelled)
+        token.raise_if_cancelled()
+        return info
 
     def load_media(self, path: str) -> None:
         if not self.player or not self.player.running:
@@ -1833,8 +1843,14 @@ class NoiApp:
         media_label = Path(path).name if not path.startswith(("http://", "https://", "rtsp://", "rtmp://")) else path
         self.file_label.configure(text=self._ellipsize_middle(media_label, 68))
         if not path.startswith(("http://", "https://", "rtsp://", "rtmp://")):
-            import threading
-            threading.Thread(target=lambda p=path: self._media_info_queue.put(probe_media(p)), name="Noi-media-probe", daemon=True).start()
+            self.kernel.submit(
+                "media-probe",
+                lambda token, media_path=path: self._probe_media_task(token, media_path),
+                key="active-media-probe",
+                replace_key=True,
+            )
+        else:
+            self.kernel.cancel("active-media-probe")
         self._resume_pending = 0.0
         if self.settings.get("resume_playback") and path == self.settings.get("last_file"):
             self._resume_pending = max(0.0, float(self.settings.get("last_position", 0.0)))
@@ -2404,22 +2420,25 @@ class NoiApp:
     def _tick(self) -> None:
         if self._closing:
             return
-        while True:
-            try:
-                info = self._media_info_queue.get_nowait()
-            except queue.Empty:
-                break
-            if info.path == self.current_path:
-                self.current_media_info = info
-                self._resize_video_surface()
-                self._apply_video_pipeline()
-                self._refresh_frame_counter()
-                for key, value in (("container", info.container), ("codec", info.video_codec), ("resolution", info.resolution),
-                                   ("fps", info.fps), ("pixel_format", info.pixel_format), ("bit_depth", info.bit_depth),
-                                   ("color", info.color), ("bitrate", info.bitrate)):
-                    self._update_info(key, value)
-                if info.hdr:
-                    self.hdr_badge.configure(text="HDR", fg=CYAN)
+        for completion in self.kernel.drain_completions(limit=16):
+            if completion.name != "media-probe" or completion.cancelled:
+                continue
+            if completion.error is not None:
+                LOG.warning("Media metadata probe failed: %s", completion.error)
+                continue
+            info = completion.result
+            if not isinstance(info, MediaInfo) or info.path != self.current_path:
+                continue
+            self.current_media_info = info
+            self._resize_video_surface()
+            self._apply_video_pipeline()
+            self._refresh_frame_counter()
+            for key, value in (("container", info.container), ("codec", info.video_codec), ("resolution", info.resolution),
+                               ("fps", info.fps), ("pixel_format", info.pixel_format), ("bit_depth", info.bit_depth),
+                               ("color", info.color), ("bitrate", info.bitrate)):
+                self._update_info(key, value)
+            if info.hdr:
+                self.hdr_badge.configure(text="HDR", fg=CYAN)
         self._poll_pointer_activity()
         if self.player:
             if self.current_path:
@@ -3369,6 +3388,7 @@ class NoiApp:
         if self._closing:
             return
         self._closing = True
+        self.kernel.close(wait=False)
         if self._scope_preview is not None:
             self._scope_preview.stop()
         for surface in self._material_surfaces:

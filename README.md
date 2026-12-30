@@ -48,7 +48,7 @@ The current GUI is not a completed C++23/Vulkan desktop renderer. The native C++
 ## Documentation
 - [Build and release status](BUILD_STATUS.md)
 - [Feature matrix](FEATURE_MATRIX.md)
-- [Architecture and implementation notes](ARCHITECTURE.md)
+- [Production architecture and runtime contract](docs/PRODUCTION_ARCHITECTURE.md)
 - [Security](SECURITY.md)
 
 ## Contributing and license

@@ -1,7 +1,69 @@
 import json
-from types import SimpleNamespace
+import subprocess
+
+import pytest
 
 from noi.media_probe import MediaInfo, probe_media, recommend_scaler
+
+
+class ImmediateProbe:
+    def __init__(self, stdout: str, returncode: int = 0) -> None:
+        self.stdout = stdout
+        self.returncode = returncode
+
+    def communicate(self, timeout=None):
+        return self.stdout, ""
+
+    def poll(self):
+        return self.returncode
+
+    def terminate(self):
+        self.returncode = -15
+
+    def kill(self):
+        self.returncode = -9
+
+
+class BlockingProbe:
+    def __init__(self) -> None:
+        self.returncode = None
+        self.terminated = False
+
+    def communicate(self, timeout=None):
+        if self.terminated:
+            return "", ""
+        raise subprocess.TimeoutExpired("ffprobe", timeout)
+
+    def poll(self):
+        return self.returncode
+
+    def terminate(self):
+        self.terminated = True
+        self.returncode = -15
+
+    def kill(self):
+        self.returncode = -9
+
+
+class TimedOutProbe:
+    def __init__(self) -> None:
+        self.returncode = None
+        self.killed = False
+
+    def communicate(self, timeout=None):
+        if timeout is not None:
+            raise subprocess.TimeoutExpired("ffprobe", timeout)
+        return "", ""
+
+    def poll(self):
+        return self.returncode
+
+    def terminate(self):
+        self.returncode = -15
+
+    def kill(self):
+        self.killed = True
+        self.returncode = -9
 
 
 def test_probe_reads_codec_color_and_scan_type(monkeypatch, tmp_path):
@@ -15,7 +77,10 @@ def test_probe_reads_codec_color_and_scan_type(monkeypatch, tmp_path):
         }],
     }
     monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
-    monkeypatch.setattr("noi.media_probe.subprocess.run", lambda *a, **k: SimpleNamespace(returncode=0, stdout=json.dumps(payload)))
+    monkeypatch.setattr(
+        "noi.media_probe.subprocess.Popen",
+        lambda *args, **kwargs: ImmediateProbe(json.dumps(payload)),
+    )
     info = probe_media(str(tmp_path / "sample.avi"))
     assert info.container == "avi"
     assert info.video_codec == "mpeg2video"
@@ -29,6 +94,11 @@ def test_probe_reads_codec_color_and_scan_type(monkeypatch, tmp_path):
 
 def test_remote_stream_probe_is_local_only(monkeypatch):
     monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
+
+    def unexpected_process(*args, **kwargs):
+        raise AssertionError("remote streams must not be passed to ffprobe")
+
+    monkeypatch.setattr("noi.media_probe.subprocess.Popen", unexpected_process)
     assert probe_media("https://example.invalid/stream.m3u8").video_codec == "—"
 
 
@@ -46,6 +116,36 @@ def test_probe_uses_sample_aspect_for_anamorphic_display(monkeypatch, tmp_path):
         }],
     }
     monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
-    monkeypatch.setattr("noi.media_probe.subprocess.run", lambda *a, **k: SimpleNamespace(returncode=0, stdout=json.dumps(payload)))
+    monkeypatch.setattr(
+        "noi.media_probe.subprocess.Popen",
+        lambda *args, **kwargs: ImmediateProbe(json.dumps(payload)),
+    )
     info = probe_media(str(tmp_path / "anamorphic.mpg"))
     assert info.display_aspect == 4 / 3
+
+
+def test_cancelled_probe_terminates_its_child_process(monkeypatch, tmp_path):
+    process = BlockingProbe()
+    monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
+    monkeypatch.setattr("noi.media_probe.subprocess.Popen", lambda *args, **kwargs: process)
+    info = probe_media(
+        str(tmp_path / "cancel.mkv"),
+        timeout=10,
+        is_cancelled=lambda: True,
+    )
+    assert info.path.endswith("cancel.mkv")
+    assert process.terminated
+
+
+def test_probe_timeout_kills_a_stuck_ffprobe_process(monkeypatch, tmp_path):
+    process = TimedOutProbe()
+    monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
+    monkeypatch.setattr("noi.media_probe.subprocess.Popen", lambda *args, **kwargs: process)
+    info = probe_media(str(tmp_path / "stuck.mkv"), timeout=0.001)
+    assert info.path.endswith("stuck.mkv")
+    assert process.killed
+
+
+def test_invalid_probe_timeout_is_rejected():
+    with pytest.raises(ValueError):
+        probe_media("sample.mkv", timeout=float("nan"))

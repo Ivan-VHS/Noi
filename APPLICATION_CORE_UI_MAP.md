@@ -13,6 +13,18 @@ The repository already has a single desktop entry point and a searchable Ctrl+K 
 
 The application kernel owns project/media lifecycle, service and filter registration, task dispatch/cancellation, playback state, settings, accessibility, recent items, module integration and operation/error reporting. Media/color/lookdev semantics stay in their domain modules.
 
+## Implemented runtime foundation
+
+The application kernel is implemented in application_kernel.py and integrated into the existing shell:
+
+- A thread-safe service registry owns settings, media probing and the live playback adapter.
+- A bounded two-worker executor handles background operations.
+- Keyed tasks can replace and cancel obsolete work; each worker receives a cooperative cancellation token.
+- Worker results and exceptions are transferred as data records. Only the Tk main thread drains those records and updates widgets.
+- Local media metadata probing is the first integrated task. The ffprobe adapter terminates its child process on cancellation and enforces a hard timeout.
+
+This is a real runtime foundation, not a declaration that every row in the reachability map is already wired or that all release gates have passed.
+
 ## Implemented command reachability\n\nThe native Command Deck is opened with Ctrl+K. It provides fuzzy search, recent actions, and direct callbacks to the same services used by the visible inspector workspaces. The current deck declares more than 70 base actions and appends catalog-driven families for time seek, playback speed, aspect ratio, zoom, rotation, sync, subtitle/audio offsets, volume, decoder modes, picture presets, LUT categories/entries, lens profiles, upscalers, deinterlacers, color modes, mods, shaders and accessibility.\n\n## Module-to-UI map
 
 | Module | Main UI destination | Required reachable actions |
