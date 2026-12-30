@@ -119,11 +119,21 @@ export craft noi_noir_render_contract(media, preferences, host) {
     }
     make shader_state := "source-only"
     when shader_verified { change shader_state := "provider-verified" }
+    vary active_presenter := "ffplay-sdl-host"
+    when gpu_presenter_active { change active_presenter := "noi-native-gpu-presenter.v1" }
+    vary grain := 0
+    vary chromatic_aberration := 0
+    vary vignette := 0
+    vary exposure := 0
+    when "film_grain" in preferences { change grain := preferences.film_grain }
+    when "chromatic_aberration_px" in preferences { change chromatic_aberration := preferences.chromatic_aberration_px }
+    when "vignette_strength" in preferences { change vignette := preferences.vignette_strength }
+    when "exposure_ev" in preferences { change exposure := preferences.exposure_ev }
     yield ["OK", {
         "schema": NOI_NOIR_RENDER_SCHEMA,
         "shared_contract": NOI_SHARED_RENDER_SCHEMA,
         "playback_backend": playback_backend,
-        "active_presenter": if gpu_presenter_active then "noi-native-gpu-presenter.v1" else "ffplay-sdl-host",
+        "active_presenter": active_presenter,
         "hdr_requested": hdr_requested,
         "hdr_state": hdr_state,
         "shader_state": shader_state,
@@ -132,10 +142,10 @@ export craft noi_noir_render_contract(media, preferences, host) {
         "memory_budget_verified": memory_budget_verified,
         "adaptive_quality_enabled": adaptive_quality,
         "post_process": {
-            "film_grain": if "film_grain" in preferences then preferences.film_grain else 0,
-            "chromatic_aberration_px": if "chromatic_aberration_px" in preferences then preferences.chromatic_aberration_px else 0,
-            "vignette_strength": if "vignette_strength" in preferences then preferences.vignette_strength else 0,
-            "exposure_ev": if "exposure_ev" in preferences then preferences.exposure_ev else 0
+            "film_grain": grain,
+            "chromatic_aberration_px": chromatic_aberration,
+            "vignette_strength": vignette,
+            "exposure_ev": exposure
         },
         "metrics_policy": "unknown-until-measured",
         "network_required": false
