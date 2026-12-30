@@ -1,49 +1,35 @@
-# Noi — Offline Playback and Look-Development Workstation
+# Noi — CineCore Offline Review Workstation
 
-**Document type:** Product Core contract v1  
-**Status:** Architecture target and consolidation guide. Playback, media analysis and optional neural capabilities must retain their actual backend availability and maturity.
+**Signature feature:** a full-stage offline media player connected to Look, Lens, Motion and Review workspaces through one shared asset/timecode model and one searchable Command Deck.
 
-## Signature feature
+## The recognizable workflow
 
-Noi's defining feature is an **offline media-review workstation** that unifies video playback with look development, lens profiles, motion-oriented tools and local review utilities. Its native Command Deck searches the same actions and catalogs used by the workspaces.
+**Open → Play → Inspect → Look → Review → Hand off.**
 
-## Canonical review flow
+Noi is not a collection of unrelated media utilities. Every workspace operates on the same source identity, playback session, timecode and local review context. The Command Deck exposes the same registered actions as the UI.
 
-1. Open a local media asset and inspect its technical metadata.
-2. Play and navigate through the shared timeline/timecode model.
-3. Apply or compare local looks and LUT resources.
-4. Select and review applicable lens/optical profiles.
-5. Use supported motion, image-analysis and review utilities.
-6. Save review state and local decisions in the canonical project/session model.
-7. Export or hand off review information without requiring a hosted service.
+## The product's defining modules
 
-## One workstation core
+- **Player:** FFplay/FFmpeg/SDL playback, queue, transport and source metadata.
+- **Image / Look:** image controls, local LUT catalogue and A/B/C comparison.
+- **Lens:** optical profiles and focus-assist tools.
+- **Motion:** cadence, frame stepping, timecode and review markers.
+- **Tools / Review:** safe data-only mods, stream utilities and diagnostics.
+- **Command Deck:** one searchable action registry shared with the visible workspaces.
 
-- **Media/session model:** owns asset identity, playback position, timecode and review state.
-- **Playback adapter:** owns FFmpeg/FFplay/SDL integration and reports actual device/backend availability.
-- **Look and lens catalogs:** own LUT and optical-profile metadata; presentation workspaces do not create duplicate catalogs.
-- **Image/motion tools:** operate on shared asset and timecode contracts.
-- **Command Deck:** indexes the same application action registry and catalog services as the Player, Look, Lens, Motion, A/V, Mods, Review and System workspaces.
-- **Native C++ helper:** supplies bounded low-level operations through a defined interface; it does not become a second desktop application or claim to be the active GUI renderer.
+## Canonical implementation authority
 
-## Integration rules
+- [Root architecture](ARCHITECTURE.md) — current runtime, ownership and data flow.
+- [Feature matrix](FEATURE_MATRIX.md) — implemented, engine-dependent and extension capabilities.
+- [Build status](BUILD_STATUS.md) — build, test and release evidence.
+- [Compact CineCore UI](docs/COMPACT-CINECORE-UI.md) and [Interaction Pact](docs/INTERACTION-PACT.md) — UI behavior and controls.
 
-- Keep one media/session identity across playback and every review workspace.
-- Treat a workspace as a view over shared services, not as an independent application with its own asset database.
-- The Command Deck invokes existing registered actions; it does not implement parallel command behavior.
-- Make optional upscaling or neural capabilities explicit and unavailable when no compatible local backend/model is installed.
-- Preserve offline-first operation and do not require network access for local playback and look review.
-- Keep media playback adapters separate from VentuSample's audio-production engine.
+This file is the product-facing identity card, not a second implementation specification. The linked architecture, feature matrix and tests remain authoritative.
 
-## Acceptance gates
+## Boundaries
 
-- The same asset and timecode state are visible consistently across Player, Look, Lens, Motion and Review.
-- Command Deck results resolve to the same action identifiers used by the visible workspaces.
-- Missing FFmpeg or optional neural backends are reported explicitly without fabricated capabilities.
-- Catalog resources are validated and indexed from one canonical source.
-- The UI contract checks confirm workspace and command parity.
-- Offline review workflows remain functional without a hosted service.
+The current GUI remains Python/Tk/Canvas and the playback path remains FFplay/SDL; the C++20 helper supplements selected operations. Noi does not claim a completed Vulkan desktop renderer or an installed neural upscaler. Ordinary video audio playback is supported separately from audio production: VentuSample remains the sole audio/DSP owner.
 
-## Product boundary
+## Verification
 
-Noi is an offline playback and visual look-development workstation. Its current frontend remains Tk/ttk with Canvas and FFplay/SDL playback; the repository does not claim a completed C++23/Vulkan desktop renderer or an installed neural upscaler by default.
+`python -m pytest -q`, `python scripts/verify_ui_contract.py`, `python -m noi --self-check`, and `python -m noi --release-check`.
