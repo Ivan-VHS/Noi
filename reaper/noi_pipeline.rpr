@@ -104,12 +104,12 @@ export craft build_unified_studio_plan(media, preferences, host, adapter_states)
 
 # This entry point accepts a normalized noi.media-descriptor.v2 object.
 # Existing build_playback_plan callers remain compatible with their v1 input.
-export craft build_kernelled_studio_plan(media_descriptor, preferences, host, adapter_states) {
+export craft build_kernelled_studio_plan(media, media_descriptor, preferences, host, adapter_states) {
     make kernel_result := application_kernel["build_kernel_plan"](media_descriptor, preferences, host)
     when kernel_result[0] != "READY" {
         yield ["BLOCKED", kernel_result]
     }
-    make studio_result := build_unified_studio_plan(media_descriptor, preferences, host, adapter_states)
+    make studio_result := build_unified_studio_plan(media, preferences, host, adapter_states)
     yield ["NOI_KERNELLED_STUDIO_PLAN", {
         "schema": "noi.kernelled-studio-plan.v2",
         "kernel": kernel_result[1],
