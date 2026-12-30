@@ -65,3 +65,11 @@ Open the [Visual Help Atlas](VISUAL_HELP_ATLAS.md) for a compact project overvie
 ## Product visibility and creator growth
 
 See the [Noi SEO, Google visibility, SERM, SMM, CRM and ROI playbook](docs/GROWTH_VISIBILITY_PLAYBOOK_2026.md), [offline HTML audit tool](growth/search_visibility_audit.py) and [Google Sheets measurement workbook](growth/google_sheets_dashboard.gs). Noi is a local offline-first desktop app; its local media workflow is not presented as a public web service.
+
+ 
+## Repository engineering map
+
+- [Engineering completeness profile](repository-completeness.v1.json)
+- [Repository engineering guide](docs/REPOSITORY_ENGINEERING_COMPLETENESS_V1.md)
+- [Continuity Doctrine](docs/CONTINUITY_DOCTRINE_V1.md)
+- [Continuity Evidence Ledger](docs/CONTINUITY_EVIDENCE_LEDGER_V1.json)
