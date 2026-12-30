@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 from noi.rpr_contract import load_contract, source_modules, validate_rpr_sources
 
 
