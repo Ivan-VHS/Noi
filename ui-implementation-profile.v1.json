@@ -1,0 +1,61 @@
+{
+  "schema": "ivhs.ui-implementation-profile.v1",
+  "version": "1.0.0",
+  "repository": "Ivan-VHS/Noi",
+  "product": "Noi Video Workstation",
+  "status": "existing-native-ui-command-deck-integrated",
+  "primary_surface": "application.py → app.py (Tk/ttk native desktop; Ctrl+K Command Deck)",
+  "renderer": {
+    "framework": "Tk/ttk native desktop + Canvas surfaces",
+    "language": "Python desktop/domain modules + FFplay/FFmpeg playback + bounded C++20 helper",
+    "platform": "Windows and Linux desktop",
+    "maturity": "implemented"
+  },
+  "supporting_stack": [
+    "Python",
+    "Tk/ttk",
+    "FFplay/FFmpeg",
+    "Pillow",
+    "native C++20 media helper",
+    "dynamic Command Deck registry",
+    "local JSON settings and study markers"
+  ],
+  "shared_contracts": [
+    "ui_contract.py playback-state contract",
+    "ui_tokens.json semantic token contract",
+    "Noi media probe and filter contracts",
+    "VentuSample external audio-production boundary"
+  ],
+  "owned_surfaces": [
+    "Media library and queue",
+    "Playback transport and fullscreen cinema stage",
+    "Picture/filter controls and presets",
+    "150-entry LUT catalog and shader stack",
+    "Lens/optical profiles",
+    "Motion/deinterlace/upscale and frame review",
+    "Audio/subtitle tracks and A/V sync",
+    "Data-only mods",
+    "Study markers and exports",
+    "Ecosystem status and diagnostics",
+    "Ctrl+K Command Deck with fuzzy search, recents and dynamically generated commands"
+  ],
+  "guardrails": [
+    "Tk/ttk and Canvas remain the active native desktop runtime; no WebView UI.",
+    "Ctrl+K Command Deck is the canonical action registry; do not maintain a competing action list.",
+    "The Command Deck includes media, playback, picture, look, lens, motion, A/V, mods, review, accessibility, workspaces and dynamic LUT/shader/profile actions.",
+    "Unavailable FFmpeg/GPU/AI features remain unavailable and are never represented as successful processing.",
+    "No audio production/DSP ownership is added; playback stays with FFplay/FFmpeg and production belongs to VentuSample.",
+    "Long-running media operations stay off the Tk event loop and report cancellation/error states."
+  ],
+  "next_steps": [
+    "Add a contract test for Command Deck callback registration and dynamic catalog generation.",
+    "Add screenshot and keyboard-focus tests for command search, inspector tabs and responsive layouts.",
+    "Keep generated LUT/mod/shader registries synchronized with the command index."
+  ],
+  "validation": [
+    "Run the full pytest suite, verify_ui_contract.py, --self-check and --release-check.",
+    "Test Command Deck search, fuzzy ranking, recent actions and dynamic catalog entries.",
+    "Test missing FFplay, unavailable hardware decoder, AI backend unavailable, corrupt media, cancelled filters and empty queues.",
+    "Test keyboard navigation, high-DPI scaling and responsive desktop widths."
+  ]
+}
