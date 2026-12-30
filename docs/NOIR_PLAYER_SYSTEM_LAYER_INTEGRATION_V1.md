@@ -39,6 +39,7 @@ The Noir integration is additive. It does not introduce a second player, a compe
 - PQ/HLG output is marked active only when metadata and output profile match, the host has display enumeration/HDR metadata/surface capabilities, and the provider supplies an explicit verified output-mode receipt.
 - Otherwise the contract reports an SDR fallback. It does not label the stream HDR merely because the input is HDR.
 - Shader assets become provider-verified only when a named Noi GPU presenter and the required compile/pipeline/submit/fence/surface capabilities are all present, and the provider confirms that the shader runtime is verified.
+- Every hardware claim is bound to a versioned host receipt with provider ID and generation. A stale or unversioned provider record cannot activate GPU/HDR features.
 - GPU timing requires a verified timestamp provider. Memory-budget availability is separate.
 - Adaptive quality requires both verified GPU timing and verified memory-budget data. CPU wall time is not used as a substitute for GPU time.
 - Grain, chromatic aberration, vignette and exposure retain the shared Reaper numeric bounds.
