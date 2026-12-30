@@ -28,6 +28,7 @@ export craft pipeline_order() {
         "display_referred_3d_lut",
         "ffmpeg_native_spatial_scaling",
         "ffmpeg_focus_peaking_overlay",
+        "glsl_library_assets_not_executed_by_ffplay",
         "display_color_management",
         "presentation_and_telemetry",
         "perceptual_ledger_reconciliation",
