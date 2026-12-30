@@ -1,5 +1,8 @@
 # Noi: Offline-First Video Player and Look-Development Workstation
 
+> **Shared style canon:** [Ivan-VHS / Infernal Systems](IVAN_VHS_STYLE_MANIFESTO.md) · [AI context](SYSTEM_CONTEXT.prompt)
+
+
 > A local desktop media application for video playback, visual review, image looks, lens profiles and motion-oriented tools.
 
 **English** · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
