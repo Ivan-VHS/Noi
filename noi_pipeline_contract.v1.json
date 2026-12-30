@@ -5,8 +5,6 @@
   "source_language": "Reaper",
   "source_of_truth": "reaper/noi_pipeline.rpr",
   "pipeline_order": [
-    "kernel_media_validation",
-    "session_generation_guard",
     "demux_and_decode",
     "field_order_analysis",
     "motion_adaptive_deinterlace",
@@ -231,5 +229,24 @@
       "shader assets are not treated as executed without a shader executor"
     ]
   },
-  "studio_plan_contract": "noi.kernelled-studio-plan.v2"
+  "studio_plan_contract": "noi.kernelled-studio-plan.v2",
+  "kernel_pipeline_order": [
+    "kernel_media_validation",
+    "session_generation_guard",
+    "demux_and_decode",
+    "field_order_analysis",
+    "motion_adaptive_deinterlace",
+    "source_cleanup_and_detail_recovery",
+    "bounded_user_mod_stages",
+    "optical_character_filtering",
+    "display_referred_3d_lut",
+    "ffmpeg_native_spatial_scaling",
+    "ffmpeg_focus_peaking_overlay",
+    "glsl_library_assets_not_executed_by_ffplay",
+    "display_color_management",
+    "presentation_and_telemetry",
+    "perceptual_ledger_reconciliation",
+    "automatic_quality_gap_work_orders",
+    "verified_delivery_gate"
+  ]
 }
