@@ -130,6 +130,8 @@ jobs:
         run: |
           python -m reaper --check reaper/noi_quality_ledger.rpr
           python -m reaper --check reaper/noi_pipeline.rpr
+          python -m reaper --check reaper/noi_kernel.rpr
+          python -m reaper --check tests/noi_kernel.rpr
           python -m reaper --check tests/quality_ledger.rpr
 
   native:
