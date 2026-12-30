@@ -7,6 +7,7 @@ import "noi_focus.rpr" as focus
 import "noi_mods.rpr" as mods
 import "noi_dind_bridge.rpr" as dind
 import "noi_ecosystem.rpr" as ecosystem
+import "noi_quality_ledger.rpr" as quality_ledger
 # Four unified functional surfaces. The companion Python adapter executes
 # the same versioned contracts and reports unsupported host features honestly.
 import "noi_cinecore_engine.rpr" as cinecore
@@ -26,9 +27,11 @@ export craft pipeline_order() {
         "display_referred_3d_lut",
         "ffmpeg_native_spatial_scaling",
         "ffmpeg_focus_peaking_overlay",
-        "glsl_library_assets_not_executed_by_ffplay",
         "display_color_management",
-        "presentation_and_telemetry"
+        "presentation_and_telemetry",
+        "perceptual_ledger_reconciliation",
+        "automatic_quality_gap_work_orders",
+        "verified_delivery_gate"
     ]
 }
 
@@ -66,18 +69,33 @@ export craft build_playback_plan(media, preferences, host) {
         "mod": mod_result,
         "scale": scale_result,
         "color": color_contract(),
+        "quality_ledger": quality_ledger["noi_ledger_contract"](),
         "ecosystem": ecosystem["integration_contract"](),
         "execution_owner": "FFPLAY_FFMPEG_AND_OPTIONAL_LOCAL_HOSTS",
         "unknown_capabilities_fail_closed": true
     }]
 }
 
+export craft build_quality_ledger(target_spec, profile_id, evidence, host) {
+    make target := quality_ledger["noi_ledger_target"](target_spec, profile_id)
+    when target["status"] == "BLOCKED" {
+        yield ["BLOCKED", target]
+    }
+    make reconciliation := quality_ledger["noi_ledger_reconcile"](target, evidence)
+    make completion := quality_ledger["noi_ledger_auto_complete"](target, evidence, host)
+    yield ["NOI_QUALITY_LEDGER_READY", target, reconciliation, completion]
+}
+
+export craft quality_ledger_contract() {
+    yield quality_ledger["noi_ledger_contract"]()
+}
 
 export craft build_unified_studio_plan(media, preferences, host, adapter_states) {
     yield [
         cinecore["cinecore_function"](media, preferences, host),
         visual_lab["visual_lab_function"](media, preferences, host),
         motion_review["motion_review_function"](media, preferences),
-        studio_control["studio_control_function"](host, adapter_states)
+        studio_control["studio_control_function"](host, adapter_states),
+        quality_ledger["noi_ledger_contract"]()
     ]
 }
