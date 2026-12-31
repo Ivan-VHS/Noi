@@ -30,7 +30,7 @@ def verify() -> dict:
     covenant = json.loads((ROOT / "design/visual-covenant.v1.json").read_text(encoding="utf-8"))
     color_covenant = json.loads((ROOT / "design/color-covenant-2026.v1.json").read_text(encoding="utf-8"))
     interaction_pact = json.loads((ROOT / "design/interaction-pact-2026.v1.json").read_text(encoding="utf-8"))
-    app_source = (ROOT / "src/noi/app.py").read_text(encoding="utf-8")
+    app_source = (ROOT / "app.py").read_text(encoding="utf-8")
     colors = tokens["color"]
     metrics = tokens["metrics"]
     layers = tokens["layers"]
