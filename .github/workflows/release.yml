@@ -199,7 +199,7 @@ jobs:
   publish-release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [build-linux, build-windows]
-    uses: Ivan-VHS/Reaper/.github/workflows/reusable-release-bundle.yml@rebuild/release-bundle-contract-2026-12-31
+    uses: Ivan-VHS/Reaper/.github/workflows/reusable-release-bundle.yml@release/reusable-bundle-v1
     with:
       artifact_pattern: "Noi-*-release"
       release_title: "Noi 1.5.2 — Signal Cinema"
