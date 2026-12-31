@@ -18,6 +18,11 @@ def test_prepare_assets_copies_runtime_contracts_and_media(tmp_path):
     reaper_source.parent.mkdir(parents=True, exist_ok=True)
     reaper_source.write_text("export craft\nyield\n", encoding="utf-8")
 
+    mods_root = tmp_path / "assets" / "mods"
+    mods_root.mkdir(parents=True, exist_ok=True)
+    for index in range(33):
+        (mods_root / f"fixture-{index:02d}.noi-mod").write_bytes(b"fixture mod package")
+
     result = prepare_assets(tmp_path)
 
     assert result == {"root_resources": len(ROOT_ASSETS), "focus_shaders": 3, "reaper_assets": 1}
