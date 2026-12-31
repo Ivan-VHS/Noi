@@ -1,0 +1,213 @@
+name: Noi Cross-Platform Release
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - "pyproject.toml"
+      - "application.py"
+      - "app.py"
+      - "release_gate.py"
+      - "assets/**"
+      - "scripts/**"
+      - "tests/**"
+      - "packaging/windows/**"
+      - "requirements-build.txt"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noi-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-linux:
+    name: Linux x86_64 wheel and offline release bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install FFmpeg for integration tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Verify release tag matches package version
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          test "$GITHUB_REF_NAME" = "v$version" || {
+            echo "Release tag $GITHUB_REF_NAME does not match package version v$version." >&2
+            exit 1
+          }
+      - name: Generate deterministic media assets
+        run: |
+          python scripts/generate_looks.py
+          python scripts/generate_mods.py
+          python scripts/prepare_assets.py
+      - name: Install package and test dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[test]"
+      - name: Compile sources and run complete test suite
+        run: |
+          python -m compileall -q .
+          python -m pytest -q
+      - name: Verify UI contract, bundled resources and release gate
+        run: |
+          python scripts/verify_ui_contract.py
+          python -m noi --self-check
+          python -m noi --release-check
+      - name: Build and inspect wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip wheel --no-deps . --wheel-dir dist
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          wheels = list(Path("dist").glob("*.whl"))
+          assert len(wheels) == 1, f"Expected one wheel, found {len(wheels)}"
+          with ZipFile(wheels[0]) as wheel:
+              names = set(wheel.namelist())
+          required = {
+              "noi/__init__.py",
+              "noi/app.py",
+              "noi/assets/ui_contract.v1.json",
+              "noi/assets/ui_tokens.json",
+              "noi/assets/interaction-pact-2026.v1.json",
+              "noi/assets/noi_pipeline_contract.v1.json",
+              "noi/assets/studio_fabric_contract.v1.json",
+              "noi/assets/feature_catalog.v1.json",
+              "noi/assets/noi-cinema-atmosphere.png",
+              "noi/assets/shaders/noi_focus_peaking.glsl",
+              "noi/assets/shaders/noi_focus_peaking_soft.glsl",
+              "noi/assets/shaders/noi_focus_peaking_strong.glsl",
+              "noi/assets/reaper/noi_visual_interaction.rpr",
+              "noi/reaper/noi_optics.rpr",
+              "noi/reaper/noi_quality_ledger.rpr",
+              "noi/color-covenant-2026.v1.json",
+              "noi/interaction-pact-2026.v1.json",
+              "noi/LICENSE",
+              "noi/THIRD_PARTY_NOTICES.md",
+          }
+          missing = required - names
+          assert not missing, f"Wheel is missing required files: {sorted(missing)}"
+          assert sum(name.endswith(".cube") for name in names) == 150
+          assert sum(name.endswith(".noi-mod") for name in names) == 33
+          PY
+      - name: Install and smoke-test the built wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/noi-release-venv"
+          "$RUNNER_TEMP/noi-release-venv/bin/python" -m pip install --no-deps dist/*.whl
+          "$RUNNER_TEMP/noi-release-venv/bin/python" -m noi --self-check
+          "$RUNNER_TEMP/noi-release-venv/bin/python" -m noi --release-check
+      - name: Assemble Linux release bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-package
+          cp dist/*.whl README.md LICENSE THIRD_PARTY_NOTICES.md release-package/
+          cp BUILD_STATUS.md release-package/
+          tar -czf "Noi-linux-x86_64-wheel.tar.gz" -C release-package .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Noi-linux-x86_64-release
+          path: |
+            dist/*.whl
+            Noi-linux-x86_64-wheel.tar.gz
+          if-no-files-found: error
+          retention-days: 90
+
+  build-windows:
+    name: Windows x64 portable application and installer
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Require the complete licensed shared FFmpeg runtime
+        shell: pwsh
+        env:
+          NOI_FFMPEG_DIR: ${{ vars.NOI_FFMPEG_DIR }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:NOI_FFMPEG_DIR)) {
+            throw "Configure the repository Actions variable NOI_FFMPEG_DIR with the complete shared FFmpeg bin directory before creating a Windows release."
+          }
+          if (-not (Test-Path -LiteralPath $env:NOI_FFMPEG_DIR -PathType Container)) {
+            throw "NOI_FFMPEG_DIR does not point to an existing directory."
+          }
+          foreach ($name in @("ffplay.exe", "ffmpeg.exe", "ffprobe.exe")) {
+            if (-not (Test-Path -LiteralPath (Join-Path $env:NOI_FFMPEG_DIR $name) -PathType Leaf)) {
+              throw "The selected FFmpeg runtime is missing $name."
+            }
+          }
+          $dlls = @(Get-ChildItem -LiteralPath $env:NOI_FFMPEG_DIR -Filter "*.dll" -File)
+          if ($dlls.Count -eq 0) {
+            throw "The selected FFmpeg runtime has no shared DLLs."
+          }
+      - name: Install Inno Setup 6
+        run: choco install innosetup --yes --no-progress
+      - name: Build complete application directory and installer
+        shell: pwsh
+        env:
+          NOI_FFMPEG_DIR: ${{ vars.NOI_FFMPEG_DIR }}
+        run: .\packaging\windows\build_windows.ps1
+      - name: Verify portable application and installer contents
+        shell: pwsh
+        run: |
+          $app = "dist/Noi/Noi.exe"
+          $installer = "dist/installer/Noi-Setup-1.5.2-x64.exe"
+          foreach ($path in @($app, $installer)) {
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+              throw "Required release file is missing: $path"
+            }
+          }
+          foreach ($runtime in @("ffplay.exe", "ffmpeg.exe", "ffprobe.exe")) {
+            if (-not (Test-Path -LiteralPath (Join-Path "dist/Noi" $runtime) -PathType Leaf)) {
+              throw "Portable application is missing $runtime."
+            }
+          }
+          $dlls = @(Get-ChildItem -LiteralPath "dist/Noi" -Filter "*.dll" -File)
+          if ($dlls.Count -eq 0) { throw "Portable application has no FFmpeg runtime DLLs." }
+          & "dist/Noi/Noi.exe" --self-check
+          if ($LASTEXITCODE -ne 0) { throw "Packaged Noi self-check failed." }
+          Compress-Archive -Path "dist/Noi/*" -DestinationPath "Noi-windows-x64-portable.zip" -Force
+          Copy-Item $installer "Noi-Setup-1.5.2-x64.exe"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Noi-windows-x64-release
+          path: |
+            Noi-windows-x64-portable.zip
+            Noi-Setup-1.5.2-x64.exe
+          if-no-files-found: error
+          retention-days: 90
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-linux, build-windows]
+    uses: Ivan-VHS/Reaper/.github/workflows/reusable-release-bundle.yml@rebuild/release-bundle-contract-2026-12-31
+    with:
+      artifact_pattern: "Noi-*-release"
+      release_title: "Noi 1.5.2 — Signal Cinema"
+      draft: true
+      prerelease: false
+      platform: "windows-x64,linux-x86_64-wheel"
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+      attestations: write
