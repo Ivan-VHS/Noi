@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-libdir = root.parent / "zig-out" / "lib"
+libdir = root / "zig-out" / "lib"
 if sys.platform == "win32":
     candidates = [libdir / "ivhs_noi_zig.dll"]
 elif sys.platform == "darwin":
