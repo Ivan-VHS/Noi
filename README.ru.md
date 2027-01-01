@@ -8,13 +8,13 @@
 
 [English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-<img src="https://img.shields.io/badge/Desktop-Python%20%2B%20Tk-171717?style=for-the-badge" alt="Настольная среда Python Tk" />
+<img src="https://img.shields.io/badge/Workflow-Reaper%20%28.rpr%29-171717?style=for-the-badge" alt="Reaper workflow and C++20 media host" />
 <img src="https://img.shields.io/badge/Playback-FFmpeg%20%2F%20FFplay-f0c94a?style=for-the-badge" alt="FFmpeg и FFplay" />
 <img src="https://img.shields.io/badge/Native%20helper-C%2B%2B20-171717?style=for-the-badge" alt="Нативный помощник C++20" />
 <img src="https://img.shields.io/badge/README-4_languages-f0c94a?style=for-the-badge" alt="Четыре языка" />
 </div>
 
-Noi — офлайн-среда для просмотра видеоматериала и разработки целостного визуального образа. Текущий настольный интерфейс использует Python, Tk/ttk и Canvas; локальное воспроизведение видео обеспечивает FFplay/FFmpeg. Нативный помощник на C++20 поддерживает отдельные операции с таймкодом, ключевыми кадрами и анализом изображений.
+Noi — офлайн-рабочая станция для просмотра медиа и разработки визуального образа. Reaper (`.rpr`) управляет сценариями приложения, библиотекой медиа, look-разработкой, состоянием просмотра и экспортом; нативное ядро C++20 и FFmpeg/FFplay отвечают за анализ кадров и воспроизведение.
 
 ## Визуальный процесс
 
@@ -44,20 +44,16 @@ Noi — офлайн-среда для просмотра видеоматери
 После чистого клонирования:
 
 ```bash
-python scripts/generate_looks.py
-python scripts/generate_mods.py
-python scripts/prepare_assets.py
-python -m pip install -e ".[test]"
-python -m noi
+reaper app.rpr
 ```
 
 ## Проверка установки
 
 ```bash
-python -m pytest -q
-python scripts/verify_ui_contract.py
-python -m noi --self-check
-python -m noi --release-check
+reaper reaper/tests/portfolio_adoption_v1_tests.rpr
+reaper reaper/application_core.rpr
+reaper app.rpr
+reaper reaper/tests/portfolio_adoption_v1_tests.rpr
 ```
 
 ## Граница офлайн-режима
