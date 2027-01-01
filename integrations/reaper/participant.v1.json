@@ -1,0 +1,57 @@
+{
+  "schema": "ivan-vhs.reaper-participant.v1",
+  "version": 1,
+  "repository": "Ivan-VHS/Noi",
+  "repository_id": "noi",
+  "coordinator": "Ivan-VHS/Reaper",
+  "coordinator_entrypoint": "reaper/portfolio_gateway.rpr",
+  "portfolio_registry": "ecosystem/portfolio.v1.json",
+  "protocol": "ivan-vhs.reaper-peer.v1",
+  "adapter_entrypoint": "integrations/reaper/adapter.rpr",
+  "conformance_entrypoint": "integrations/reaper/tests/adapter_conformance.rpr",
+  "role": "Offline-first media playback, frame review, LUT and visual look development",
+  "domain_authority": "This repository remains the authoritative owner of its domain implementation and data.",
+  "state": "contract-only",
+  "discovery_mode": "metadata-only",
+  "execution_enabled": false,
+  "default_effects": "deny",
+  "capabilities": [
+    {
+      "operation": "media.playback.open",
+      "summary": "Open local media through the qualified FFmpeg playback provider.",
+      "provider": "cpp20-ffmpeg",
+      "required_effects": [
+        "filesystem.read",
+        "media.playback"
+      ]
+    },
+    {
+      "operation": "media.frame.inspect",
+      "summary": "Inspect a decoded frame and source metadata.",
+      "provider": "cpp20-ffmpeg",
+      "required_effects": [
+        "filesystem.read",
+        "media.decode"
+      ]
+    },
+    {
+      "operation": "media.look.evaluate",
+      "summary": "Evaluate a local visual-look or LUT selection.",
+      "provider": "cpp20-ffmpeg",
+      "required_effects": [
+        "filesystem.read",
+        "media.compute"
+      ]
+    },
+    {
+      "operation": "media.lut.apply",
+      "summary": "Apply a LUT to a local review/export copy.",
+      "provider": "cpp20-ffmpeg",
+      "required_effects": [
+        "filesystem.read",
+        "filesystem.write",
+        "media.compute"
+      ]
+    }
+  ]
+}
