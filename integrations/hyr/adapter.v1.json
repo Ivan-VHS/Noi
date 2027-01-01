@@ -1,0 +1,42 @@
+{
+  "schema": "hope-you-rise.ecosystem-adapter.v1",
+  "version": 1,
+  "product": "HopeYouRise",
+  "repository": "Ivan-VHS/Noi",
+  "role": "offline-texture-lut-and-postprocess-preparation",
+  "status": "contract-only",
+  "capabilities": [
+    "texture-and-image-preflight",
+    "color-lut-authoring",
+    "bounded-upscale-output",
+    "postprocess-descriptor-validation"
+  ],
+  "consumes": [
+    "HYR texture dimension and pixel-format requirements",
+    "Approved source textures",
+    "LUT and post-process parameters"
+  ],
+  "produces": [
+    "Validated texture assets",
+    "Versioned LUT files",
+    "Post-process descriptors for an explicitly qualified host"
+  ],
+  "authority_boundary": {
+    "world_authority": "none",
+    "can_mutate_hyr_world": false,
+    "can_execute_model_output": false,
+    "device_access": "none",
+    "network_access": false
+  },
+  "implementation": [
+    "integrations/ecosystem_manifest.v1.json",
+    "assets/luts/",
+    "shaders/noi_film_grain.glsl",
+    "ai_scale.py",
+    "tests/test_ai_scale.py"
+  ],
+  "verification": [
+    "python -m pytest tests/test_ai_scale.py",
+    "Require format, dimension, memory-budget and provenance checks before HYR import"
+  ]
+}
