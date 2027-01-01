@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "project": "Noi",
+  "role": "Offline-first video review, look-development and local media delivery visualizer",
+  "asset_domains": [
+    "Local footage playback and frame-by-frame review",
+    "LUT and lens-look comparisons with explicit color-transform context",
+    "Motion review, editorial markers, visual inspection and export handoff"
+  ],
+  "visual_identity": "quiet editorial review room; calibrated neutral image presentation; restrained overlays",
+  "continuity_locks": [
+    "Preserve offline-first behavior; never silently upload local footage or reference frames.",
+    "Record source color space, LUT identity and transform order when showing a look.",
+    "Do not present a preview still as a graded or exported master."
+  ],
+  "quality_gates": [
+    "All source media paths remain local unless the user explicitly authorizes external transfer.",
+    "Before/after comparisons use the same frame and display conditions.",
+    "The delivery manifest identifies codec, dimensions, frame rate and color transform."
+  ],
+  "generation": {
+    "gif": {
+      "default_duration_seconds": 4,
+      "max_duration_seconds": 8,
+      "default_fps": 12,
+      "default_aspect_ratio": "1:1",
+      "aspect_ratios": [
+        "1:1",
+        "4:5",
+        "9:16",
+        "16:9"
+      ]
+    },
+    "video": {
+      "default_duration_seconds": 30,
+      "max_duration_seconds": 180,
+      "default_fps": 24,
+      "default_aspect_ratio": "16:9",
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:5",
+        "21:9"
+      ]
+    }
+  },
+  "limits": {
+    "max_frames": 2400,
+    "max_dimension": 4096,
+    "max_output_bytes": 1073741824
+  }
+}
