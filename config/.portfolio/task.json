@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-hyr-reaper-runtime-expansion-v2",
+  "task_id": "2027-01-01-potreby-voicebank-workstream",
   "repository": "Ivan-VHS/Noi",
-  "contribution": "Specify raw-pixel review and frame-graph evidence rules for HYR runtime v2, keeping reference pixels separate from look-development and separating descriptor validation from actual GPU presentation.",
+  "contribution": "Add a media-review profile for Potreby's centred voice bank, separating stream-metadata checks from decoded left/right sample equality and matched-loudness listening review.",
   "deliverables": [
-    "docs/HYR_RUNTIME_V2_FRAME_REVIEW_PROTOCOL.md"
+    "docs/media/POTREBY_CENTRED_VOICE_REVIEW.md",
+    "config/audio/potreby-centred-voice-review.v1.json"
   ],
-  "evidence": "GitHub commit 8f5e8c76cc20076428cdb670561dcdf6e4eedca1c4092162217dba5494435dd6 adds the review protocol. No frame render or visual comparison is claimed.",
+  "evidence": "Branch feature/potreby-voicebank-support-2027-01-01 adds the media review procedure and machine-readable criteria. The attached preview was decoded and its left/right samples were measured identical outside Noi; Noi-native review is pending.",
   "status": "implemented"
 }
