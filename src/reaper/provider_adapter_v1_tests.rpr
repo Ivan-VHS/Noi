@@ -2,4 +2,10 @@ import "provider_adapter_v1.rpr" as adapter
 assert(adapter["provider_call"]("media.startup-decision", [true, true, true]) == "allow-offline-media-workspace")
 assert(adapter["provider_call"]("media.action-admission", ["inspect", true, false]) == "allow-local-media-action")
 assert(adapter["provider_call"]("unknown.operation", []) == ["ERR", "NOI_PROVIDER_UNKNOWN_OPERATION"])
+# Every registered operation must be recognized and reject wrong arity before invoking project code.
+assert(adapter["provider_call"]("media.startup-decision", [null, null, null, null]) == ["ERR", "NOI_PROVIDER_ARGUMENT_COUNT"])
+assert(adapter["provider_call"]("media.playback-plan", [null, null, null, null]) == ["ERR", "NOI_PROVIDER_ARGUMENT_COUNT"])
+assert(adapter["provider_call"]("media.studio-plan", [null, null, null, null, null]) == ["ERR", "NOI_PROVIDER_ARGUMENT_COUNT"])
+assert(adapter["provider_call"]("media.action-admission", [null, null, null, null]) == ["ERR", "NOI_PROVIDER_ARGUMENT_COUNT"])
+assert(adapter["provider_call"]("media.backend-state", [null, null, null]) == ["ERR", "NOI_PROVIDER_ARGUMENT_COUNT"])
 emit "Noi Reaper provider adapter tests: PASS"
