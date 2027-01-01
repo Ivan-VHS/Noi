@@ -1,12 +1,11 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-hyr-zig-native-profile",
+  "task_id": "2027-01-01-hyr-reaper-runtime-expansion-v2",
   "repository": "Ivan-VHS/Noi",
-  "contribution": "Define a raw-frame review protocol for HopeYouRise editor's CPU viewport, including pixel-format, dimensions, scene-hash and capture-provenance checks without altering source pixels.",
+  "contribution": "Specify raw-pixel review and frame-graph evidence rules for HYR runtime v2, keeping reference pixels separate from look-development and separating descriptor validation from actual GPU presentation.",
   "deliverables": [
-    "docs/HYR_ZIG_PIXEL_CONFORMANCE_REVIEW_V1.md",
-    "docs/HYR_EDITOR_VIEWPORT_VISUAL_REVIEW_V1.md"
+    "docs/HYR_RUNTIME_V2_FRAME_REVIEW_PROTOCOL.md"
   ],
-  "evidence": "The two raw-frame review and conformance deliverables are present on the default branch. This record is aligned to Reaper's canonical 2027-01-01-hyr-zig-native-profile task; visual comparison results are not fabricated.",
+  "evidence": "GitHub commit 8f5e8c76cc20076428cdb670561dcdf6e4eedca1c4092162217dba5494435dd6 adds the review protocol. No frame render or visual comparison is claimed.",
   "status": "implemented"
 }
