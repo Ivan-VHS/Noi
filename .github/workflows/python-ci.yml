@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-15]
         python: ["3.10", "3.12", "3.13"]
     steps:
       - name: Fetch exact source commit
@@ -43,11 +43,14 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-      - name: Install FFmpeg for integration tests
+      - name: Install FFmpeg for Linux integration tests
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg for macOS integration tests
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
       - name: Generate deterministic media assets
         run: |
           python scripts/generate_looks.py
@@ -133,8 +136,12 @@ jobs:
           python -m reaper --check tests/quality_ledger.rpr
 
   native:
-    name: Native C++20 core
-    runs-on: ubuntu-latest
+    name: Native C++20 core / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
     steps:
       - name: Fetch exact source commit
         env:
