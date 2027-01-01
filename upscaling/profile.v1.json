@@ -1,0 +1,38 @@
+{
+  "schema": "vhs.upscaling.profile.v1",
+  "profile_id": "noi-video-frame-assets",
+  "project": "Noi",
+  "purpose": "Video frame enlargement and still-image export; the existing NOI_AI_SCALE_BACKEND remains the optional real-time AI path.",
+  "integration": "CPU Lanczos fallback plus existing noi.ai-scale.v1 backend discovery",
+  "entrypoint": "tools/upscale_assets.py",
+  "default_scale": 2,
+  "default_method": "lanczos",
+  "max_scale": 4,
+  "max_dimension": 32768,
+  "max_output_pixels": 100000000,
+  "supported_methods": [
+    "nearest",
+    "bilinear",
+    "bicubic",
+    "lanczos"
+  ],
+  "supported_formats": [
+    "png",
+    "jpg",
+    "jpeg",
+    "webp",
+    "bmp",
+    "tif",
+    "tiff"
+  ],
+  "targets": [
+    "video stills",
+    "poster frames",
+    "preview artwork",
+    "exported keyframes"
+  ],
+  "source_policy": "read-only",
+  "output_policy": "sidecar-or-explicit-output; atomic-write; no in-place replacement",
+  "ai_policy": "optional-capability-gated; CPU-Lanczos fallback; never claim AI output without provider evidence",
+  "notes": "Use the project-native renderer or vector source when available; this tool handles offline raster assets."
+}
