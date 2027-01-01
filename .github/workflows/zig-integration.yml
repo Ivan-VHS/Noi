@@ -4,13 +4,13 @@ on:
   pull_request:
     paths:
       - "zig/**"
-      - "ffmpeg_player.py"
+      - "ffmpeg_player.rpr"
       - ".github/workflows/zig-integration.yml"
   push:
     branches: [main]
     paths:
       - "zig/**"
-      - "ffmpeg_player.py"
+      - "ffmpeg_player.rpr"
   workflow_dispatch:
 
 permissions:
@@ -35,6 +35,6 @@ jobs:
         working-directory: zig
         run: zig build --summary all
       - name: Verify Python ctypes and viewport integration
-        run: python zig/tests/python_abi_smoke.py
+        run: reaper-c zig/tests/python_abi_smoke.rpr
         env:
           NOI_USE_ZIG_FRAME_LAYOUT: "1"

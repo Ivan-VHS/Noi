@@ -31,7 +31,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
 
       - name: Self-test review-gate logic
-        run: python3 .github/scripts/design_review_gate.py --self-test
+        run: reaper-c .github/scripts/design_review_gate.rpr --self-test
 
       - name: Collect changed paths and enforce the PR attestation
         env:
@@ -39,12 +39,12 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[].filename' > "${RUNNER_TEMP}/pr-files.txt"
-          python3 .github/scripts/design_review_gate.py \
+          reaper-c .github/scripts/design_review_gate.rpr \
             --event "${GITHUB_EVENT_PATH}" \
             --files "${RUNNER_TEMP}/pr-files.txt"
 
       - name: Self-test fail-closed UI quality gate
-        run: python3 .github/scripts/ui_quality_gate.py --self-test
+        run: reaper-c .github/scripts/ui_quality_gate.rpr --self-test
 
       - name: Enforce legacy UI and screenshot evidence policy
         env:
@@ -54,5 +54,5 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files?per_page=100" > "${RUNNER_TEMP}/pr-files.json"
           gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/reviews?per_page=100" > "${RUNNER_TEMP}/pr-reviews.json"
           : > "${RUNNER_TEMP}/empty-files.txt"
-          python3 .github/scripts/ui_quality_gate.py --event "${GITHUB_EVENT_PATH}" --files "${RUNNER_TEMP}/empty-files.txt" --metadata "${RUNNER_TEMP}/pr-files.json" --reviews "${RUNNER_TEMP}/pr-reviews.json"
+          reaper-c .github/scripts/ui_quality_gate.rpr --event "${GITHUB_EVENT_PATH}" --files "${RUNNER_TEMP}/empty-files.txt" --metadata "${RUNNER_TEMP}/pr-files.json" --reviews "${RUNNER_TEMP}/pr-reviews.json"
 

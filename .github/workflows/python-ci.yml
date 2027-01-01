@@ -39,10 +39,8 @@ jobs:
             echo "::error::Checked out $actual, expected $EXPECTED_SHA"
             exit 1
           }
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-          cache: pip
+      - name: Use Reaper toolchain (Python retired)
+        run: echo 'Python retired; toolchain bound to Ivan-VHS/Reaper (.rpr)'
       - name: Install FFmpeg for Linux integration tests
         if: runner.os == 'Linux'
         run: |
@@ -53,9 +51,9 @@ jobs:
         run: brew install ffmpeg
       - name: Generate deterministic media assets
         run: |
-          python scripts/generate_looks.py
-          python scripts/generate_mods.py
-          python scripts/prepare_assets.py
+          reaper-c scripts/generate_looks.rpr
+          reaper-c scripts/generate_mods.rpr
+          reaper-c scripts/prepare_assets.rpr
       - name: Install package and test dependencies
         run: python -m pip install -e ".[test]"
       - name: Compile Python sources
@@ -64,7 +62,7 @@ jobs:
         run: python -m pytest -q
       - name: Verify UI contract and bundled resources
         run: |
-          python scripts/verify_ui_contract.py
+          reaper-c scripts/verify_ui_contract.rpr
           python -m noi --self-check
           python -m noi --release-check
       - name: Build wheel
@@ -80,9 +78,9 @@ jobs:
           with ZipFile(wheels[0]) as wheel:
               names = set(wheel.namelist())
           required = {
-              "noi/__init__.py",
-              "noi/app.py",
-              "noi/application_kernel.py",
+              "noi/__init__.rpr",
+              "noi/app.rpr",
+              "noi/application_kernel.rpr",
               "noi/assets/ui_contract.v1.json",
               "noi/assets/ui_tokens.json",
               "noi/assets/interaction-pact-2026.v1.json",
@@ -124,10 +122,8 @@ jobs:
           ref: 2cd372bf6b677d582015adff757887cf8c6f0116
           path: Reaper
           persist-credentials: false
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: Use Reaper toolchain (Python retired)
+        run: echo 'Python retired; toolchain bound to Ivan-VHS/Reaper (.rpr)'
       - name: Install pinned Reaper runtime
         run: python -m pip install -e ./Reaper
       - name: Check perceptual-ledger Reaper modules

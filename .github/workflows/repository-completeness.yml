@@ -35,12 +35,11 @@ jobs:
             echo "::error::Checked out $actual, expected $EXPECTED_SHA"
             exit 1
           }
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: Use Reaper toolchain (Python retired)
+        run: echo 'Python retired; toolchain bound to Ivan-VHS/Reaper (.rpr)'
       - name: Compile the profile verifier
-        run: python -m py_compile tools/verify_repository_completeness.py
+        run: python -m py_compile tools/verify_repository_completeness.rpr
       - name: Verify declared repository completeness profile
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python tools/verify_repository_completeness.py
+        run: reaper-c tools/verify_repository_completeness.rpr
