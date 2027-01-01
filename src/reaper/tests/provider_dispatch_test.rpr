@@ -1,0 +1,13 @@
+import "../noi_provider_dispatch.rpr" as provider
+
+make media_pipeline_order := provider["provider_dispatch"]("media.pipeline_order", [])
+assert(media_pipeline_order[0] == "reaper.provider-result.v1" and media_pipeline_order[3] == "ok" and media_pipeline_order[4] == ["demux_and_decode","field_order_analysis","motion_adaptive_deinterlace","source_cleanup_and_detail_recovery","bounded_user_mod_stages","optical_character_filtering","display_referred_3d_lut","ffmpeg_native_spatial_scaling","ffmpeg_focus_peaking_overlay","glsl_library_assets_not_executed_by_ffplay","display_color_management","presentation_and_telemetry","perceptual_ledger_reconciliation","automatic_quality_gap_work_orders","verified_delivery_gate"], "media.pipeline_order dispatch failed")
+make media_quality_ledger_contract := provider["provider_dispatch"]("media.quality_ledger_contract", [])
+assert(media_quality_ledger_contract[0] == "reaper.provider-result.v1" and media_quality_ledger_contract[3] == "ok" and media_quality_ledger_contract[3] == "ok", "media.quality_ledger_contract dispatch failed")
+make media_color_contract := provider["provider_dispatch"]("media.color_contract", [])
+assert(media_color_contract[0] == "reaper.provider-result.v1" and media_color_contract[3] == "ok" and media_color_contract[3] == "ok", "media.color_contract dispatch failed")
+make bad_arity := provider["provider_dispatch"]("media.pipeline_order", [])
+assert(bad_arity[3] == "error" and bad_arity[4] == "invalid-arity", "argument count must be validated")
+make unknown := provider["provider_dispatch"]("unknown.operation", [])
+assert(unknown[3] == "error" and unknown[4] == "unknown-operation", "unknown operation must fail closed")
+emit "NOI_REAPER_PROVIDER_DISPATCH_V1:PASS"
