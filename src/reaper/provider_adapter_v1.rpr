@@ -1,0 +1,42 @@
+# Reaper local provider adapter v1: Noi offline media workstation adapter
+# This facade calls Noi-owned media policy and planning functions; no audio engine is started here.
+import "application_core.rpr" as native
+
+export craft provider_descriptor() {
+    yield {
+        "schema": "vhs.local-provider.v1",
+        "provider_id": "noi",
+        "repository": "Ivan-VHS/Noi",
+        "adapter_abi": "reaper-polyglot-adapter.v1",
+        "transport": "reaper-provider-framed-json.v1",
+        "qualification_status": "pending_native_execution",
+        "operations": [{"id":"media.startup-decision","function_id":"startup_decision","argument_count":3,"effect":"media.workspace.admit","capability":"media.policy"},{"id":"media.playback-plan","function_id":"playback_plan_decision","argument_count":3,"effect":"media.playback.plan","capability":"media.host"},{"id":"media.studio-plan","function_id":"studio_plan_decision","argument_count":4,"effect":"media.studio.plan","capability":"media.host"},{"id":"media.action-admission","function_id":"action_admission","argument_count":3,"effect":"media.action.admit","capability":"media.policy"},{"id":"media.backend-state","function_id":"backend_state_decision","argument_count":2,"effect":"media.backend.inspect","capability":"media.read"}]
+    }
+}
+
+export craft provider_call(operation, args) {
+    when kind(operation) != "text" or kind(args) != "list" {
+        yield ["ERR", "NOI_PROVIDER_INVALID_ARGUMENTS"]
+    }
+    when operation == "media.startup-decision" {
+        when size(args) != 3 { yield ["ERR", "NOI_PROVIDER_ARGUMENT_COUNT"] }
+        yield native["startup_decision"](args[0], args[1], args[2])
+    }
+    when operation == "media.playback-plan" {
+        when size(args) != 3 { yield ["ERR", "NOI_PROVIDER_ARGUMENT_COUNT"] }
+        yield native["playback_plan_decision"](args[0], args[1], args[2])
+    }
+    when operation == "media.studio-plan" {
+        when size(args) != 4 { yield ["ERR", "NOI_PROVIDER_ARGUMENT_COUNT"] }
+        yield native["studio_plan_decision"](args[0], args[1], args[2], args[3])
+    }
+    when operation == "media.action-admission" {
+        when size(args) != 3 { yield ["ERR", "NOI_PROVIDER_ARGUMENT_COUNT"] }
+        yield native["action_admission"](args[0], args[1], args[2])
+    }
+    when operation == "media.backend-state" {
+        when size(args) != 2 { yield ["ERR", "NOI_PROVIDER_ARGUMENT_COUNT"] }
+        yield native["backend_state_decision"](args[0], args[1])
+    }
+    yield ["ERR", "NOI_PROVIDER_UNKNOWN_OPERATION"]
+}
