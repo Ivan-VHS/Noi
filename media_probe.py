@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import math
+import re
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -36,16 +38,38 @@ def _ratio(value: str | None) -> float | None:
         return None
 
 
+def _is_local_media_path(path: str) -> bool:
+    """Accept filesystem paths only; never let ffprobe open network or pseudo-protocols."""
+    if not isinstance(path, str) or not path or path != path.strip():
+        return False
+    if path.startswith(("//", "\\\\")):
+        return False
+    has_uri_scheme = re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", path) is not None
+    is_windows_drive = re.match(r"^[A-Za-z]:[\\/]", path) is not None
+    return not (has_uri_scheme and not is_windows_drive)
+
+
 def probe_media(path: str, timeout: float = 8.0) -> MediaInfo:
     """Read local stream metadata with ffprobe. Never decodes or modifies the file."""
+    if not _is_local_media_path(path):
+        return MediaInfo(path=path if isinstance(path, str) else "")
+    if not isinstance(timeout, (int, float)) or isinstance(timeout, bool):
+        return MediaInfo(path=path)
+    try:
+        bounded_timeout = float(timeout)
+    except (OverflowError, ValueError):
+        return MediaInfo(path=path)
+    if not math.isfinite(bounded_timeout) or not 0.1 <= bounded_timeout <= 30.0:
+        return MediaInfo(path=path)
     executable = shutil.which("ffprobe")
-    if not executable or path.startswith(("http://", "https://", "rtsp://", "rtmp://")):
+    if not executable:
         return MediaInfo(path=path)
     command = [
-        executable, "-v", "error", "-show_format", "-show_streams", "-of", "json", path
+        executable, "-v", "error", "-protocol_whitelist", "file",
+        "-show_format", "-show_streams", "-of", "json", path
     ]
     try:
-        result = subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
+        result = subprocess.run(command, capture_output=True, text=True, timeout=bounded_timeout, check=False)
         if result.returncode != 0:
             return MediaInfo(path=path)
         payload: Any = json.loads(result.stdout)
