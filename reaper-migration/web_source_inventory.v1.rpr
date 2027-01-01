@@ -1,0 +1,20 @@
+# Reaper source inventory for Noi. Inventory only; no conversion or parity is claimed.
+make REAPER_WEB_SOURCE_INVENTORY_SCHEMA := "reaper.web.source-inventory.v1"
+make REAPER_WEB_SOURCE_RECORD_SCHEMA := "reaper.web.source-record.v1"
+make REPOSITORY_FULL_NAME := "Ivan-VHS/Noi"
+make REPOSITORY_ROLE := "Offline media player and visual look-development workstation"
+make SOURCE_RECORDS := [
+    ["reaper.web.source-record.v1", "product-site/guides/alternatives.html", "html", "1e9ec76a0c4ae815700241540b50167e428765c55819872fe1e68c095eb047d7", "reaper-migration/sources/product-site/guides/alternatives.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "product-site/guides/enterprise-evaluation.html", "html", "fab9f7e5138711bfadc9144aecf5ac144c1894b8da8562f602c59e8862fb9c20", "reaper-migration/sources/product-site/guides/enterprise-evaluation.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "product-site/guides/quick-start.html", "html", "d692c5d5b8dabc0796f144a39733986502797d6a536700bf2313c56d33fbbaf4", "reaper-migration/sources/product-site/guides/quick-start.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "product-site/index.html", "html", "2d1c7296bc219a8ee29801f366e857904f5bb14facb07ab6d5414b0077dd766e", "reaper-migration/sources/product-site/index.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "product-site/site.css", "css", "41ed0897a9ae3d9b54a31f602d15e6bf183d38a6c6648f821faa441d8670a51e", "reaper-migration/sources/product-site/site.css.rpr", "inventory", []]
+]
+
+export craft inspect_web_source_inventory() {
+    yield [REAPER_WEB_SOURCE_INVENTORY_SCHEMA, REPOSITORY_FULL_NAME, REPOSITORY_ROLE, SOURCE_RECORDS]
+}
+
+export craft web_source_count() {
+    yield size(SOURCE_RECORDS)
+}

@@ -1,0 +1,22 @@
+import "../reaper-migration/local_media.v1.rpr" as noi
+
+make video := noi["local_media_reference"]("footage/scene-01.mp4", "video", 10485760)
+make image := noi["local_media_reference"]("stills/frame-01.webp", "image", 4096)
+assert(video[0] and image[0], "local video and image references validate")
+assert(not noi["local_media_reference"]("https://example.com/clip.mp4", "video", 100)[0], "network media is rejected")
+assert(not noi["local_media_reference"]("../outside/clip.mp4", "video", 100)[0], "path traversal is rejected")
+assert(not noi["local_media_reference"]("audio/take.wav", "audio", 100)[0], "unsupported audio route is not admitted by Noi")
+assert(not noi["local_media_reference"]("video/oversize.mp4", "video", 20000000000)[0], "oversized media source is rejected")
+
+make open := noi["open_local_media"](video[1], true)
+assert(open[0] and open[1][0] == "reaper.web.host-action.v1", "media open is a native host request")
+assert(open[1][6] == "network-disabled", "media host is instructed to remain offline")
+assert(not noi["open_local_media"](video[1], false)[0], "media open requires the local session")
+
+make review := noi["review_session"](video[1], [0, 4.5, 12], "Check the cut at 00:04.", "lut:neutral", "lens:35mm")
+assert(review[0], "local review notes and markers validate")
+assert(not noi["review_session"](video[1], [-1], "bad", "lut", "lens")[0], "negative markers are rejected")
+make export := noi["export_review_request"](review[1], true)
+assert(export[0] and export[1][0] == "reaper.web.host-action.v1", "review export is an explicit local action")
+
+emit "Noi Reaper local media checks passed"
