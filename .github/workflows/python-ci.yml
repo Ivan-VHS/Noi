@@ -39,8 +39,8 @@ jobs:
             echo "::error::Checked out $actual, expected $EXPECTED_SHA"
             exit 1
           }
-      - name: Use Reaper toolchain (Python retired)
-        run: echo 'Python retired; toolchain bound to Ivan-VHS/Reaper (.rpr)'
+      - name: Set up native Reaper compiler
+        uses: Ivan-VHS/Reaper/.github/actions/setup-reaper@fix/native-reaper-ci-bootstrap-20270101
       - name: Install FFmpeg for Linux integration tests
         if: runner.os == 'Linux'
         run: |
@@ -122,8 +122,8 @@ jobs:
           ref: 2cd372bf6b677d582015adff757887cf8c6f0116
           path: Reaper
           persist-credentials: false
-      - name: Use Reaper toolchain (Python retired)
-        run: echo 'Python retired; toolchain bound to Ivan-VHS/Reaper (.rpr)'
+      - name: Set up native Reaper compiler
+        uses: Ivan-VHS/Reaper/.github/actions/setup-reaper@fix/native-reaper-ci-bootstrap-20270101
       - name: Install pinned Reaper runtime
         run: python -m pip install -e ./Reaper
       - name: Check perceptual-ledger Reaper modules
@@ -134,7 +134,7 @@ jobs:
           python -m src/reaper --check tests/noi_kernel.rpr
           python -m src/reaper --check tests/quality_ledger.rpr
 
-  src/native:
+  native_cpp20:
     name: Native C++20 core / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
