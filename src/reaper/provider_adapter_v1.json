@@ -1,0 +1,57 @@
+{
+  "schema": "vhs.local-provider.v1",
+  "provider_id": "noi",
+  "repository": "Ivan-VHS/Noi",
+  "adapter_abi": "reaper-polyglot-adapter.v1",
+  "adapter_source": "src/reaper/provider_adapter_v1.rpr",
+  "transport": "reaper-provider-framed-json.v1",
+  "transport_abi": 1,
+  "operations": [
+    {
+      "id": "media.startup-decision",
+      "function_id": 3,
+      "argument_count": "media.workspace.admit",
+      "effect": "media.policy",
+      "requires_explicit_confirmation": false
+    },
+    {
+      "id": "media.playback-plan",
+      "function_id": 3,
+      "argument_count": "media.playback.plan",
+      "effect": "media.host",
+      "requires_explicit_confirmation": false
+    },
+    {
+      "id": "media.studio-plan",
+      "function_id": 4,
+      "argument_count": "media.studio.plan",
+      "effect": "media.host",
+      "requires_explicit_confirmation": false
+    },
+    {
+      "id": "media.action-admission",
+      "function_id": 3,
+      "argument_count": "media.action.admit",
+      "effect": "media.policy",
+      "requires_explicit_confirmation": false
+    },
+    {
+      "id": "media.backend-state",
+      "function_id": 2,
+      "argument_count": "media.backend.inspect",
+      "effect": "media.read",
+      "requires_explicit_confirmation": false
+    }
+  ],
+  "qualification": {
+    "status": "pending_native_execution",
+    "qualified_operations": [],
+    "required_evidence": [
+      "native Reaper runtime test",
+      "native Builder-UPT command and artifact receipts",
+      "host permission and resource-limit test",
+      "CI run for this repository"
+    ],
+    "reason": "The adapter routes to existing planning, execution, toolchain, artifact and packaging functions. Native host evidence is still required; mutating operations require explicit confirmation."
+  }
+}
