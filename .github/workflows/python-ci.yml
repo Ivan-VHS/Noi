@@ -134,7 +134,7 @@ jobs:
           python -m src/reaper --check tests/noi_kernel.rpr
           python -m src/reaper --check tests/quality_ledger.rpr
 
-  src/native:
+  native_cpp20:
     name: Native C++20 core / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
