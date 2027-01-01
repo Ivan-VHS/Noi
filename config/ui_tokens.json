@@ -1,7 +1,7 @@
 {
   "schema": "noi.ui-tokens.v2",
-  "release": "1.5.2",
-  "name": "Noi Sovereign / Graphite & Champagne",
+  "release": "1.5.3",
+  "name": "Noi Sovereign / Graphite & Champagne — Refined 2027",
   "color": {
     "canvas": "#0A0A0C",
     "surface": "#121214",
@@ -10,10 +10,10 @@
     "border": "#343438",
     "border_emphasis": "#6B5A3A",
     "text": "#ECE9E1",
-    "text_muted": "#E3DFD5",
-    "text_subtle": "#928D84",
-    "accent_primary": "#F7E5B7",
-    "accent_hover": "#FFE2A4",
+    "text_muted": "#B7B0A2",
+    "text_subtle": "#A39C91",
+    "accent_primary": "#D4AF37",
+    "accent_hover": "#E7C66B",
     "accent_ink": "#171512",
     "signal_cyan": "#8DAEC0",
     "state_success": "#84B99F",
@@ -37,11 +37,12 @@
     "minimum_spacing_px": 8,
     "video_aspect_ratio": "source",
     "timecode_font": "Consolas",
-    "body_font": "Segoe UI",
+    "body_font": "Inter, Segoe UI, Noto Sans, sans-serif",
     "major_grid_dp": 8,
     "group_gap_dp": 16,
     "tooltip_delay_ms": 400,
-    "critical_action_debounce_ms": 50
+    "critical_action_debounce_ms": 50,
+    "code_font": "JetBrains Mono, Cascadia Code, Consolas, monospace"
   },
   "layers": {
     "base": "FFplay video surface only; owns decode presentation and source aspect ratio",
@@ -64,7 +65,10 @@
     "focus_ring": true,
     "reduced_motion_respected": true,
     "high_contrast_variant": true,
-    "osd_contrast_backing": true
+    "osd_contrast_backing": true,
+    "text_status_pairing": true,
+    "focus_visible": true,
+    "forced_colors_supported": true
   },
   "motion": {
     "enter": "ease-out",
