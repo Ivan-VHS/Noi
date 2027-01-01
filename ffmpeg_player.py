@@ -4,6 +4,7 @@ import ctypes
 import ctypes.util
 import json
 import logging
+import math
 import os
 import secrets
 import shutil
@@ -30,6 +31,65 @@ def _initialize_x11_threads() -> None:
                 LOG.debug("XInitThreads reported that Xlib threading was already initialized")
     except Exception:
         LOG.debug("Xlib thread initialization is unavailable", exc_info=True)
+
+
+
+_ZIG_FRAME_LAYOUT: ctypes.CDLL | None = None
+
+
+def _validate_viewport_dimensions(width: int, height: int) -> tuple[int, int]:
+    """Bound an RGBA viewport through Zig when the opt-in native guard is enabled."""
+    width = max(320, int(width))
+    height = max(180, int(height))
+    if os.environ.get("NOI_USE_ZIG_FRAME_LAYOUT") != "1":
+        return width, height
+
+    global _ZIG_FRAME_LAYOUT
+    if _ZIG_FRAME_LAYOUT is None:
+        root = Path(__file__).resolve().parent
+        libdir = root / "zig" / "zig-out" / "lib"
+        if os.name == "nt":
+            library_path = libdir / "ivhs_noi_zig.dll"
+        elif sys.platform == "darwin":
+            library_path = libdir / "libivhs_noi_zig.dylib"
+        else:
+            library_path = libdir / "libivhs_noi_zig.so"
+        if not library_path.is_file():
+            raise RuntimeError(f"Zig frame-layout guard is enabled but missing: {library_path}")
+        _ZIG_FRAME_LAYOUT = ctypes.CDLL(str(library_path))
+        _ZIG_FRAME_LAYOUT.ivhs_noi_zig_abi_version.argtypes = []
+        _ZIG_FRAME_LAYOUT.ivhs_noi_zig_abi_version.restype = ctypes.c_uint32
+        _ZIG_FRAME_LAYOUT.ivhs_noi_frame_bytes.argtypes = [
+            ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
+            ctypes.c_uint64, ctypes.POINTER(ctypes.c_uint64)
+        ]
+        _ZIG_FRAME_LAYOUT.ivhs_noi_frame_bytes.restype = ctypes.c_uint8
+        if _ZIG_FRAME_LAYOUT.ivhs_noi_zig_abi_version() != 1:
+            raise RuntimeError("Unsupported Noi Zig frame-layout ABI version")
+
+    maximum_bytes = 256 * 1024 * 1024
+    required = ctypes.c_uint64()
+    status = _ZIG_FRAME_LAYOUT.ivhs_noi_frame_bytes(
+        width, height, width, 4, maximum_bytes, ctypes.byref(required)
+    )
+    if status == 0:
+        return width, height
+    if status != 3:
+        raise ValueError(f"Zig rejected the requested viewport layout (status {status})")
+
+    scale = math.sqrt(maximum_bytes / (width * height * 4))
+    bounded = (max(320, int(width * scale)), max(180, int(height * scale)))
+    status = _ZIG_FRAME_LAYOUT.ivhs_noi_frame_bytes(
+        bounded[0], bounded[1], bounded[0], 4, maximum_bytes, ctypes.byref(required)
+    )
+    if status != 0:
+        bounded = (320, 180)
+        status = _ZIG_FRAME_LAYOUT.ivhs_noi_frame_bytes(
+            bounded[0], bounded[1], bounded[0], 4, maximum_bytes, ctypes.byref(required)
+        )
+    if status != 0:
+        raise RuntimeError("Zig could not validate the minimum Noi preview viewport")
+    return bounded
 
 
 # noi.app imports this module before constructing Tk's native root window.
@@ -615,7 +675,7 @@ class FFmpegPlayer:
         return max(180, int(getattr(self, "_viewport_size", (1280, 720))[1]))
 
     def set_viewport_size(self, width: int, height: int) -> None:
-        self._viewport_size = (max(320, int(width)), max(180, int(height)))
+        self._viewport_size = _validate_viewport_dimensions(width, height)
         # Never block the UI thread while a worker is discovering/reparenting
         # the native SDL window. The attach worker applies the latest dimensions.
         if not self._embed_lock.acquire(blocking=False):
