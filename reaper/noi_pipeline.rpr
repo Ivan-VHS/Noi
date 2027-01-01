@@ -1,6 +1,6 @@
 # NOI / ABYSS PLAYBACK PIPELINE — Reaper source module
-# The .rpr files are the normative pipeline and integration contracts.
-# Python adapters consume the paired versioned JSON projections.
+# Reaper files are the normative policy and integration contracts.
+# The active playback host remains FFplay/FFmpeg until a native backend is qualified.
 
 import "noi_optics.rpr" as optics
 import "noi_focus.rpr" as focus
@@ -8,14 +8,13 @@ import "noi_mods.rpr" as mods
 import "noi_dind_bridge.rpr" as dind
 import "noi_ecosystem.rpr" as ecosystem
 import "noi_quality_ledger.rpr" as quality_ledger
-# Four unified functional surfaces. The companion Python adapter executes
-# the same versioned contracts and reports unsupported host features honestly.
 import "noi_cinecore_engine.rpr" as cinecore
 import "noi_noir_rendering.rpr" as noir_render
 import "noi_visual_lab.rpr" as visual_lab
 import "noi_motion_review.rpr" as motion_review
 import "noi_studio_control.rpr" as studio_control
 import "noi_visual_interaction.rpr" as visual_interaction
+import "noi_kernel.rpr" as application_kernel
 
 export craft pipeline_order() {
     yield [
@@ -28,6 +27,29 @@ export craft pipeline_order() {
         "display_referred_3d_lut",
         "ffmpeg_native_spatial_scaling",
         "ffmpeg_focus_peaking_overlay",
+        "glsl_library_assets_not_executed_by_ffplay",
+        "display_color_management",
+        "presentation_and_telemetry",
+        "perceptual_ledger_reconciliation",
+        "automatic_quality_gap_work_orders",
+        "verified_delivery_gate"
+    ]
+}
+
+export craft kernel_pipeline_order() {
+    yield [
+        "kernel_media_validation",
+        "session_generation_guard",
+        "demux_and_decode",
+        "field_order_analysis",
+        "motion_adaptive_deinterlace",
+        "source_cleanup_and_detail_recovery",
+        "bounded_user_mod_stages",
+        "optical_character_filtering",
+        "display_referred_3d_lut",
+        "ffmpeg_native_spatial_scaling",
+        "ffmpeg_focus_peaking_overlay",
+        "glsl_library_assets_not_executed_by_ffplay",
         "display_color_management",
         "presentation_and_telemetry",
         "perceptual_ledger_reconciliation",
@@ -44,7 +66,7 @@ export craft color_contract() {
         "preferred_framebuffer": "auto",
         "display_output": "gpu_os_display_negotiated",
         "dither_policy": "adaptive_when_supported",
-        "note": "666 is a product codename. Never report it as a physical bit-depth or display standard."
+        "note": "666 is a product codename, not a physical bit-depth or display standard."
     }
 }
 
@@ -103,4 +125,22 @@ export craft build_unified_studio_plan(media, preferences, host, adapter_states)
         noir_render["noi_noir_render_contract"](media, preferences, host),
         quality_ledger["noi_ledger_contract"]()
     ]
+}
+
+# This entry point accepts a normalized noi.media-descriptor.v2 object.
+# Existing build_playback_plan callers remain compatible with their v1 input.
+export craft build_kernelled_studio_plan(media, media_descriptor, preferences, host, adapter_states) {
+    make kernel_result := application_kernel["build_kernel_plan"](media_descriptor, preferences, host)
+    when kernel_result[0] != "READY" {
+        yield ["BLOCKED", kernel_result]
+    }
+    make studio_result := build_unified_studio_plan(media, preferences, host, adapter_states)
+    yield ["NOI_KERNELLED_STUDIO_PLAN", {
+        "schema": "noi.kernelled-studio-plan.v2",
+        "kernel": kernel_result[1],
+        "pipeline_order": kernel_pipeline_order(),
+        "studio": studio_result,
+        "execution_owner": "NOI_APPLICATION_KERNEL",
+        "decoder_backend": "FFPLAY_FFMPEG_UNTIL_NATIVE_DECODER_QUALIFICATION"
+    }]
 }
