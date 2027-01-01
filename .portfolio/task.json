@@ -1,11 +1,23 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-hyr-reaper-runtime-expansion-v2",
+  "task_id": "2027-01-01-duck-zero-na-portfolio-gate",
   "repository": "Ivan-VHS/Noi",
-  "contribution": "Specify raw-pixel review and frame-graph evidence rules for HYR runtime v2, keeping reference pixels separate from look-development and separating descriptor validation from actual GPU presentation.",
+  "contribution": "Add an offline-only capability snapshot contract that distinguishes detected, available, selected and actually used media backends without implicit network access.",
   "deliverables": [
-    "docs/HYR_RUNTIME_V2_FRAME_REVIEW_PROTOCOL.md"
+    "schemas/offline-capability-review-snapshot.v1.schema.json"
   ],
-  "evidence": "GitHub commit 8f5e8c76cc20076428cdb670561dcdf6e4eedca1c4092162217dba5494435dd6 adds the review protocol. No frame render or visual comparison is claimed.",
+  "evidence": "Artifact commit 99fdc2ed13d1a5e5f2015329cfc61bfdee925e01421ec5f1f76dcba057082c4c on feat/2027-01-01-duck-zero-na-portfolio-gate; GitHub fetch and JSON.parse succeeded; 8 required top-level contract declarations were checked.",
+  "verification": {
+    "source_commit": "99fdc2ed13d1a5e5f2015329cfc61bfdee925e01421ec5f1f76dcba057082c4c",
+    "branch": "feat/2027-01-01-duck-zero-na-portfolio-gate",
+    "checks": [
+      {
+        "name": "artifact JSON parse and required-field assertions",
+        "command": "GitHub fetch_file + JSON.parse + required-field assertions",
+        "result": "passed"
+      }
+    ],
+    "portfolio_gate": "pending"
+  },
   "status": "implemented"
 }
