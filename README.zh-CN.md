@@ -32,7 +32,8 @@ Noi 是离线优先的媒体工作站。Reaper（`.rpr`）负责应用流程、�
 
 ## 系统要求
 
-- Python 3.10 或更高版本。
+- `.rpr` 工作流需要 Reaper CLI/runtime。
+- 需要受支持的原生桌面外壳。
 - Pillow 10.4 或更高版本。
 - FFmpeg 提供的 FFplay 可在 `PATH` 中访问。
 - 支持 Tk/ttk 的桌面环境。
