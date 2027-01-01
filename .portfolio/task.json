@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-hyr-zig-native-profile",
+  "task_id": "2027-01-01-hyr-replay-zig-foundation",
   "repository": "Ivan-VHS/Noi",
   "contribution": "Define a raw-frame review protocol for HopeYouRise editor's CPU viewport, including pixel-format, dimensions, scene-hash and capture-provenance checks without altering source pixels.",
   "deliverables": [
     "docs/HYR_ZIG_PIXEL_CONFORMANCE_REVIEW_V1.md",
     "docs/HYR_EDITOR_VIEWPORT_VISUAL_REVIEW_V1.md"
   ],
-  "evidence": "GitHub commit 44bdf5dcc7ab365048ce39a92f44cadb516d0366fb8733198811c84a7f8db957 adds docs/HYR_ZIG_PIXEL_CONFORMANCE_REVIEW_V1.md on the repository default branch. The local portfolio contribution is recorded; cross-repository Zig CI and final package verification remain pending.",
+  "evidence": "Artifact commit 79bf9363910190e97ef123beab434e20cb760fb7e3fe9d1458e5d78072c415c8 adds docs/HYR_REPLAY_RAW_FRAME_REVIEW_PROTOCOL_V1.md on feat/hyr-replay-foundation-2027-01-01. This repository-specific contribution is implemented; repository-specific validation and the Reaper portfolio gate remain pending.",
   "status": "implemented"
 }
