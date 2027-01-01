@@ -1,7 +1,6 @@
 # Noi — Reaper-owned local media admission and review state.
 export make MEDIA_SCHEMA := "noi.local-media.v1"
 export make REVIEW_SCHEMA := "noi.review-session.v1"
-import "../reaper/stdlib/text.rpr" as text_tools
 make IMAGE_EXTENSIONS := [".png", ".jpg", ".jpeg", ".webp", ".bmp"]
 make VIDEO_EXTENSIONS := [".mp4", ".mov", ".mkv", ".webm", ".avi"]
 
@@ -9,17 +8,17 @@ export craft local_media_reference(path, media_kind, byte_size) {
     when kind(path) != "text" or size(trim(path)) == 0 or size(path) > 1024 {
         yield [false, [], "media-path-invalid"]
     }
-    when text_tools["starts_with_text"](path, "/") or text_tools["contains_text"](path, "..") or text_tools["contains_text"](path, "\\\\") or text_tools["contains_text"](path, "://") {
+    when starts_with(path, "/") or contains(path, "..") or contains(path, "\\\\") or contains(path, "://") {
         yield [false, [], "media-must-be-local-relative-path"]
     }
     when kind(byte_size) != "number" or byte_size < 0 or byte_size > 10737418240 {
         yield [false, [], "media-size-limit"]
     }
-    make normalized_path := text_tools["lowercase"](path)
+    make normalized_path := lower(path)
     make accepted := false
     when media_kind == "image" {
         each suffix in IMAGE_EXTENSIONS {
-            when text_tools["ends_with_text"](normalized_path, suffix) { change accepted := true }
+            when ends_with(normalized_path, suffix) { change accepted := true }
         }
     }
     when media_kind == "video" {
