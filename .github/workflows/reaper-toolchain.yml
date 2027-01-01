@@ -25,6 +25,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: repo
+      - name: Mandatory Reaper source admission
+        uses: Ivan-VHS/Reaper/.github/actions/source-admission@0fe55ee69947854bcec730c30493430d6e89f394
+        with:
+          reaper-ref: cb67ecac5cfefe3ac572b04eac7f952b556a73b1
       - name: Checkout Ivan-VHS/Reaper toolchain
         uses: actions/checkout@v4
         with:
