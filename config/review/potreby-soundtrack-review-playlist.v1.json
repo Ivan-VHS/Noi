@@ -9,7 +9,7 @@
       "id": "boss_stage_protocol",
       "path": "Audio/MP3/boss_stage_protocol.mp3",
       "duration_ms": 197200,
-      "context": [
+      "playback_context": [
         "Factory Yard"
       ]
     },
@@ -17,7 +17,7 @@
       "id": "boss_stage_protocol_2",
       "path": "Audio/MP3/boss_stage_protocol_2.mp3",
       "duration_ms": 181600,
-      "context": [
+      "playback_context": [
         "Harbor Crane"
       ]
     },
@@ -25,7 +25,7 @@
       "id": "sambo_arcade_fighting_anthem",
       "path": "Audio/MP3/sambo_arcade_fighting_anthem.mp3",
       "duration_ms": 156800,
-      "context": [
+      "playback_context": [
         "Title",
         "Training",
         "Gallery",
@@ -37,7 +37,7 @@
       "id": "slavic_raijin",
       "path": "Audio/MP3/slavic_raijin.mp3",
       "duration_ms": 190400,
-      "context": [
+      "playback_context": [
         "Night Bridge",
         "Tower Rooftop"
       ]
@@ -46,7 +46,7 @@
       "id": "terminal_knockout",
       "path": "Audio/MP3/terminal_knockout.mp3",
       "duration_ms": 173200,
-      "context": [
+      "playback_context": [
         "Underground Ring",
         "16-Bit Rooftop"
       ]
@@ -55,7 +55,7 @@
       "id": "terminal_knockout_2",
       "path": "Audio/MP3/terminal_knockout_2.mp3",
       "duration_ms": 177440,
-      "context": [
+      "playback_context": [
         "Metro Depot final Arcade node"
       ]
     }
@@ -70,5 +70,15 @@
     "do not alter source bytes in the review playlist"
   ],
   "rights_state": "user-supplied; redistribution rights not independently established",
-  "note": "Review is pending. Duration and file identity metadata do not certify audio quality."
+  "note": "Review is pending. Duration and file identity metadata do not certify audio quality.",
+  "runtime_context": "gameplay-only; tracks play only during active matches",
+  "menu_screens_silent": [
+    "Title",
+    "Select",
+    "Plan",
+    "Result",
+    "Training lobby",
+    "Gallery"
+  ],
+  "training_match_uses": "sambo_arcade_fighting_anthem"
 }
