@@ -5,8 +5,9 @@ import math
 import re
 import shutil
 import subprocess
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
 
@@ -75,6 +76,7 @@ def probe_media(path: str, timeout: float = 8.0) -> MediaInfo:
     executable = shutil.which("ffprobe")
     if not executable:
         return MediaInfo(path=path)
+
     command = [
         executable, "-v", "error", "-protocol_whitelist", "file",
         "-show_format", "-show_streams", "-of", "json", path

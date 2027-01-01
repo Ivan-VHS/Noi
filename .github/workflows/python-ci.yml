@@ -82,6 +82,7 @@ jobs:
           required = {
               "noi/__init__.py",
               "noi/app.py",
+              "noi/application_kernel.py",
               "noi/assets/ui_contract.v1.json",
               "noi/assets/ui_tokens.json",
               "noi/assets/interaction-pact-2026.v1.json",
