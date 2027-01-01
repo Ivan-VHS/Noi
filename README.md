@@ -1,9 +1,5 @@
 <!-- Noi README · English · top-tier repository identity v1 -->
 <div align="center">
-<img src="docs/screenshots/01-live-player.png" alt="Noi live video player" width="100%" />
-<img src="docs/screenshots/02-look-library.png" alt="Noi visual look library" width="49%" />
-<img src="docs/screenshots/03-command-deck.png" alt="Noi command deck" width="49%" />
-
 # Noi — Offline-First Video Player & Visual Look-Development Workstation
 
 **Review footage. Shape a visual look. Keep the whole workflow local.**
@@ -61,12 +57,12 @@ Reaper owns workstation workflows, look-development policy, review state and too
 
 ## Documentation
 
-- [Build and release status](BUILD_STATUS.md)
-- [Feature matrix](FEATURE_MATRIX.md)
-- [Architecture](ARCHITECTURE.md)
-- [Visual Help Atlas](VISUAL_HELP_ATLAS.md)
-- [Security](SECURITY.md)
-- [Contributing](CONTRIBUTING.md)
+- [Build and release status](docs/BUILD_STATUS.md)
+- [Feature matrix](docs/FEATURE_MATRIX.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Visual Help Atlas](docs/VISUAL_HELP_ATLAS.md)
+- [Security](docs/SECURITY.md)
+- [Contributing](docs/CONTRIBUTING.md)
 - [License](LICENSE)
 
 ## Verification
@@ -80,7 +76,7 @@ reaper reaper/tests/portfolio_adoption_v1_tests.rpr
 
 ## Contributing and license
 
-Contributions should preserve offline-first behavior and the documented division between Reaper workflows and the native media boundary. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [LICENSE](LICENSE).
+Contributions should preserve offline-first behavior and the documented division between Reaper workflows and the native media boundary. See [CONTRIBUTING.md](docs/CONTRIBUTING.md), [SECURITY.md](docs/SECURITY.md) and [LICENSE](LICENSE).
 
 ---
 
