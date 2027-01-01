@@ -1,0 +1,47 @@
+{
+  "schema": "ivhs.omni-repo-repository.v1",
+  "program": "OmniRepo",
+  "program_version": "1.0.0",
+  "repository": {
+    "id": "noi",
+    "full_name": "Ivan-VHS/Noi",
+    "default_branch": "main"
+  },
+  "portfolio_contract": {
+    "roster_size": 13,
+    "required": true,
+    "participates_in_every_task": true,
+    "local_contribution_required": true,
+    "forbidden_outcomes": [
+      "not_applicable",
+      "skip",
+      "out_of_scope"
+    ],
+    "minimum_deliverables": [
+      "project-native implementation, adapter, prototype, or authored content artifact",
+      "versioned integration contract or explicit interface",
+      "automated test, executable validation, or reproducible review check",
+      "evidence record with inputs, outputs, and result",
+      "documentation update describing the local contribution"
+    ]
+  },
+  "workstream": {
+    "domain": "offline-media-review-and-look-development",
+    "role": "Offline media review and look-development workstation",
+    "responsibility": "Translate each task into media playback, decode, frame/timecode review, image-look, lens-profile, motion-review, or bounded local media-tool improvements in Noi.",
+    "task_translation": "Translate each task into media playback, decode, frame/timecode review, image-look, lens-profile, motion-review, or bounded local media-tool improvements in Noi.",
+    "owned_capabilities": [
+      "offline playback and decode",
+      "frame and timecode review",
+      "look-development and lens profiles",
+      "motion review and media utilities"
+    ],
+    "expected_outputs": [
+      "project-native implementation, adapter, prototype, or authored content artifact",
+      "versioned integration contract or explicit interface",
+      "automated test, executable validation, or reproducible review check",
+      "evidence record with inputs, outputs, and result",
+      "documentation update describing the local contribution"
+    ]
+  }
+}
