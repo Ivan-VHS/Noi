@@ -300,4 +300,9 @@ Set a measurable budget and name the measurement environment
 
 ---
 
-> 静中见影，简中见真。
+## Repository motto
+
+- **Русский:** «Образ становится выразительным, когда каждый кадр служит замыслу.»
+- **Українська:** «Образ стає виразним, коли кожен кадр служить задуму.»
+- **English:** “An image becomes expressive when every frame serves the intent.”
+- **中文：**「当每一帧都服务于创作意图，画面才真正富有表现力。」
