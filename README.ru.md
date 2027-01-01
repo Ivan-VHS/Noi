@@ -1,14 +1,10 @@
 <!-- Noi README · Русский · top-tier repository identity v1 -->
+<!-- Noi / editorial README identity 2027 -->
 <div align="center">
-# Noi — локальный видеоплеер и рабочая станция визуального look development
-
-**Просматривайте материал. Формируйте визуальный стиль. Сохраняйте весь процесс локальным.**
-
-[English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
-
-<img src="https://img.shields.io/badge/Workflow-Reaper%20%28.rpr%29-171717?style=for-the-badge" alt="Reaper workflow and native media host" />
-<img src="https://img.shields.io/badge/Playback-FFmpeg%20%2F%20FFplay-d4af37?style=for-the-badge" alt="FFmpeg and FFplay playback" />
-<img src="https://img.shields.io/badge/Native%20helper-C%2B%2B20-171717?style=for-the-badge" alt="C++20 media helper" />
+<img src="docs/brand/readme-cover-2027.svg" alt="Noi editorial identity cover" width="100%" />
+<h1>Noi — локальный видеоплеер и рабочая станция визуального look development</h1>
+<p><strong>Просматривайте материал. Формируйте визуальный стиль. Сохраняйте весь процесс локальным.</strong></p>
+<p><a href="README.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
 ## Обзор
@@ -81,3 +77,11 @@ Contributions should preserve offline-first behavior and the documented division
 ---
 
 <sub>Maintained by [Ivan-VHS](https://github.com/Ivan-VHS). Local media remains local; the documented playback stack is distinct from planned or optional integrations.</sub>
+
+## Визуальная айдентика и доказательства
+
+Обложка — редакционный бренд-материал, а не скриншот запущенного медиаплеера. Кадр должен происходить из реального локального файла и конкретной сборки приложения; следует зафиксировать формат медиа, бэкенд воспроизведения, цветовое преобразование и условия захвата. Превью LUT — образцы библиотеки, а не доказательство обработки конкретного исходного кадра. Local-first означает, что медиа остаётся на контролируемом пользователем хосте, если отдельная документированная функция прямо не говорит обратное.
+
+---
+
+> 静中见影，简中见真。
