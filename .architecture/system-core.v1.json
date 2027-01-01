@@ -1,0 +1,157 @@
+{
+  "schema": "ivhs.system-core.v1",
+  "version": "1.0.0",
+  "repository": "Ivan-VHS/Noi",
+  "product": "Noi",
+  "domain": "media inspection, timeline orchestration, audio/video playback, frame ownership and render scheduling",
+  "runtime": "Python desktop host, Reaper policy modules and native C++20 media kernel",
+  "architecture": {
+    "entrypoint": "composition",
+    "modules": [
+      {
+        "id": "application-lifecycle",
+        "kind": "host-core",
+        "maturity": "implemented",
+        "sources": [
+          "application_kernel.py"
+        ],
+        "tests": [
+          "tests/test_application_kernel.py"
+        ],
+        "depends": [],
+        "owns": "Service registry, bounded work submission, cancellation and shutdown."
+      },
+      {
+        "id": "media-descriptors",
+        "kind": "media-core",
+        "maturity": "partial",
+        "sources": [
+          "native/src/media_kernel.cpp",
+          "reaper/noi_kernel_media.rpr"
+        ],
+        "tests": [
+          "tests/noi_kernel.rpr"
+        ],
+        "depends": [
+          "application-lifecycle"
+        ],
+        "owns": "Stream metadata, rational timestamps and media-generation validation."
+      },
+      {
+        "id": "frame-and-render",
+        "kind": "render-core",
+        "maturity": "partial",
+        "sources": [
+          "reaper/noi_kernel_frame.rpr",
+          "reaper/noi_kernel_render.rpr"
+        ],
+        "tests": [
+          "tests/noi_kernel.rpr"
+        ],
+        "depends": [
+          "media-descriptors"
+        ],
+        "owns": "Frame leases, ownership, render-plan selection and host boundaries."
+      },
+      {
+        "id": "scheduler-and-audio",
+        "kind": "execution-core",
+        "maturity": "partial",
+        "sources": [
+          "reaper/noi_kernel_scheduler.rpr",
+          "reaper/noi_kernel_audio.rpr",
+          "native/src/studio_core.cpp"
+        ],
+        "tests": [
+          "tests/test_ffmpeg_integration.py"
+        ],
+        "depends": [
+          "media-descriptors"
+        ],
+        "owns": "Bounded scheduling and audio coordination around the active playback backend."
+      },
+      {
+        "id": "composition",
+        "kind": "composition",
+        "maturity": "implemented",
+        "sources": [
+          "reaper/noi_kernel.rpr",
+          "application_kernel.py"
+        ],
+        "tests": [
+          "tests/test_application_kernel.py",
+          "tests/noi_kernel.rpr"
+        ],
+        "depends": [
+          "frame-and-render",
+          "scheduler-and-audio"
+        ],
+        "owns": "One Noi application-kernel plan across policy and native host services."
+      }
+    ],
+    "lifecycle": {
+      "initial": "cold",
+      "states": [
+        "cold",
+        "validating",
+        "ready",
+        "degraded",
+        "stopping",
+        "stopped",
+        "failed"
+      ],
+      "transitions": {
+        "cold": [
+          "validating",
+          "failed"
+        ],
+        "validating": [
+          "ready",
+          "degraded",
+          "failed"
+        ],
+        "ready": [
+          "degraded",
+          "stopping",
+          "failed"
+        ],
+        "degraded": [
+          "ready",
+          "stopping",
+          "failed"
+        ],
+        "failed": [
+          "validating",
+          "stopping"
+        ],
+        "stopping": [
+          "stopped"
+        ],
+        "stopped": []
+      },
+      "readiness_rule": "ready is emitted only after every required dependency has completed its own initialization and verification"
+    }
+  },
+  "invariants": [
+    "Native handles and device resources remain owned by their host adapters; policy carries opaque identifiers only.",
+    "Frame order and timestamp semantics are exact and generation-qualified.",
+    "Worker threads never call Tk; they return data through the UI-thread queue.",
+    "FFmpeg/FFplay remains the active decode/playback backend until a native decoder passes separate qualification."
+  ],
+  "boundaries": [
+    "The composition root orchestrates owned modules; it does not duplicate their domain algorithms.",
+    "Cross-repository capabilities are consumed through versioned contracts and explicit adapters, never shared mutable state.",
+    "A declared capability is not evidence of execution, hardware access, safety, or production readiness."
+  ],
+  "migration": {
+    "supersedes": [
+      "docs/NOI_KERNEL_ARCHITECTURE_V2.md"
+    ],
+    "policy": "The architecture graph is the active source of subsystem ownership and dependency truth. Legacy numeric registers remain historical evidence only; they are not runtime backlogs, completion scores, or independent authorities."
+  },
+  "verification": {
+    "validator": "tools/validate_system_core.py",
+    "command": "python tools/validate_system_core.py",
+    "ci_status": "pending"
+  }
+}
