@@ -49,3 +49,54 @@ def test_probe_uses_sample_aspect_for_anamorphic_display(monkeypatch, tmp_path):
     monkeypatch.setattr("noi.media_probe.subprocess.run", lambda *a, **k: SimpleNamespace(returncode=0, stdout=json.dumps(payload)))
     info = probe_media(str(tmp_path / "anamorphic.mpg"))
     assert info.display_aspect == 4 / 3
+
+
+
+def test_probe_rejects_network_and_ffmpeg_pseudo_protocols(monkeypatch):
+    calls = []
+    monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
+    monkeypatch.setattr("noi.media_probe.subprocess.run", lambda *args, **kwargs: calls.append(args) or None)
+
+    for path in (
+        "https://example.invalid/video.mp4",
+        "ftp://example.invalid/video.mp4",
+        "sftp://example.invalid/video.mp4",
+        "concat:part1.mp4|part2.mp4",
+        "data:application/octet-stream,not-media",
+        "//server/share/video.mp4",
+        r"\\\\server\\share\\video.mp4",
+    ):
+        with __import__("pytest").raises((TypeError, AttributeError)):
+            # A network or pseudo path must be rejected before subprocess is reached.
+            probe_media(path)
+
+    assert calls == []
+
+
+def test_probe_passes_file_only_protocol_whitelist(monkeypatch, tmp_path):
+    captured = {}
+    payload = {"format": {"format_name": "mov"}, "streams": []}
+
+    monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
+
+    def fake_run(command, **kwargs):
+        captured["command"] = command
+        return type("Result", (), {"returncode": 0, "stdout": json.dumps(payload)})()
+
+    monkeypatch.setattr("noi.media_probe.subprocess.run", fake_run)
+    probe_media(str(tmp_path / "clip.mov"))
+
+    command = captured["command"]
+    assert "-protocol_whitelist" in command
+    assert command[command.index("-protocol_whitelist") + 1] == "file"
+
+
+def test_probe_rejects_unbounded_or_nonfinite_timeouts(monkeypatch):
+    calls = []
+    monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
+    monkeypatch.setattr("noi.media_probe.subprocess.run", lambda *args, **kwargs: calls.append(args))
+
+    for timeout in (0, -1, 30.1, float("inf"), float("nan"), True, "8"):
+        probe_media("local-video.mp4", timeout=timeout)
+
+    assert calls == []
