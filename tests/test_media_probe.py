@@ -1,7 +1,7 @@
 import json
 from types import SimpleNamespace
 
-from noi.media_probe import MediaInfo, probe_media, recommend_scaler
+from noi.media_probe import MediaInfo, _ratio, probe_media, recommend_scaler
 
 
 def test_probe_reads_codec_color_and_scan_type(monkeypatch, tmp_path):

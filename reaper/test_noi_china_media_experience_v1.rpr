@@ -1,4 +1,5 @@
 import "noi_china_media_experience_v1.rpr" as china
+import "noi_cinecore_engine.rpr" as cinecore
 
 make profile := china["noi_cn_profile"]()
 assert(profile["locale"] == "zh-CN", "Simplified Chinese default")
@@ -43,3 +44,11 @@ assert(china["noi_cn_plugin_mod_admission"](true,true,true,true), "data-only saf
 assert(not china["noi_cn_plugin_mod_admission"](false,true,true,false), "executable mod payload denied")
 assert(china["noi_cn_locale_fallback"](true,true) == "zh-CN", "Chinese translation preferred")
 assert(china["noi_cn_release_gate"](true,true,true,true,true), "release needs media and privacy checks")
+
+
+make cinecore_contract := cinecore["cinecore_function"]({}, {}, {})
+assert(cinecore_contract["media_probe"] == ["container","codec","profile","resolution","display_aspect","fps","pixel_format","bit_depth","interlaced","HDR_metadata"], "probe contract includes validated display geometry and scan state")
+assert(cinecore_contract["metadata_failure_policy"] == "malformed_non_finite_or_invalid_values_remain_unknown", "invalid metadata must not be guessed")
+assert(cinecore_contract["capabilities"] == "runtime_negotiated_and_evidence_backed", "backend capabilities are runtime facts")
+assert(cinecore_contract["capability_evidence_required"] == ["local_FFmpeg_build_inventory","successful_local_media_probe"], "codec claims require local build and probe evidence")
+assert(cinecore_contract["network_required"] == false, "media probing remains offline-first")
