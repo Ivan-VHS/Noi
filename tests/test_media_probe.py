@@ -64,11 +64,9 @@ def test_probe_rejects_network_and_ffmpeg_pseudo_protocols(monkeypatch):
         "concat:part1.mp4|part2.mp4",
         "data:application/octet-stream,not-media",
         "//server/share/video.mp4",
-        r"\\\\server\\share\\video.mp4",
+        r"\\server\share\video.mp4",
     ):
-        with __import__("pytest").raises((TypeError, AttributeError)):
-            # A network or pseudo path must be rejected before subprocess is reached.
-            probe_media(path)
+        assert probe_media(path).video_codec == "—"
 
     assert calls == []
 
