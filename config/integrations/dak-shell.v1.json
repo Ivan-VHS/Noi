@@ -1,0 +1,33 @@
+{
+  "schema": "dak.shell.peer-integration.v1",
+  "version": 1,
+  "repository": "Ivan-VHS/Noi",
+  "owner": "Ivan-VHS/Noi",
+  "role": "local-media-review-workbench",
+  "surface": "Mora launch integration and local media workspace",
+  "status": "contract-prepared-adapter-verification-required",
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "capabilities": [
+    "Launch metadata",
+    "Offline project/media discovery"
+  ],
+  "authority": "user-selected local media only",
+  "verification": [
+    "reaper app.rpr --self-check",
+    "reaper reaper/noi_ecosystem.rpr",
+    "reaper reaper/application_core.rpr"
+  ],
+  "non_goals": [
+    "Media stays local",
+    "No playback or DSP engine added to shell"
+  ],
+  "contract_rules": [
+    "Expose only versioned public APIs and bounded outputs.",
+    "Catalogue presence is not proof of executable capability.",
+    "Do not mark runtime adapters verified until named tests pass.",
+    "Preserve the repository product identity and single-owner boundaries."
+  ]
+}
