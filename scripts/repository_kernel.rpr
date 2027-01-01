@@ -116,6 +116,39 @@ export craft validate_repository_kernel() {
     yield tensor_ok and relation_count > 0 and size(axioms) == 4 and size(duties) >= 3
 }
 
+
+
+# Reaper Repository Kernel Provider v1.
+# This extends the repository's own kernel contract; it does not replace its native runtime.
+export craft reaper_provider_contract_v1() {
+    yield {
+        "schema": "reaper.repository-provider.v1",
+        "repository": "Ivan-VHS/Noi",
+        "repository_id": "noi",
+        "contract_version": 1,
+        "provider_abi": "ReaperRepositoryProviderV1",
+        "authoritative_runtime": "Noi native desktop/media tools with local playback and optional FFplay/FFmpeg helpers",
+        "native_authority_boundary": "Noi owns media decoding/presentation, frame and image review, LUT/look application, lens profiles and motion tooling. Reaper requests bounded operations; it does not infer that a review contract grants device or codec access.",
+        "capabilities": ["local-video-playback","frame-and-image-review","timecode-metadata","lut-and-look-profiles","lens-profiles","motion-tools","media-catalogue","offline-media-workflow"],
+        "operations": [["media.playback.open",["process.execute"],16384],["media.frame.inspect",["state.read"],32768],["media.image.review",["state.read"],32768],["media.look.apply",["media.render"],32768],["media.lut.catalog",["state.read"],16384],["media.lens.profile.read",["state.read"],16384],["media.motion.review",["media.render"],32768],["media.export",["state.write","media.render"],32768]],
+        "provider_state": "contract_only",
+        "runtime_registration": "not_registered",
+        "dispatch_entrypoint": "reaper_repository_call_v1",
+        "requires_explicit_effect_grant": true,
+        "imported_source_auto_execution": false
+    }
+}
+
+export craft reaper_provider_contract_valid_v1() {
+    make contract := reaper_provider_contract_v1()
+    yield contract["schema"] == "reaper.repository-provider.v1"
+        and contract["repository"] == "Ivan-VHS/Noi"
+        and contract["repository_id"] == "noi"
+        and contract["contract_version"] == 1
+        and size(contract["operations"]) == 8
+        and contract["provider_state"] == "contract_only"
+}
+
 export craft repository_kernel() {
     yield {
         "schema": "ivhs.repository.kernel.v1",
@@ -129,6 +162,8 @@ export craft repository_kernel() {
             "required_evidence_relations": tensor_required_evidence_count(),
             "kernel_valid": validate_repository_kernel()
         },
-        "execution_boundary": "source-contract-only; repository runtime integration requires its own adapter and tests"
+        "execution_boundary": "native provider registration is required; callback execution stays with the repository owner",
+        "reaper_provider": reaper_provider_contract_v1(),
+        "reaper_provider_valid": reaper_provider_contract_valid_v1()
     }
 }
