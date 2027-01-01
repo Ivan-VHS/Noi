@@ -52,7 +52,7 @@ reaper app.rpr
 reaper reaper/noi_ecosystem.rpr
 reaper reaper/application_core.rpr
 reaper app.rpr --self-check
-python -m noi --release-check
+reaper reaper/tests/portfolio_adoption_v1_tests.rpr
 ```
 
 ## Offline-first boundary
