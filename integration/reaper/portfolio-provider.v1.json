@@ -1,0 +1,160 @@
+{
+  "schema": "reaper.portfolio-peer-bridge.v1",
+  "version": "1.0.0",
+  "peer": {
+    "id": "noi",
+    "repository": "Ivan-VHS/Noi",
+    "role": "Offline-first media playback, image review, look-development, lens references and workspace state.",
+    "language_surfaces": [
+      "Reaper workflow/policy source",
+      "C++20 media helper",
+      "FFmpeg/FFplay playback host",
+      "transitional Python/Tk desktop host"
+    ]
+  },
+  "reaper": {
+    "repository": "Ivan-VHS/Reaper",
+    "entrypoint_header": "include/reaper/ecosystem_provider.h",
+    "entrypoint_symbol": "rpr_ecosystem_invoke",
+    "capability_dispatch_symbol": "rpr_ecosystem_invoke_capability",
+    "abi_version": 1
+  },
+  "provider": {
+    "primary_capability": "noi.media",
+    "registration_symbol_required": "rpr_noi_provider_v1",
+    "registration": "explicit-at-startup",
+    "status": "contract-only",
+    "runtime_registered": false,
+    "exports": [
+      {
+        "id": "media.workspace.inspect",
+        "summary": "Read local workspace and media-reference metadata.",
+        "maturity": "contract-to-implement"
+      },
+      {
+        "id": "media.look.resolve",
+        "summary": "Resolve LUT/look metadata and category.",
+        "maturity": "contract-to-implement"
+      },
+      {
+        "id": "media.lens.profile.read",
+        "summary": "Read lens and optical profile data.",
+        "maturity": "contract-to-implement"
+      },
+      {
+        "id": "media.review.state",
+        "summary": "Read/write review state only under explicit filesystem grants.",
+        "maturity": "contract-to-implement"
+      }
+    ],
+    "allowed_effects": [
+      "filesystem.read"
+    ]
+  },
+  "imports_through_reaper": [
+    {
+      "dependency": "Reaper provider ABI and project record contracts",
+      "route": "Reaper provider registry",
+      "availability": "requires-provider-registration"
+    },
+    {
+      "dependency": "DIND production shot/media references",
+      "route": "Reaper provider registry",
+      "availability": "requires-provider-registration"
+    }
+  ],
+  "peer_routes": [
+    {
+      "repository_id": "pytyliki",
+      "capability": "pytyliki.profile",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    },
+    {
+      "repository_id": "oplague",
+      "capability": "oplague.inspect",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    },
+    {
+      "repository_id": "ventusample",
+      "capability": "ventusample.audio",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    },
+    {
+      "repository_id": "dak",
+      "capability": "dak.system",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    },
+    {
+      "repository_id": "kaskad",
+      "capability": "kaskad.research",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    },
+    {
+      "repository_id": "sam",
+      "capability": "sam.delivery",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    },
+    {
+      "repository_id": "kungen",
+      "capability": "kungen.knowledge",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    },
+    {
+      "repository_id": "potreby",
+      "capability": "potreby.game",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    },
+    {
+      "repository_id": "dind",
+      "capability": "dind.production",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    },
+    {
+      "repository_id": "builder-upt",
+      "capability": "builder.build",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    },
+    {
+      "repository_id": "hope-you-rise",
+      "capability": "hope-you-rise.engine",
+      "route": "Reaper:rpr_ecosystem_invoke",
+      "required_state": "registered-or-verified",
+      "required_by_default": false
+    }
+  ],
+  "ownership_boundary": "Playback, decoding, frame timing and image processing stay with the C++20/FFmpeg provider. Preserve offline-first behavior; do not route real-time playback through Reaper.",
+  "security": {
+    "default_effect_grants": [],
+    "effects_are_per_invocation": true,
+    "unregistered_provider": "deny",
+    "unknown_abi": "deny",
+    "native_provider_isolation": "in-process trusted code; this ABI is not a sandbox"
+  },
+  "promotion_gates": [
+    "implement the exported provider callback against Reaper ABI v1",
+    "add owner-side positive, negative and malformed-input tests",
+    "enforce declared effects and bounded request/response sizes",
+    "verify target ABI and deterministic behavior",
+    "pass pair-level Reaper-to-provider runtime CI before setting maturity to verified"
+  ]
+}
