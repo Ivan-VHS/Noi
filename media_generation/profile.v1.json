@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project": "Noi",
+  "creative_focus": "An offline-first workstation for video playback, image inspection, look development, LUT evaluation, lens references and motion review. Generated media should enrich reference workflows without weakening local privacy or color accuracy.",
+  "modalities": {
+    "image": {
+      "min_long_edge_px": 1920,
+      "preferred_formats": [
+        "png",
+        "tiff",
+        "webp"
+      ],
+      "preferred_quality": "max for reference stills and look-dev plates",
+      "alpha_policy": "preserve alpha and color profile metadata"
+    },
+    "gif": {
+      "min_frames": 8,
+      "max_frames": 16,
+      "min_short_edge_px": 540,
+      "frame_duration_ms": 100,
+      "loop_policy": "use low-flicker loops for motion previews only"
+    },
+    "video": {
+      "min_width_px": 1920,
+      "min_height_px": 1080,
+      "min_fps": 24,
+      "preferred_video_codecs": [
+        "prores",
+        "hevc",
+        "h264"
+      ],
+      "require_audio": false,
+      "inspect_with": "ffprobe"
+    },
+    "audio": {
+      "min_sample_rate_hz": 48000,
+      "min_channels": 2,
+      "min_bit_depth": 24,
+      "preferred_format": "wav",
+      "peak_ceiling_dbfs": -1,
+      "scope": "local playback/review metadata and optional sound-bed assets"
+    }
+  },
+  "provider_capabilities": {
+    "image": "GPT Image 2.6 for visual ideation and static concepts. Preserve source footage and color-managed stills as the review authority.",
+    "gif": "GPT Image 2.6 supports animated GIF; verify frame pacing, color shifts and temporal artifacts before adding to a look library.",
+    "video": "Sora Web/App and API were discontinued in 2026; use local FFmpeg renderers or a separately configured provider. Noi remains offline-first.",
+    "audio": "ChatGPT Work sound generation is interactive and not a public API; supports instrumentals, effects, ambience and speech."
+  },
+  "modality_directions": {
+    "image": "Separate generated concept art from reference footage and production stills. Retain ICC/color-space metadata where the workflow supports it; avoid false LUT or lens accuracy claims.",
+    "gif": "Keep motion preview frames consistent in exposure, palette and geometry. Check color banding and flicker after encoding.",
+    "video": "Maintain frame rate, pixel aspect, color range, transfer characteristics and source timecode. Use FFmpeg/ffprobe for inspection and never silently upload local media.",
+    "audio": "Track sample rate, channels, bit depth, codec and sync offsets. Keep review cues separate from source footage audio."
+  },
+  "project_guardrails": [
+    "Offline-first means source footage is not uploaded automatically; any external generation must be explicitly invoked.",
+    "Generated look concepts are not calibrated LUTs or measured lens profiles.",
+    "Preserve original footage and source metadata; never destructively overwrite a user asset during generation or conversion."
+  ],
+  "privacy": {
+    "default": "offline-first",
+    "upload": "disabled unless explicitly chosen per action",
+    "secrets": "keep external provider keys outside the repository"
+  }
+}
