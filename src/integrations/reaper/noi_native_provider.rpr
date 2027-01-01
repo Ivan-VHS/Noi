@@ -3,7 +3,7 @@
 # Load only an explicit trusted absolute library path and run Reaper with
 # --allow-native-ffi. The library is native executable code.
 
-export craft noi_provider_open(library_path) {
+export craft provider_open(library_path) {
     make library := ffi_open(library_path)
     make abi_compatible := ffi_bind(library, "noi_reaper_provider_abi_compatible_v1", "u32", "u32")
     make media_validate := ffi_bind(library, "noi_reaper_media_validate_v1", "i32", "u32,u32,u32,u32,u32,u32,u32,u32")
@@ -16,7 +16,7 @@ export craft noi_provider_open(library_path) {
 }
 
 # One stable .rpr entry point: provider id + operation + bounded positional args.
-export craft noi_provider_call(provider, operation, arguments) {
+export craft provider_call(provider, operation, arguments) {
     when kind(arguments) != "list" {
         yield ["ERR", "NOI-REAPER-ABI-0002", "arguments must be a list"]
     }
@@ -39,7 +39,7 @@ export craft noi_provider_call(provider, operation, arguments) {
     yield ["ERR", "NOI-REAPER-ABI-0005", "unknown Noi provider operation"]
 }
 
-export craft noi_provider_close(provider) {
+export craft provider_close(provider) {
     ffi_close(provider[1])
     yield ["OK"]
 }
