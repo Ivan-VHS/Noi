@@ -14,6 +14,11 @@ export craft cinecore_function(media, preferences, host) {
         "capabilities": "runtime_negotiated_and_evidence_backed",
         "capability_evidence_required": ["local_FFmpeg_build_inventory", "successful_local_media_probe"],
         "unknown_gpu_metrics": null,
-        "network_required": false
+        "network_required": false,
+        "frame_contract": "reaper.video-engine/v1",
+        "frame_storage": "borrowed-until-next-decode-or-session-close",
+        "color_metadata": ["primaries", "transfer", "matrix", "range", "max_cll", "max_fall"],
+        "gpu_timing": "verified-provider-only",
+        "present_receipt": "desktop-host-only"
     }
 }

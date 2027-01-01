@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(noi_cinecore STATIC src/studio_core.cpp)
+add_library(noi_cinecore STATIC src/studio_core.cpp src/frame_metrics.cpp)
 target_include_directories(noi_cinecore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(noi_cinecore PUBLIC cxx_std_20)
 

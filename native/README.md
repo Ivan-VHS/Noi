@@ -1,6 +1,6 @@
 # Noi Native Core — C++20
 
-A dependency-light, compilable native core for the unified four-function fabric. It provides rational-rate SMPTE timecode, deterministic keyframe interpolation and RGB/luma histogram, waveform-envelope and vectorscope-density analysis. It deliberately does not claim to render a GPU surface or decode media; those remain with the FFplay/FFmpeg host adapter.
+A dependency-light, compilable native core for the unified four-function fabric. It provides rational-rate SMPTE timecode, deterministic keyframe interpolation and RGB/luma histogram, waveform-envelope and vectorscope-density analysis. It also includes a fixed-capacity frame telemetry probe and GPU-p95 quality hysteresis policy. The helper consumes measured samples supplied by a host; it does not query the GPU, render a surface or decode media. Those remain with the FFplay/FFmpeg host adapter.
 
 ## Build and test
 
