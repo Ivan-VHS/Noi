@@ -1,0 +1,103 @@
+{
+  "schema": "ivhs.sovereign-roadmap.binding.v1",
+  "roadmap_id": "ivhs.sovereign-roadmap",
+  "roadmap_version": "2027.1",
+  "canonical": {
+    "repository": "Ivan-VHS/Reaper",
+    "markdown": "SOVEREIGN-ROADMAP.md",
+    "machine_contract": "sovereign-roadmap.v1.json",
+    "url": "https://github.com/Ivan-VHS/Reaper/blob/main/sovereign-roadmap.v1.json"
+  },
+  "repository": {
+    "id": "noi",
+    "name": "Noi",
+    "role": "Offline-first media player and visual look-development workstation",
+    "focus": "Native playback, local image review, LUT/lens look development and offline tools.",
+    "first_work": "NOI-001",
+    "constraints": [
+      "Keep local playback offline-first and bounded.",
+      "FFmpeg providers need timeout, memory, output and cancellation limits.",
+      "Do not duplicate DIND editorial planning or VentuSample audio production.",
+      "Preserve local catalog provenance and non-destructive media handling."
+    ]
+  },
+  "phase_order": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ],
+  "task_source": "canonical.tasks filtered by owner == repository.id",
+  "tasks": [
+    {
+      "id": "NOI-001",
+      "owner": "noi",
+      "phase": "S4",
+      "title": "Harden native local playback and FFmpeg provider boundary",
+      "dependencies": [],
+      "acceptance": "malformed media, seek, stop, EOF and decoder cleanup tests",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "medium"
+    },
+    {
+      "id": "NOI-002",
+      "owner": "noi",
+      "phase": "S4",
+      "title": "Make LUT/lens/image catalogs versioned and local-first",
+      "dependencies": [
+        "NOI-001"
+      ],
+      "acceptance": "catalog provenance, lookup and import validation",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "medium"
+    },
+    {
+      "id": "NOI-003",
+      "owner": "noi",
+      "phase": "S4",
+      "title": "Bound decode/cache/resource handling and recovery",
+      "dependencies": [
+        "NOI-001"
+      ],
+      "acceptance": "memory, duration, frame and cancellation stress tests",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "medium"
+    },
+    {
+      "id": "NOI-004",
+      "owner": "noi",
+      "phase": "S6",
+      "title": "Finish accessible review shell and offline packaging",
+      "dependencies": [
+        "NOI-002",
+        "NOI-003"
+      ],
+      "acceptance": "keyboard navigation, scaling, media smoke tests and offline install",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "medium"
+    }
+  ]
+}
