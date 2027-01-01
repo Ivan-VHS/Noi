@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "task_id": "2027-01-01-portfolio-roadmap-auto-realization",
+  "repository": "Ivan-VHS/Noi",
+  "contribution": "Define an offline-first roadmap for supported media inventory, playback reliability, raw-frame verification, LUT provenance, DIND/Ventu handoff and privacy-conscious release.",
+  "deliverables": [
+    "docs/PORTFOLIO_ROADMAP_2027.md",
+    ".portfolio/task.json"
+  ],
+  "evidence": "Roadmap committed on feat/portfolio-roadmap-auto-realization-2027-01-01 at b14113742b24c8a9b00f79cd6b6b30cc22d063620ce52b67631377da3e0dc9bf. The task record is part of the same branch; local CI and remote main/global portfolio verification remain pending.",
+  "status": "implemented"
+}
