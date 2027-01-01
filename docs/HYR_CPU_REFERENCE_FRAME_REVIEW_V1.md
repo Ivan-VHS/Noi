@@ -9,6 +9,7 @@
 Each review package should contain:
 - HYR repository commit and renderer source revision;
 - test-scene identifier, seed, tick, viewport and pixel dimensions;
+- exact HopeYouRise engine commit and same-SHA CMake/CTest receipt, including the `hyr-minimal-game-smoke` result;
 - output pixel format, row pitch and alpha convention;
 - input asset identifiers and content digests;
 - baseline image and candidate image digests;
@@ -31,12 +32,13 @@ Report exact pixel equality where expected, differing pixel count, maximum per-c
 
 ## Review workflow
 
-1. Generate the fixed HYR frame in a headless build.
-2. Verify frame metadata and content digest.
-3. Compare against the matching baseline.
-4. Open the raw result in Noi for visual inspection.
-5. Create a separate derived grade when needed and preserve its recipe.
-6. Attach comparison metrics and screenshots to the review record.
+1. Confirm the exact HopeYouRise engine revision and that its CTest consumer smoke test passed; this is build/API evidence only.
+2. Generate the fixed HYR frame in a headless build.
+3. Verify frame metadata and content digest.
+4. Compare against the matching baseline.
+5. Open the raw result in Noi for visual inspection.
+6. Create a separate derived grade when needed and preserve its recipe.
+7. Attach comparison metrics and screenshots to the review record.
 
 ## Boundary
 
