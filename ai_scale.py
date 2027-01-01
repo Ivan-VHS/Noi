@@ -5,6 +5,9 @@ import os
 import shutil
 import subprocess
 from dataclasses import dataclass
+import math
+
+from PIL import Image
 from typing import Any
 
 PROTOCOL = "noi.ai-scale.v1"
@@ -55,3 +58,30 @@ def discover_backend() -> AiScaleBackend:
         real_time=True,
         message="Compatible local AI Video Scale backend found.",
     )
+
+def upscale_frame(frame: Image.Image, *, scale: float = 2.0,
+                  filter_name: str = "lanczos") -> Image.Image:
+    """Return a high-quality CPU-upscaled still/video frame without mutating it.
+
+    This is a deterministic resampling fallback, not AI reconstruction. The
+    real-time AI path remains discover_backend() and its noi.ai-scale.v1 ABI.
+    """
+    if not isinstance(frame, Image.Image):
+        raise TypeError("frame must be a Pillow Image")
+    if not math.isfinite(scale) or not (1.0 < scale <= 4.0):
+        raise ValueError("scale must be finite and greater than 1.0, up to 4.0")
+    resamplers = {
+        "nearest": Image.Resampling.NEAREST,
+        "bilinear": Image.Resampling.BILINEAR,
+        "bicubic": Image.Resampling.BICUBIC,
+        "lanczos": Image.Resampling.LANCZOS,
+    }
+    if filter_name not in resamplers:
+        raise ValueError(f"unsupported upscaling filter: {filter_name}")
+    width, height = frame.size
+    new_size = (max(width + 1, int(math.floor(width * scale + 0.5))),
+                max(height + 1, int(math.floor(height * scale + 0.5))))
+    if new_size[0] > 16384 or new_size[1] > 16384 or new_size[0] * new_size[1] > 100_000_000:
+        raise ValueError("upscaled frame exceeds the configured resource budget")
+    return frame.resize(new_size, resample=resamplers[filter_name])
+
