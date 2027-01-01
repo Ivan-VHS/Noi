@@ -1,0 +1,15 @@
+name: SVG size floor
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  svg-size-floor:
+    name: SVG size and XML integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Verify SVG size floor and XML integrity
+        run: python3 .github/scripts/check_svg_size_floor.py
