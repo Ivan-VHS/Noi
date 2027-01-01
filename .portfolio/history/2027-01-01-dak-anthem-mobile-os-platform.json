@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "task_id": "2027-01-01-dak-anthem-mobile-os-platform",
+  "repository": "Ivan-VHS/Noi",
+  "contribution": "Define verifiable capture provenance and offline visual-review criteria for DAK Anthem concepts, host previews and physical-device screenshots, preventing concept art from being represented as runtime evidence.",
+  "deliverables": [
+    "docs/DAK_ANTHEM_CAPTURE_REVIEW_PROVENANCE_V1.md",
+    "docs/DAK_ANTHEM_CAPTURE_PROVENANCE_V1.schema.json",
+    ".portfolio/task.json"
+  ],
+  "evidence": "Capture provenance protocol and schema committed to main: document f37bf594d29c96ed3b7b71219f3c44fbcd3e6c7e01b1d0ccb3667ac18ee1dccd and schema 97161c113b5f76a7e27c65c59afd3418cbbff775c4ccdd3f80a76952c46d7c5c. No physical Anthem screenshot exists from this task.",
+  "status": "implemented"
+}
