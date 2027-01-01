@@ -19,6 +19,12 @@
       "FFmpeg providers need timeout, memory, output and cancellation limits.",
       "Do not duplicate DIND editorial planning or VentuSample audio production.",
       "Preserve local catalog provenance and non-destructive media handling."
+    ],
+    "task_ids": [
+      "NOI-001",
+      "NOI-002",
+      "NOI-003",
+      "NOI-004"
     ]
   },
   "phase_order": [
@@ -99,5 +105,11 @@
       ],
       "risk": "medium"
     }
-  ]
+  ],
+  "generated_from": {
+    "repository": "Ivan-VHS/Reaper",
+    "path": "sovereign-roadmap.v1.json",
+    "blob_sha": "cb5c60fa3ab946dc2e64e5469577fb77295b810a",
+    "branch": "governance/sovereign-roadmap-2027-01-01"
+  }
 }
