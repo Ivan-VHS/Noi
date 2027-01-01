@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "task_id": "2027-01-01-portfolio-roadmap-auto-realization",
+  "repository": "Ivan-VHS/Noi",
+  "contribution": "Rebuilt Noi's project-specific master roadmap, integrating source-backed roadmap, architecture, maturity, implementation, integration and release requirements.",
+  "deliverables": [
+    "docs/PORTFOLIO_ROADMAP_2027.md",
+    "portfolio-integration-contract.v1.schema.json",
+    ".portfolio/task.json",
+    "docs/MASTER_ROADMAP_2027.md"
+  ],
+  "evidence": "Master roadmap is committed on the portfolio feature branch; compatibility index and task record point to it. Exact-head CI and platform verification remain pending.",
+  "status": "implemented"
+}
