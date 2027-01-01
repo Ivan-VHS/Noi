@@ -8,13 +8,13 @@
 
 [English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-<img src="https://img.shields.io/badge/Desktop-Python%20%2B%20Tk-171717?style=for-the-badge" alt="Python Tk 桌面界面" />
+<img src="https://img.shields.io/badge/Workflow-Reaper%20%28.rpr%29-171717?style=for-the-badge" alt="Reaper workflow and C++20 media host" />
 <img src="https://img.shields.io/badge/Playback-FFmpeg%20%2F%20FFplay-f0c94a?style=for-the-badge" alt="FFmpeg 与 FFplay" />
 <img src="https://img.shields.io/badge/Native%20helper-C%2B%2B20-171717?style=for-the-badge" alt="C++20 原生辅助模块" />
 <img src="https://img.shields.io/badge/README-4_languages-f0c94a?style=for-the-badge" alt="四种语言" />
 </div>
 
-Noi 是一套离线优先的桌面环境，用于审看片段并开发统一的视觉风格。当前桌面前端采用 Python、Tk/ttk 与 Canvas；本地视频播放由 FFplay/FFmpeg 提供。C++20 原生辅助模块支持部分时间码、关键帧和图像分析操作。
+Noi 是离线优先的媒体工作站。Reaper（`.rpr`）负责应用流程、媒体库、视觉风格开发、审阅状态和导出策略；C++20 原生媒体内核与 FFmpeg/FFplay 负责帧分析和播放。
 
 ## 视觉工作流程
 
@@ -44,20 +44,16 @@ Noi 是一套离线优先的桌面环境，用于审看片段并开发统一的�
 从干净的仓库检出开始：
 
 ```bash
-python scripts/generate_looks.py
-python scripts/generate_mods.py
-python scripts/prepare_assets.py
-python -m pip install -e ".[test]"
-python -m noi
+reaper app.rpr
 ```
 
 ## 验证安装
 
 ```bash
-python -m pytest -q
-python scripts/verify_ui_contract.py
-python -m noi --self-check
-python -m noi --release-check
+reaper reaper/tests/portfolio_adoption_v1_tests.rpr
+reaper reaper/application_core.rpr
+reaper app.rpr
+reaper reaper/tests/portfolio_adoption_v1_tests.rpr
 ```
 
 ## 离线边界
