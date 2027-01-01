@@ -1,33 +1,47 @@
-# Noi — 离线优先视频播放器与视觉 Look-Development 工作站
+<div align="center">
+<p align="center"><img src="docs/screenshots/01-live-player.png" alt="Noi live video player" width="100%" /></p>
+<p align="center"><img src="docs/screenshots/02-look-library.png" alt="Noi visual look library" width="49%" /> <img src="docs/screenshots/03-command-deck.png" alt="Noi command deck" width="49%" /></p>
 
-> 面向本地视频播放、画面审阅、视觉风格开发、镜头配置参考和运动工具的桌面环境。
+# Noi — 离线优先视频播放器与视觉风格开发工作站
 
-[English (US)](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · **简体中文**
+**审看片段、塑造视觉风格，并让整个工作流程保持本地化。**
 
-Noi 是一款离线优先的桌面应用，帮助创作者集中审阅视频素材并建立一致的视觉风格。当前桌面前端使用 Python、Tk/ttk 和 Canvas；本地视频播放由 FFplay/FFmpeg 提供。原生 C++20 helper 支持部分 timecode、keyframe 和图像分析操作。
+[English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-## 视觉工作流
+<img src="https://img.shields.io/badge/Desktop-Python%20%2B%20Tk-171717?style=for-the-badge" alt="Python Tk 桌面界面" />
+<img src="https://img.shields.io/badge/Playback-FFmpeg%20%2F%20FFplay-f0c94a?style=for-the-badge" alt="FFmpeg 与 FFplay" />
+<img src="https://img.shields.io/badge/Native%20helper-C%2B%2B20-171717?style=for-the-badge" alt="C++20 原生辅助模块" />
+<img src="https://img.shields.io/badge/README-4_languages-f0c94a?style=for-the-badge" alt="四种语言" />
+</div>
 
-- **视频审阅：** 通过 FFplay/FFmpeg 本地播放，提供 16:9 主视图和上下文控制。
-- **工作区：** Player、Image、Look、Lens、Motion 和 Tools。
-- **视觉风格开发：** 本地 LUT 库包含 15 个类别、共 150 个 LUT。
-- **镜头参考：** 27 个光学配置，用于视觉比较与风格开发。
-- **本地资源：** data-only mod 包和本地审阅工具。
-- **原生 helper：** 使用 C++20 实现部分 timecode、keyframe 和图像分析操作。
-- **Command Deck：** 按 **Ctrl+K** 搜索应用操作与本地目录。
+Noi 是一套离线优先的桌面环境，用于审看片段并开发统一的视觉风格。当前桌面前端采用 Python、Tk/ttk 与 Canvas；本地视频播放由 FFplay/FFmpeg 提供。C++20 原生辅助模块支持部分时间码、关键帧和图像分析操作。
 
-## 环境要求
+## 视觉工作流程
 
-- Python 3.10 或更新版本。
-- Pillow 10.4 或更新版本。
-- `PATH` 中可用的 FFmpeg FFplay。
+- **Player：**在全屏 16:9 观看区域中播放本地素材，并提供上下文控制。
+- **Image：**图像浏览与视觉检查工具。
+- **Look：**本地 LUT 库，包含 15 个类别、共 150 个 LUT。
+- **Lens：**27 种光学配置，用于视觉对比与风格开发。
+- **Motion：**运动审查工具与参考资料。
+- **Tools：**本地审查工具及仅包含数据的 mod 包。
+- **Command Deck：**按 **Ctrl+K** 搜索应用操作与本地目录。
+
+## 专注的本地流程
+
+打开本地媒体 → 在 Player 中审看 → 检查图像与镜头参考 → 从本地库应用视觉风格 → 通过 Command Deck 进入工具 → 将工作数据保留在本地。
+
+## 系统要求
+
+- Python 3.10 或更高版本。
+- Pillow 10.4 或更高版本。
+- FFmpeg 提供的 FFplay 可在 `PATH` 中访问。
 - 支持 Tk/ttk 的桌面环境。
 
-仓库支持 Windows 和 Linux 源码工作流。当前活动界面基于 Tk/ttk 和 Canvas，并不是已经完成的 C++23/Vulkan 桌面渲染器。
+仓库支持 Windows 与 Linux 源码工作流。当前活动界面基于 Tk/ttk 和 Canvas；它尚不是完整的 C++23/Vulkan 桌面渲染器。
 
 ## 快速开始
 
-在全新检出后运行：
+从干净的仓库检出开始：
 
 ```bash
 python scripts/generate_looks.py
@@ -36,8 +50,6 @@ python scripts/prepare_assets.py
 python -m pip install -e ".[test]"
 python -m noi
 ```
-
-应用和本地目录无需浏览器或网络服务即可工作。
 
 ## 验证安装
 
@@ -48,20 +60,20 @@ python -m noi --self-check
 python -m noi --release-check
 ```
 
-release-check 会单独报告不可用的可选能力。如果缺少所需 provider，本地可选图像处理后端不会被视为已安装或启用。
+## 离线边界
 
-## 实现边界
-
-原生 C++20 helper 是 Python/Tk 前端的补充，并不是当前 GUI 渲染器。视频播放使用本地 FFplay/FFmpeg 路径。缺少测量适配器时，不会伪造硬件数值或遥测信息。
+播放与视觉资源面向本地工作流程。存在可选集成或未来开发方向，并不意味着媒体会被上传，也不意味着每一种规划中的渲染器都已经实现。当前前端和播放技术栈如上所述。
 
 ## 文档
 
 - [构建与发布状态](BUILD_STATUS.md)
 - [功能矩阵](FEATURE_MATRIX.md)
-- [系统架构](ARCHITECTURE.md)
-- [可视化帮助索引](VISUAL_HELP_ATLAS.md)
-- [安全政策](SECURITY.md) · [贡献指南](CONTRIBUTING.md) · [许可证](LICENSE)
+- [架构](ARCHITECTURE.md)
+- [视觉帮助图谱](VISUAL_HELP_ATLAS.md)
+- [安全](SECURITY.md)
+- [贡献指南](CONTRIBUTING.md)
+- [许可证](LICENSE)
 
-## 搜索关键词
+## 项目维护者
 
-离线视频播放器 · 桌面视频审阅 · LUT 库 · 色彩风格开发 · 镜头配置参考 · 创作者媒体工作站 · FFmpeg 视频播放 · Tkinter 媒体应用 · C++20 图像分析
+[ Ivan-VHS ](https://github.com/Ivan-VHS)
