@@ -1,14 +1,10 @@
 <!-- Noi README · 简体中文 · top-tier repository identity v1 -->
+<!-- Noi / editorial README identity 2027 -->
 <div align="center">
-# Noi — 离线优先视频播放器与视觉调色工作站
-
-**审看片段，塑造视觉风格，让整个工作流保持本地化。**
-
-[English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
-
-<img src="https://img.shields.io/badge/Workflow-Reaper%20%28.rpr%29-171717?style=for-the-badge" alt="Reaper workflow and native media host" />
-<img src="https://img.shields.io/badge/Playback-FFmpeg%20%2F%20FFplay-d4af37?style=for-the-badge" alt="FFmpeg and FFplay playback" />
-<img src="https://img.shields.io/badge/Native%20helper-C%2B%2B20-171717?style=for-the-badge" alt="C++20 media helper" />
+<img src="docs/brand/readme-cover-2027.svg" alt="Noi editorial identity cover" width="100%" />
+<h1>Noi — 离线优先视频播放器与视觉调色工作站</h1>
+<p><strong>审看片段，塑造视觉风格，让整个工作流保持本地化。</strong></p>
+<p><a href="README.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
 ## 项目概览
@@ -81,3 +77,11 @@ Contributions should preserve offline-first behavior and the documented division
 ---
 
 <sub>Maintained by [Ivan-VHS](https://github.com/Ivan-VHS). Local media remains local; the documented playback stack is distinct from planned or optional integrations.</sub>
+
+## 视觉识别与证据
+
+封面是品牌编辑素材，并非正在运行的媒体播放器截图。真实画面必须来自本地媒体文件和明确的应用构建版本；应记录媒体格式、播放后端、色彩变换和采集环境。LUT 预览只是素材库样例，不能证明某个源画面已完成处理。Local-first 意味着媒体保留在用户控制的主机上，除非某项单独说明的功能明确改变这一点。
+
+---
+
+> 静中见影，简中见真。
