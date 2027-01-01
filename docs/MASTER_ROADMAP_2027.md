@@ -78,3 +78,18 @@ Run the existing self-check, Reaper workflow fixtures and pytest/native CMake su
 ## 9. Maintenance
 
 Every capability carries owner, installed provider, source path, status, target, acceptance test and evidence revision. Feature catalogues and workspace buttons cannot promote maturity. The FFplay route remains current until native parity proves a replacement. Keep media local by default and preserve VentuSample's exclusive audio/DSP ownership.
+
+## 11. Complete legacy planning-source inventory
+
+The following source paths were present in this repository tree when this master was rebuilt. Their requirements, decisions, lists, acceptance constraints and historical context are integrated in the master sections above. The files remain available as subordinate technical sources and provenance; their original status words are not implementation evidence. When a source changes, reconcile both the affected master requirement and this inventory.
+
+- docs/ARCHITECTURE.md
+- docs/ARCHITECTURE_2027_RU.md
+- docs/BUILD_STATUS.md
+- docs/NOI_KERNEL_ARCHITECTURE_V2.md
+- docs/PRODUCTION_ARCHITECTURE.md
+- docs/REAPER_FIRST_ARCHITECTURE_V1.md
+- docs/RELEASE_TRUST.md
+- docs/ROADMAP.md
+- docs/VISUAL_HELP_ATLAS.md
+- docs/design-system/ivan-vhs-project-profile.v1.json
