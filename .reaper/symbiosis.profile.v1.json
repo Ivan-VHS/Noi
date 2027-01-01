@@ -1,0 +1,80 @@
+{
+  "schema": "ivan-vhs.repo-lang-symbiosis.profile.v1",
+  "version": "1.0.0",
+  "repository": {
+    "id": "noi",
+    "full_name": "Ivan-VHS/Noi",
+    "project_name": "Noi"
+  },
+  "role": "Offline-first video playback and look-development workstation",
+  "language_surfaces": [
+    {
+      "name": "Reaper (.rpr)",
+      "kind": "canonical-policy-language",
+      "maturity": "contract-only",
+      "role": "Workspace, color/look metadata, asset validation and review workflow orchestration"
+    },
+    {
+      "name": "Python / Tk and C++20",
+      "kind": "native-application",
+      "maturity": "implemented",
+      "role": "Current desktop frontend and selected native media/image helper operations"
+    },
+    {
+      "name": "FFplay / FFmpeg",
+      "kind": "external-media-runtime",
+      "maturity": "implemented",
+      "role": "Local playback and decoding host"
+    }
+  ],
+  "domain": {
+    "id": "offline-media-look-development",
+    "summary": "Local media playback, visual review, look and lens resources, motion-oriented tools and workspace state."
+  },
+  "language_to_repository": {
+    "status": "contract-only",
+    "contracts": [
+      {
+        "id": "noi.workspace-look-policy.v1",
+        "summary": "Validate bounded workspace, look, lens, LUT and review records without claiming pixel rendering or replacing the playback host.",
+        "binding": "Reaper-policy-module",
+        "maturity": "contract-only",
+        "evidence": [
+          "README.md",
+          "ui_contract.v1.json"
+        ]
+      }
+    ]
+  },
+  "repository_to_language": {
+    "status": "contract-only",
+    "target_surfaces": [
+      "Reaper media workspace records",
+      "Reaper color/look metadata validators"
+    ],
+    "exports": [
+      {
+        "id": "repo.noi.media-workspace",
+        "summary": "Expose local media references and look-development metadata while preserving FFplay/FFmpeg playback timing and offline semantics.",
+        "binding": "versioned-local-records",
+        "maturity": "contract-only",
+        "evidence": [
+          "README.md",
+          "noi_pipeline_contract.v1.json",
+          "tests/"
+        ]
+      }
+    ]
+  },
+  "task_evolution": {
+    "mode": "proposal-first",
+    "live_grammar_mutation": false,
+    "apply_stage": "reviewed-build-time",
+    "required_evidence": [
+      "base_revision",
+      "patch_sha256",
+      "conformance_test_ids",
+      "review_evidence_id"
+    ]
+  }
+}
