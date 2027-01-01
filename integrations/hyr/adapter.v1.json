@@ -37,6 +37,7 @@
   ],
   "verification": [
     "python -m pytest tests/test_ai_scale.py",
-    "Require format, dimension, memory-budget and provenance checks before HYR import"
+    "Require format, dimension, memory-budget and provenance checks before HYR import",
+    "For a HopeYouRise runtime upgrade, pin the exact engine commit and attach CMake/CTest plus Zig 0.17.1 build-and-test receipts from that same source SHA; a descriptor alone is not a runtime qualification."
   ]
 }
