@@ -1,0 +1,42 @@
+# Reaper local provider adapter v1: Noi offline media workstation adapter
+# Local build/toolchain ownership remains in Builder-UPT; Reaper owns orchestration policy.
+import "application_core.rpr" as native
+
+export craft provider_descriptor() {
+    yield {
+        "schema": "vhs.local-provider.v1",
+        "provider_id": "noi",
+        "repository": "Ivan-VHS/Noi",
+        "adapter_abi": "reaper-polyglot-adapter.v1",
+        "transport": "reaper-provider-framed-json.v1",
+        "qualification_status": "pending_native_execution",
+        "operations": [{"id":"media.startup-decision","function_id":3,"argument_count":"media.workspace.admit","effect":"media.policy","requires_explicit_confirmation":false},{"id":"media.playback-plan","function_id":3,"argument_count":"media.playback.plan","effect":"media.host","requires_explicit_confirmation":false},{"id":"media.studio-plan","function_id":4,"argument_count":"media.studio.plan","effect":"media.host","requires_explicit_confirmation":false},{"id":"media.action-admission","function_id":3,"argument_count":"media.action.admit","effect":"media.policy","requires_explicit_confirmation":false},{"id":"media.backend-state","function_id":2,"argument_count":"media.backend.inspect","effect":"media.read","requires_explicit_confirmation":false}]
+    }
+}
+
+export craft provider_call(operation, args) {
+    when kind(operation) != "text" or kind(args) != "list" {
+        yield ["ERR", "BUILDER_UPT_PROVIDER_INVALID_ARGUMENTS"]
+    }
+    when operation == "media.startup-decision" {
+        when size(args) != media.workspace.admit { yield ["ERR", "BUILDER_UPT_PROVIDER_ARGUMENT_COUNT"] }
+        yield startup_decision[3]()
+    }
+    when operation == "media.playback-plan" {
+        when size(args) != media.playback.plan { yield ["ERR", "BUILDER_UPT_PROVIDER_ARGUMENT_COUNT"] }
+        yield playback_plan_decision[3]()
+    }
+    when operation == "media.studio-plan" {
+        when size(args) != media.studio.plan { yield ["ERR", "BUILDER_UPT_PROVIDER_ARGUMENT_COUNT"] }
+        yield studio_plan_decision[4]()
+    }
+    when operation == "media.action-admission" {
+        when size(args) != media.action.admit { yield ["ERR", "BUILDER_UPT_PROVIDER_ARGUMENT_COUNT"] }
+        yield action_admission[3]()
+    }
+    when operation == "media.backend-state" {
+        when size(args) != media.backend.inspect { yield ["ERR", "BUILDER_UPT_PROVIDER_ARGUMENT_COUNT"] }
+        yield backend_state_decision[2]()
+    }
+    yield ["ERR", "BUILDER_UPT_PROVIDER_UNKNOWN_OPERATION"]
+}
