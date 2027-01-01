@@ -1,0 +1,18 @@
+{
+  "schema": "noi.dak-media-review-worker.v1",
+  "worker": "offline-media-metadata-review",
+  "payload_target": "wasm32-wasip1",
+  "input_contract": [
+    "local_media_uri",
+    "review_profile_id",
+    "time_range"
+  ],
+  "output_contract": [
+    "media_metadata",
+    "review_notes",
+    "diagnostic_receipt"
+  ],
+  "filesystem": "read-only preopened media paths",
+  "network": false,
+  "device_access": "host-owned"
+}
