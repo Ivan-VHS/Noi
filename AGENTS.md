@@ -24,3 +24,27 @@ Follow the exact setup, build, test and release instructions in CONTRIBUTING.md 
 ## Change discipline
 
 Keep changes focused, document compatibility and data-format changes, and update tests and user documentation with behavior. Never claim offline, codec, format or hardware support without evidence from the current implementation.
+
+## Continuity doctrine and implementation evidence (mandatory)
+
+Use [Continuity Doctrine v1](docs/CONTINUITY_DOCTRINE_V1.md) as the cross-cutting engineering baseline and maintain [Continuity Evidence Ledger](docs/CONTINUITY_EVIDENCE_LEDGER_V1.json) as the repository-local control inventory.
+
+For each C001-C100 control:
+- map the requirement to the actual domain-owned source, contract, configuration or executable guard;
+- identify positive, negative, boundary and failure-path tests that exercise that behavior;
+- record the exact repository-native command and CI workflow;
+- record the verified revision and the remaining work before changing its maturity status.
+
+A path in candidate_evidence is only a navigation hint, not proof. Keep controls planned or blocked until an implementation and its executable verification are reviewed. A partial or implemented status requires an assigned verification command and reviewed evidence references. A green ledger audit proves only ledger structure and safe references; it does not certify product completeness.
+
+Use only this repository's existing languages, runtimes, compilers and build system. Do not add a language or parallel subsystem for portfolio uniformity. Preserve local ownership, API/ABI, data formats, safety boundaries and source-of-truth rules.
+
+Run:
+python -m py_compile tools/validate_continuity_doctrine.py tests/test_continuity_doctrine.py
+python -m unittest discover -s tests -p "test_continuity_doctrine.py" -v
+python tools/validate_continuity_doctrine.py
+
+ 
+## Repository completeness profile
+
+Keep [repository-completeness.v1.json](repository-completeness.v1.json) and [the completeness guide](docs/REPOSITORY_ENGINEERING_COMPLETENESS_V1.md) aligned with the real source tree and deployed workflows. The structural verifier is `tools/verify_repository_completeness.py`; run `python tools/verify_repository_completeness.py` after changing paths, documentation links or workflow contracts. Update the profile and its tests in the same change. A passing structural audit is not product-completion evidence.
