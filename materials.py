@@ -128,7 +128,7 @@ class MaterialButton(tk.Canvas):
         command: Callable[[], None] | None = None,
         *,
         width: int = 58,
-        height: int = 38,
+        height: int = 44,
         accent: bool = False,
         active: bool = False,
         font: tuple = ("Segoe UI Semibold", 9),
