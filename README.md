@@ -1,67 +1,67 @@
-# Noi: Offline-First Video Player and Look-Development Workstation
+# Noi — Offline-First Video Player & Visual Look-Development Workstation
 
-> **Shared style canon:** [Ivan-VHS / Infernal Systems](IVAN_VHS_STYLE_MANIFESTO.md) · [AI context](SYSTEM_CONTEXT.prompt)
+> A local desktop environment for video playback, visual review, image looks, lens profiles, motion tools, and organized media workflows.
 
+[English (US)](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-> A local desktop media application for video playback, visual review, image looks, lens profiles and motion-oriented tools.
+Noi is an offline-first desktop application for creators who need a focused place to review footage and develop a consistent visual look. The current desktop frontend uses Python, Tk/ttk, and Canvas; local video playback is provided through FFplay/FFmpeg. A native C++20 helper supports selected timecode, keyframe, and image-analysis operations.
 
-**English** · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
+## Visual workflow
 
-## Features
-- Offline-first desktop video playback through FFplay/FFmpeg.
-- A full-stage 16:9 player with floating timeline, transport and contextual drawers.
-- Workspaces for Player, Image, Look, Lens, Motion and Tools.
-- Local look-development resources: 150 LUTs across 15 categories.
-- Lens and image resources, including 27 optical profiles.
-- Safe data-only mod packages and local review utilities.
-- A native C++20 helper for selected timecode, keyframe and image-analysis operations.
+- **Video review:** local playback through FFplay/FFmpeg with a full-stage 16:9 viewing surface and contextual controls.
+- **Workspaces:** Player, Image, Look, Lens, Motion, and Tools.
+- **Look development:** a local library of 150 LUTs across 15 categories.
+- **Lens references:** 27 optical profiles for visual comparison and look work.
+- **Local resources:** data-only mod packages and review utilities.
+- **Native helper:** selected timecode, keyframe, and image-analysis operations in C++20.
+- **Command Deck:** press **Ctrl+K** to search application actions and local catalogs.
 
 ## Requirements
+
 - Python 3.10 or newer.
 - Pillow 10.4 or newer.
-- FFplay from FFmpeg on PATH for media playback.
+- FFplay from FFmpeg available on `PATH`.
 - A desktop environment supported by Tk/ttk.
 
-The repository supports Windows and Linux source workflows. The active desktop frontend is Tk/ttk and Canvas with FFplay/SDL playback.
+The repository supports Windows and Linux source workflows. The active interface is Tk/ttk and Canvas; it is not a completed C++23/Vulkan desktop renderer.
 
-## Quick start from a clean checkout
-~~~bash
+## Quick start
+
+From a clean checkout:
+
+```bash
 python scripts/generate_looks.py
 python scripts/generate_mods.py
 python scripts/prepare_assets.py
 python -m pip install -e ".[test]"
 python -m noi
-~~~
+```
 
-The native **Command Deck** is available with **Ctrl+K**. It searches the same application actions and local catalogs used by the Player, Look, Lens, Motion, A/V, Mods, Review and System workspaces; no browser or network service is required.
+The app and its local catalogs work without a browser or network service.
 
 ## Verify the installation
-~~~bash
+
+```bash
 python -m pytest -q
 python scripts/verify_ui_contract.py
 python -m noi --self-check
 python -m noi --release-check
-~~~
+```
 
-The release check reports missing optional capabilities separately; an unavailable local neural upscaler does not mean that AI scaling is installed or enabled.
+The release check reports unavailable optional capabilities separately. An optional local image-processing backend is not considered installed or active unless its required provider is present.
 
 ## Implementation boundaries
-The current GUI is not a completed C++23/Vulkan desktop renderer. The native C++20 helper supplements the Python/Tk frontend; it is not the active GUI renderer. Playback uses the local FFplay/SDL path. Telemetry and hardware values are not invented when no measurement adapter is present.
+
+The native C++20 helper supplements the Python/Tk frontend; it is not the active GUI renderer. Video playback uses the local FFplay/FFmpeg path. Hardware values and telemetry are not fabricated when no measurement adapter is present.
 
 ## Documentation
+
 - [Build and release status](BUILD_STATUS.md)
 - [Feature matrix](FEATURE_MATRIX.md)
-- [Architecture and implementation notes](ARCHITECTURE.md)
-- [Security](SECURITY.md)
+- [Architecture](ARCHITECTURE.md)
+- [Visual Help Atlas](VISUAL_HELP_ATLAS.md)
+- [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE)
 
-## Contributing and license
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [LICENSE](LICENSE).
+## Search terms
 
-## Visual help and quick reference
-
-Open the [Visual Help Atlas](VISUAL_HELP_ATLAS.md) for a compact project overview, the relevant visual reference or screenshot, a workflow diagram, first steps, and troubleshooting links.
-
-
-## Product visibility and creator growth
-
-See the [Noi SEO, Google visibility, SERM, SMM, CRM and ROI playbook](docs/GROWTH_VISIBILITY_PLAYBOOK_2026.md), [offline HTML audit tool](growth/search_visibility_audit.py) and [Google Sheets measurement workbook](growth/google_sheets_dashboard.gs). Noi is a local offline-first desktop app; its local media workflow is not presented as a public web service.
+offline video player · desktop video review · LUT library · color look development · lens profile reference · creator media workstation · FFmpeg video playback · Tkinter media app · C++20 image analysis
