@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ivan-VHS/Noi/schemas/offline-capability-review-snapshot.v1.schema.json",
+  "title": "Noi Offline Capability Review Snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "repository",
+    "capture_mode",
+    "network_access",
+    "captured_at",
+    "capabilities",
+    "selection"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 80
+    },
+    "repository": {
+      "const": "Ivan-VHS/Noi"
+    },
+    "capture_mode": {
+      "const": "offline"
+    },
+    "network_access": {
+      "const": false
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "domain",
+          "detected",
+          "available",
+          "used",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domain": {
+            "enum": [
+              "decoder",
+              "renderer",
+              "colour-management",
+              "hardware-acceleration",
+              "metadata"
+            ]
+          },
+          "detected": {
+            "type": "boolean"
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "used": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selected_backend",
+        "selection_reason",
+        "fallback_required"
+      ],
+      "properties": {
+        "selected_backend": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selection_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fallback_required": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
