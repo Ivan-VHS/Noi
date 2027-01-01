@@ -1,0 +1,45 @@
+# Reaper-facing C ABI adapter for Noi's native media kernel and frame policy.
+# Build: cmake -S src/native -B build/noi-native
+# Load only an explicit trusted absolute library path and run Reaper with
+# --allow-native-ffi. The library is native executable code.
+
+export craft noi_provider_open(library_path) {
+    make library := ffi_open(library_path)
+    make abi_compatible := ffi_bind(library, "noi_reaper_provider_abi_compatible_v1", "u32", "u32")
+    make media_validate := ffi_bind(library, "noi_reaper_media_validate_v1", "i32", "u32,u32,u32,u32,u32,u32,u32,u32")
+    make frame_budget := ffi_bind(library, "noi_reaper_frame_budget_microseconds_v1", "i64", "u32,u32")
+    when abi_compatible(1) != 1 {
+        ffi_close(library)
+        yield ["ERR", "NOI-REAPER-ABI-0001", "provider ABI v1 is not available"]
+    }
+    yield ["OK", library, media_validate, frame_budget]
+}
+
+# One stable .rpr entry point: provider id + operation + bounded positional args.
+export craft noi_provider_call(provider, operation, arguments) {
+    when kind(arguments) != "list" {
+        yield ["ERR", "NOI-REAPER-ABI-0002", "arguments must be a list"]
+    }
+    when operation == "media.validate" {
+        when size(arguments) != 8 {
+            yield ["ERR", "NOI-REAPER-ABI-0003", "media.validate expects 8 arguments"]
+        }
+        make status := provider[2](
+            arguments[0], arguments[1], arguments[2], arguments[3],
+            arguments[4], arguments[5], arguments[6], arguments[7]
+        )
+        yield ["OK", status]
+    }
+    when operation == "media.frame_budget_us" {
+        when size(arguments) != 2 {
+            yield ["ERR", "NOI-REAPER-ABI-0004", "media.frame_budget_us expects 2 arguments"]
+        }
+        yield ["OK", provider[3](arguments[0], arguments[1])]
+    }
+    yield ["ERR", "NOI-REAPER-ABI-0005", "unknown Noi provider operation"]
+}
+
+export craft noi_provider_close(provider) {
+    ffi_close(provider[1])
+    yield ["OK"]
+}
