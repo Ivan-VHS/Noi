@@ -114,6 +114,14 @@ def _rounded_points(x1: float, y1: float, x2: float, y2: float, radius: float) -
     ]
 
 
+MIN_INTERACTIVE_TARGET = 48
+
+
+def accessible_control_size(width: int, height: int) -> tuple[int, int]:
+    """Clamp a custom-painted control to the minimum accessible hit target."""
+    return max(MIN_INTERACTIVE_TARGET, int(width)), max(MIN_INTERACTIVE_TARGET, int(height))
+
+
 class MaterialButton(tk.Canvas):
     """A tactile, animated button built from native Canvas primitives.
 
@@ -163,6 +171,7 @@ class MaterialButton(tk.Canvas):
         self.debounce_seconds = 0.05
         self._animation_job: str | None = None
         self._font = tkfont.Font(parent, font=font)
+        width, height = accessible_control_size(width, height)
         super().__init__(
             parent,
             width=width,
