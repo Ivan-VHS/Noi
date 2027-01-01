@@ -1,14 +1,10 @@
 <!-- Noi README · Українська · top-tier repository identity v1 -->
+<!-- Noi / editorial README identity 2027 -->
 <div align="center">
-# Noi — локальний відеопрогравач і робоче середовище візуального look development
-
-**Переглядайте матеріал. Формуйте візуальний стиль. Зберігайте весь процес локальним.**
-
-[English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
-
-<img src="https://img.shields.io/badge/Workflow-Reaper%20%28.rpr%29-171717?style=for-the-badge" alt="Reaper workflow and native media host" />
-<img src="https://img.shields.io/badge/Playback-FFmpeg%20%2F%20FFplay-d4af37?style=for-the-badge" alt="FFmpeg and FFplay playback" />
-<img src="https://img.shields.io/badge/Native%20helper-C%2B%2B20-171717?style=for-the-badge" alt="C++20 media helper" />
+<img src="docs/brand/readme-cover-2027.svg" alt="Noi editorial identity cover" width="100%" />
+<h1>Noi — локальний відеопрогравач і робоче середовище візуального look development</h1>
+<p><strong>Переглядайте матеріал. Формуйте візуальний стиль. Зберігайте весь процес локальним.</strong></p>
+<p><a href="README.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
 ## Огляд
@@ -81,3 +77,11 @@ Contributions should preserve offline-first behavior and the documented division
 ---
 
 <sub>Maintained by [Ivan-VHS](https://github.com/Ivan-VHS). Local media remains local; the documented playback stack is distinct from planned or optional integrations.</sub>
+
+## Візуальна айдентика та докази
+
+Обкладинка є редакційним бренд-матеріалом, а не скриншотом запущеного медіаплеєра. Кадр має походити з реального локального файлу та конкретної збірки застосунку; слід зафіксувати формат медіа, бекенд відтворення, колірне перетворення й умови захоплення. Прев’ю LUT є зразками бібліотеки, а не доказом обробки конкретного вихідного кадру. Local-first означає, що медіа залишається на контрольованому користувачем хості, якщо окрема документована функція прямо не вказує інше.
+
+---
+
+> 静中见影，简中见真。
