@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ivan-VHS/Noi/blob/main/docs/DAK_ANTHEM_CAPTURE_PROVENANCE_V1.schema.json",
+  "title": "DAK Anthem Capture Provenance v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_class",
+    "source_sha256",
+    "surface",
+    "captured_at",
+    "viewport",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "evidence_class": {
+      "enum": [
+        "concept",
+        "host-preview",
+        "device-capture",
+        "analysis-derivative"
+      ]
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "surface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "build_id": {
+      "type": "string"
+    },
+    "profile_id": {
+      "type": "string"
+    },
+    "device_model": {
+      "type": "string"
+    },
+    "board_revision": {
+      "type": "string"
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width_px",
+        "height_px",
+        "density_dpi"
+      ],
+      "properties": {
+        "width_px": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height_px": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "density_dpi": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "color_space": {
+          "type": "string"
+        }
+      }
+    },
+    "transforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "redaction_review": {
+      "enum": [
+        "passed",
+        "required",
+        "not-reviewed"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "legibility",
+        "safe_areas",
+        "contrast",
+        "accessibility",
+        "responsive",
+        "state_coverage"
+      ],
+      "properties": {
+        "legibility": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending"
+          ]
+        },
+        "safe_areas": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending"
+          ]
+        },
+        "contrast": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending"
+          ]
+        },
+        "accessibility": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending"
+          ]
+        },
+        "responsive": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending"
+          ]
+        },
+        "state_coverage": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "evidence_class": {
+            "const": "device-capture"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source_commit",
+          "build_id",
+          "profile_id",
+          "device_model",
+          "board_revision"
+        ]
+      }
+    }
+  ]
+}
