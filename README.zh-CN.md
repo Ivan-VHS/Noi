@@ -35,7 +35,7 @@ Noi 是一款离线优先媒体工作站。Reaper .rpr 模块负责应用工作�
 
 ## 快速开始
 
- .rpr 工作流需要 Reaper CLI/runtime。本地播放需要将 FFmpeg 的 FFplay 配置在 PATH 中。界面展示需要受支持的原生桌面宿主。支持 Windows 和 Linux 源码工作流。
+`.rpr` 工作流需要 Reaper CLI/runtime。本地播放需要将 FFmpeg 的 FFplay 配置在 PATH 中。界面展示需要受支持的原生桌面宿主。支持 Windows 和 Linux 源码工作流。
 
 ```bash
 reaper app.rpr
