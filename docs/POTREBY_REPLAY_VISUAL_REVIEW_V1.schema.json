@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://noi.dev/schemas/potreby.replay-visual-review.v1.schema.json",
+  "title":"Potreby replay visual review receipt v1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema","replay","simulation","raw_frame","display_transform","review"],
+  "properties":{
+    "schema":{"const":"potreby.replay-visual-review.v1"},
+    "replay":{"type":"object","additionalProperties":false,"required":["format_version","sha256","seed","tick_rate_hz"],"properties":{"format_version":{"type":"integer","minimum":1},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"seed":{"type":"integer","minimum":0},"tick_rate_hz":{"const":60}}},
+    "simulation":{"type":"object","additionalProperties":false,"required":["checkpoint_tick","expected_digest","observed_digest","crc_status"],"properties":{"checkpoint_tick":{"type":"integer","minimum":0},"expected_digest":{"type":"string","maxLength":128},"observed_digest":{"type":"string","maxLength":128},"crc_status":{"enum":["pass","fail","not-checked"]}}},
+    "raw_frame":{"type":"object","additionalProperties":false,"required":["frame_index","simulation_tick","width","height","pixel_format","pitch_bytes","backend","sha256"],"properties":{"frame_index":{"type":"integer","minimum":0},"simulation_tick":{"type":"integer","minimum":0},"width":{"type":"integer","minimum":1,"maximum":16384},"height":{"type":"integer","minimum":1,"maximum":16384},"pixel_format":{"enum":["argb8888","rgba8888","rgb565"]},"pitch_bytes":{"type":"integer","minimum":1},"backend":{"type":"string","maxLength":128},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}},
+    "display_transform":{"type":"object","additionalProperties":false,"required":["applied","profile_id"],"properties":{"applied":{"type":"boolean"},"profile_id":{"type":["string","null"],"maxLength":128}}},
+    "review":{"type":"object","additionalProperties":false,"required":["simulation_state","raw_render_output","display_transform","first_divergent_tick"],"properties":{"simulation_state":{"enum":["match","diverged","unknown"]},"raw_render_output":{"enum":["match","diverged","unknown"]},"display_transform":{"enum":["none","reviewed","unknown"]},"first_divergent_tick":{"type":["integer","null"],"minimum":0}}}
+  }
+}
