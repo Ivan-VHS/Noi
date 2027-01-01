@@ -77,3 +77,7 @@ Playback and visual resources are designed for local workflows. The presence of 
 ## Maintainer
 
 [ Ivan-VHS ](https://github.com/Ivan-VHS)
+
+## Visual asset upscaling
+
+This repository includes the optional [VHS Upscale Fabric workflow](upscaling/README.md) for bounded, offline image enlargement. Install its isolated dependency with `python -m pip install -r tools/requirements-upscale.txt`, then run `python tools/upscale_assets.py path/to/image.png --scale 2`. The repository profile and its schema are in `upscaling/`; original source assets are never overwritten.
