@@ -65,3 +65,49 @@ extern "C" int64_t noi_reaper_frame_budget_microseconds_v1(
     }
     return static_cast<int64_t>(budget_us + 0.5);
 }
+
+
+#include "reaper/provider_sdk_v1.h"
+
+static ReaperTypedStatus noi_frame_budget_handler(
+    void *, const ReaperTypedValue *arguments, size_t count, ReaperTypedValue *result
+) {
+    if (arguments == nullptr || result == nullptr || count != 2U ||
+        arguments[0].kind != REAPER_TYPED_U64 || arguments[1].kind != REAPER_TYPED_U64 ||
+        arguments[0].as.u64 > UINT32_MAX || arguments[1].as.u64 > UINT32_MAX) {
+        return REAPER_TYPED_INVALID_ARGUMENT;
+    }
+    const int64_t budget = noi_reaper_frame_budget_microseconds_v1(
+        static_cast<uint32_t>(arguments[0].as.u64),
+        static_cast<uint32_t>(arguments[1].as.u64));
+    if (budget < 0) return REAPER_TYPED_HANDLER_ERROR;
+    result->kind = REAPER_TYPED_I64;
+    result->flags = 0U;
+    result->as.i64 = budget;
+    return REAPER_TYPED_OK;
+}
+
+extern "C" int32_t reaper_provider_register_v1(const ReaperProviderHostV1 *host) {
+    static const ReaperTypedArgumentSpec args[] = {
+        {.kind = REAPER_TYPED_U64}, {.kind = REAPER_TYPED_U64}
+    };
+    static const ReaperTypedOperationSpec operation = {
+        .domain = "media", .name = "frame_budget_us",
+        .abi_major = 1U, .abi_minor = 0U, .required_capabilities = 0U,
+        .arguments = args, .argument_count = 2U,
+        .result = {.kind = REAPER_TYPED_I64},
+        .handler = noi_frame_budget_handler, .context = nullptr
+    };
+    static const ReaperProviderExportV1 provider_export = {
+        .struct_size = static_cast<uint32_t>(sizeof(ReaperProviderExportV1)),
+        .contract_suffix = "media.frame_budget_us",
+        .domain = "media", .name = "frame_budget_us",
+        .abi_major = 1U, .abi_minor = 0U, .effects = 0U,
+        .operation = &operation
+    };
+    if (host == nullptr || host->struct_size < sizeof(*host) ||
+        host->abi_version != REAPER_PROVIDER_SDK_ABI_VERSION ||
+        host->identity == nullptr || host->register_export == nullptr)
+        return REAPER_PROVIDER_SDK_ABI_MISMATCH;
+    return host->register_export(host->context, &provider_export);
+}
