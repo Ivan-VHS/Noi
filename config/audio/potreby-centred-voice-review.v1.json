@@ -1,0 +1,30 @@
+{
+  "schema": "ivhs.noi.centred-voice-review.v1",
+  "source": "potreby_voice_pack_install.zip",
+  "expected_stream": {
+    "codec": "vorbis",
+    "sample_rate_hz": 48000,
+    "channels": 2
+  },
+  "stereo_check": {
+    "method": "decode_then_compare_samples",
+    "maximum_absolute_difference": 0,
+    "comparison_domain": "floating-point PCM"
+  },
+  "listening": {
+    "compare_low_and_high": true,
+    "matched_loudness": true,
+    "spatialization": "disabled",
+    "automatic_widening": false
+  },
+  "loudness": {
+    "target_integrated_lufs": -18,
+    "true_peak_ceiling_db": -2
+  },
+  "statuses": [
+    "passed",
+    "failed",
+    "not_measured"
+  ],
+  "do_not_modify_reviewed_source": true
+}
