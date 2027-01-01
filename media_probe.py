@@ -55,7 +55,11 @@ def probe_media(path: str, timeout: float = 8.0) -> MediaInfo:
         return MediaInfo(path=path if isinstance(path, str) else "")
     if not isinstance(timeout, (int, float)) or isinstance(timeout, bool):
         return MediaInfo(path=path)
-    if not math.isfinite(float(timeout)) or not 0.1 <= float(timeout) <= 30.0:
+    try:
+        bounded_timeout = float(timeout)
+    except (OverflowError, ValueError):
+        return MediaInfo(path=path)
+    if not math.isfinite(bounded_timeout) or not 0.1 <= bounded_timeout <= 30.0:
         return MediaInfo(path=path)
     executable = shutil.which("ffprobe")
     if not executable:
@@ -65,7 +69,7 @@ def probe_media(path: str, timeout: float = 8.0) -> MediaInfo:
         "-show_format", "-show_streams", "-of", "json", path
     ]
     try:
-        result = subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
+        result = subprocess.run(command, capture_output=True, text=True, timeout=bounded_timeout, check=False)
         if result.returncode != 0:
             return MediaInfo(path=path)
         payload: Any = json.loads(result.stdout)
