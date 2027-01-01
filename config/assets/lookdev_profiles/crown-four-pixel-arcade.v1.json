@@ -1,0 +1,68 @@
+{
+  "schema": "noi.crown-four-pixel-lookdev.v1",
+  "project_id": "crown-four",
+  "role": "pixel-art display and capture profile",
+  "source_renderer": "DAK native Qt6 CrownFourWindow",
+  "logical_canvas": {
+    "width": 320,
+    "height": 200
+  },
+  "output_policy": {
+    "integer_scaling_only": true,
+    "interpolation": "nearest-neighbor",
+    "antialiasing": false,
+    "blur": false,
+    "bloom": false,
+    "chromatic_aberration": false,
+    "film_grain": false,
+    "scanline_overlay": false,
+    "sharpening": false
+  },
+  "palette_lock": {
+    "max_colors": 16,
+    "colors": [
+      "#08090D",
+      "#A62534",
+      "#511621",
+      "#F2E8CC",
+      "#FFD400",
+      "#1F706F",
+      "#26243F",
+      "#F0AE2B"
+    ],
+    "allow_unlisted_colors": false
+  },
+  "pixel_geometry": {
+    "sprites": {
+      "width": 32,
+      "height": 48
+    },
+    "tiles": {
+      "width": 16,
+      "height": 16
+    },
+    "preserve_transparency": true,
+    "resample_filter": "nearest",
+    "scale_factor_must_be_integer": true
+  },
+  "color_management": {
+    "source_space": "sRGB",
+    "bake_creative_lut": false,
+    "allow_display_preview_lut": true,
+    "preview_lut_must_not_be_exported": true,
+    "alpha_handling": "preserve"
+  },
+  "capture": {
+    "format": "png",
+    "exif_policy": "strip",
+    "xmp_policy": "strip",
+    "include_personal_source_photos": false,
+    "use_upscaled_capture_as_game_asset": false
+  },
+  "validation": {
+    "reject_non_integer_scale": true,
+    "reject_palette_overflow": true,
+    "reject_blurred_edges": true,
+    "reject_unexpected_alpha_matte": true
+  }
+}
