@@ -24,3 +24,8 @@ Identify the affected workspace (Player, Image, Look, Lens, Motion or Tools), th
 ## Shared editorial contract
 
 Use the [Ivan-VHS Unified Documentation and Semantics Standard v1.3](https://github.com/Ivan-VHS/DAK/blob/docs/standalone-visual-documentation-v1/docs/UNIFIED_DOCUMENTATION_STANDARD.md) together with the [Noi documentation profile](DOCUMENTATION_PROFILE_V1.md). Update this index when a major topic hub is added, moved or retired.
+
+
+## Native processing core
+
+- [Native studio core verification v1](NATIVE_STUDIO_CORE_VERIFICATION_V1.md) — bounded C++20 timecode, keyframe and RGB-scope behavior with explicit numeric limits and CTest evidence.

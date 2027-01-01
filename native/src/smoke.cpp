@@ -2,21 +2,49 @@
 #include "noi/studio_core.hpp"
 #include "noi/frame_metrics.hpp"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
 #include <iostream>
 #include <string>
 
-int main() {
+namespace {
+
+void require(bool condition, const char* message)
+{
+    if (!condition) {
+        throw std::runtime_error(message);
+    }
+}
+
+template <typename Function>
+void require_invalid_argument(Function&& operation, const char* message)
+{
+    bool rejected = false;
+    try {
+        operation();
+    } catch (const std::invalid_argument&) {
+        rejected = true;
+    }
+    require(rejected, message);
+}
+
+std::uint64_t sum(const std::vector<std::uint64_t>& values)
+{
+    return std::accumulate(values.begin(), values.end(), std::uint64_t{0});
+}
+
+void test_rational_rates_and_timecode()
+{
     using namespace noi::native;
 
     const auto regular = format_timecode(1.0, {25, 1});
-    const auto drop = format_timecode(60.06, {30'000, 1'001}, true);
-    if (regular != "00:00:01:00" || drop != "00:01:00;02") {
-        std::cerr << "timecode mismatch: " << regular << " / " << drop << '\n';
-        return 1;
-    }
+    const auto drop_2997 = format_timecode(60.06, {30'000, 1'001}, true);
+    const auto drop_5994 = format_timecode(60.06, {60'000, 1'001}, true);
+    require(regular == "00:00:01:00", "25 fps non-drop timecode must be stable");
+    require(drop_2997 == "00:01:00;02", "29.97 fps drop-frame boundary must skip two labels");
+    require(drop_5994 == "00:01:00;04", "59.94 fps drop-frame boundary must skip four labels");
 
     const std::array<Keyframe, 2> keys{{
         {0, 0.0, Interpolation::Linear},
@@ -31,8 +59,58 @@ int main() {
         {255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 255, 255}
     }};
     const auto scopes = analyze_rgb_samples(pixels, 16, 8, 8);
-    if (scopes.sample_count != 4 || scopes.vectorscope_density.size() != 64) {
-        std::cerr << "scope analysis mismatch\n";
+
+    require(scopes.sample_count == pixels.size(), "scope sample count must match input");
+    require(scopes.red_histogram.size() == 16 &&
+            scopes.green_histogram.size() == 16 &&
+            scopes.blue_histogram.size() == 16 &&
+            scopes.luma_histogram.size() == 16,
+            "all histograms must use the requested bin count");
+    require(sum(scopes.red_histogram) == pixels.size() &&
+            sum(scopes.green_histogram) == pixels.size() &&
+            sum(scopes.blue_histogram) == pixels.size() &&
+            sum(scopes.luma_histogram) == pixels.size(),
+            "each histogram must account for every input sample");
+    require(scopes.waveform_min.size() == 8 &&
+            scopes.waveform_max.size() == 8 &&
+            sum(scopes.waveform_samples) == pixels.size(),
+            "waveform columns must account for every sample");
+    require(scopes.vectorscope_size == 8 &&
+            scopes.vectorscope_density.size() == 64 &&
+            sum(scopes.vectorscope_density) == pixels.size(),
+            "vectorscope density must account for every sample");
+
+    for (std::size_t column = 0; column < scopes.waveform_min.size(); ++column) {
+        require(scopes.waveform_min[column] >= 0.0 &&
+                scopes.waveform_max[column] <= 1.0 &&
+                scopes.waveform_min[column] <= scopes.waveform_max[column],
+                "waveform extrema must stay in normalized RGB/luma bounds");
+    }
+
+    require_invalid_argument(
+        [] { (void)analyze_rgb_samples(std::span<const Rgb8>{}, 16, 8, 8); },
+        "empty scope input must be rejected");
+    require_invalid_argument(
+        [&] { (void)analyze_rgb_samples(pixels, 7, 8, 8); },
+        "scope histogram dimensions below the supported minimum must be rejected");
+    require_invalid_argument(
+        [&] { (void)analyze_rgb_samples(pixels, 16, 513, 8); },
+        "waveform dimensions above the supported maximum must be rejected");
+    require_invalid_argument(
+        [&] { (void)analyze_rgb_samples(pixels, 16, 8, 7); },
+        "vectorscope dimensions below the supported minimum must be rejected");
+}
+
+} // namespace
+
+int main()
+{
+    try {
+        test_rational_rates_and_timecode();
+        test_keyframe_interpolation_and_boundaries();
+        test_scope_histograms_waveform_and_vectorscope();
+    } catch (const std::exception& error) {
+        std::cerr << "[FAIL] " << error.what() << '\n';
         return 1;
     }
     FrameMetricsProbe frame_metrics;
