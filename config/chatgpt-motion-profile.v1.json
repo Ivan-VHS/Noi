@@ -1,0 +1,53 @@
+{
+  "schema": "ivhs.chatgpt-motion-profile.v1",
+  "profile_version": "1.0.0",
+  "repository": "Ivan-VHS/Noi",
+  "product_role": "offline_video_review_and_lookdev_motion",
+  "purpose": "Create privacy-preserving product demonstrations and motion references for local video playback, image review, LUT look-development and media inspection.",
+  "handoff": {
+    "generation_surface": "ChatGPT user interface",
+    "invocation": "manual_copy_paste_and_manual_download",
+    "direct_chatgpt_api_assumed": false,
+    "credentials": "none stored in repository"
+  },
+  "motion_outputs": {
+    "gif": "player controls, frame review and look comparison loops (4–8 seconds)",
+    "video": "offline playback and look-development workflow tours (15–60 seconds)"
+  },
+  "visual_direction": {
+    "style": "cinematic offline media workstation, quiet dark UI, filmic framing, precise color and lens comparison",
+    "palette": [
+      "Noi project palette",
+      "graphite",
+      "warm white",
+      "muted yellow"
+    ],
+    "continuity_invariants": [
+      "Noi is an offline-first video player and visual look-development workstation, not an audio mastering suite.",
+      "Use only local, approved source footage and actual ffprobe/FFmpeg metadata.",
+      "Do not upload private footage or show codec, HDR, color-space or lens facts that are not in the actual media metadata.",
+      "Apply only real LUTs and profiles installed in the selected project; a before/after must use the same frame and documented settings."
+    ],
+    "exclusions": [
+      "fake codec or HDR metadata",
+      "invented lens properties",
+      "uninstalled LUTs",
+      "fabricated color measurements",
+      "private footage upload",
+      "audio mastering or stem production claims",
+      "watermarks"
+    ]
+  },
+  "quality_gates": [
+    "source_reference_attached",
+    "claims_verified",
+    "metadata_or_runtime_evidence_traceable",
+    "identity_and_layout_stable",
+    "no_flicker_or_unintended_motion",
+    "privacy_rights_and_provenance_review"
+  ],
+  "integration": {
+    "prompt_pack": "prompts/CHATGPT_GIF_VIDEO_PROMPTS.md",
+    "workflow": "docs/CHATGPT_GIF_VIDEO_WORKFLOW.md"
+  }
+}
