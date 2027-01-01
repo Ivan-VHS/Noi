@@ -5,15 +5,15 @@ on:
     tags: ["v*"]
   pull_request:
     paths:
-      - "pyproject.toml"
-      - "application.rpr"
-      - "app.rpr"
-      - "release_gate.rpr"
-      - "assets/**"
+      - "scripts/pyproject.toml"
+      - "scripts/application.rpr"
+      - "scripts/app.rpr"
+      - "scripts/release_gate.rpr"
+      - "config/assets/**"
       - "scripts/**"
       - "tests/**"
-      - "packaging/windows/**"
-      - "requirements-build.txt"
+      - "scripts/packaging/windows/**"
+      - "docs/requirements-build.txt"
       - ".github/workflows/release.yml"
   workflow_dispatch:
 
@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   build-linux:
-    name: Linux x86_64 wheel and offline release bundle
+    name: Linux x86_64 wheel and offline scripts/release bundle
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -37,17 +37,17 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Verify release tag matches package version
+      - name: Verify scripts/release tag matches package version
         if: github.ref_type == 'tag'
         shell: bash
         run: |
           set -euo pipefail
-          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          version="$(python -c 'import tomllib; print(tomllib.load(open("scripts/pyproject.toml", "rb"))["project"]["version"])')"
           test "$GITHUB_REF_NAME" = "v$version" || {
             echo "Release tag $GITHUB_REF_NAME does not match package version v$version." >&2
             exit 1
           }
-      - name: Generate deterministic media assets
+      - name: Generate deterministic media config/assets
         run: |
           reaper-c scripts/generate_looks.rpr
           reaper-c scripts/generate_mods.rpr
@@ -58,7 +58,7 @@ jobs:
         run: |
           python -m compileall -q .
           python -m pytest -q
-      - name: Verify UI contract, bundled resources and release gate
+      - name: Verify UI contract, bundled src/resources and scripts/release gate
         run: |
           reaper-c scripts/verify_ui_contract.rpr
           python -m noi --self-check
@@ -110,13 +110,13 @@ jobs:
           "$RUNNER_TEMP/noi-release-venv/bin/python" -m pip install --no-deps dist/*.whl
           "$RUNNER_TEMP/noi-release-venv/bin/python" -m noi --self-check
           "$RUNNER_TEMP/noi-release-venv/bin/python" -m noi --release-check
-      - name: Assemble Linux release bundle
+      - name: Assemble Linux scripts/release bundle
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p release-package
-          cp dist/*.whl README.md LICENSE THIRD_PARTY_NOTICES.md release-package/
-          cp BUILD_STATUS.md release-package/
+          cp dist/*.whl README.md LICENSE docs/THIRD_PARTY_NOTICES.md release-package/
+          cp docs/BUILD_STATUS.md release-package/
           tar -czf "Noi-linux-x86_64-wheel.tar.gz" -C release-package .
       - uses: actions/upload-artifact@v7
         with:
@@ -170,7 +170,7 @@ jobs:
           $installer = "dist/installer/Noi-Setup-1.5.2-x64.exe"
           foreach ($path in @($app, $installer)) {
             if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
-              throw "Required release file is missing: $path"
+              throw "Required scripts/release file is missing: $path"
             }
           }
           foreach ($runtime in @("ffplay.exe", "ffmpeg.exe", "ffprobe.exe")) {
@@ -196,7 +196,7 @@ jobs:
   publish-release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [build-linux, build-windows]
-    uses: Ivan-VHS/Reaper/.github/workflows/reusable-release-bundle.yml@release/reusable-bundle-v1
+    uses: Ivan-VHS/Reaper/.github/workflows/reusable-release-bundle.yml@scripts/release/reusable-bundle-v1
     with:
       artifact_pattern: "Noi-*-release"
       release_title: "Noi 1.5.2 — Signal Cinema"

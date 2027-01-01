@@ -3,12 +3,12 @@ name: Noi Native Media Kernel
 on:
   pull_request:
     paths:
-      - "native/**"
+      - "src/native/**"
       - ".github/workflows/noi-native-media-kernel.yml"
   push:
     branches: [main]
     paths:
-      - "native/**"
+      - "src/native/**"
       - ".github/workflows/noi-native-media-kernel.yml"
   workflow_dispatch:
 
@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure
-        run: cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S src/native -B build/native -DCMAKE_BUILD_TYPE=Release
       - name: Build
         run: cmake --build build/native --config Release --parallel 2
       - name: Test
