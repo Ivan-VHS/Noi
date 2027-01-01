@@ -1,14 +1,11 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-all-repositories-zero-na-rollout",
+  "task_id": "2027-01-01-hyr-engine-consolidation",
   "repository": "Ivan-VHS/Noi",
-  "contribution": "Translate each portfolio task into a media-review workflow, player/look-development integration, asset/profile contract, reproducible visual fixture or offline workstation verification.",
+  "contribution": "Establish a raw-pixel conformance and visual-review workflow for HYR CPU reference frames, separating exact renderer evidence from optional creative look-development transforms.",
   "deliverables": [
-    "ALL_REPOSITORIES_EXECUTION_STANDARD.md",
-    "SYSTEM_CONTEXT.prompt",
-    ".portfolio/task.json",
-    ".github/workflows/portfolio-task.yml"
+    "docs/HYR_CPU_REFERENCE_FRAME_REVIEW_V1.md"
   ],
-  "evidence": "GitHub Contents API write/read verification; the local GitHub Action validates the task record, role-fit contribution and referenced deliverable paths on every pull request and push.",
+  "evidence": "GitHub artifact commit 64e75a1b93f396dab56557ad693de2ee6f1e8108c920ba77cb180d4721ce5540 created docs/HYR_CPU_REFERENCE_FRAME_REVIEW_V1.md on the repository default branch; task manifest is updated separately. Local task CI and the global portfolio gate have not yet been observed.",
   "status": "implemented"
 }
