@@ -1,0 +1,74 @@
+{
+  "schema": "noi.potreby-soundtrack-review-playlist.v1",
+  "version": 1,
+  "project": "Potreby",
+  "mode": "offline-read-only-review",
+  "playback_target": "review workstation only; not a game runtime dependency",
+  "assets": [
+    {
+      "id": "boss_stage_protocol",
+      "path": "Audio/MP3/boss_stage_protocol.mp3",
+      "duration_ms": 197200,
+      "context": [
+        "Factory Yard"
+      ]
+    },
+    {
+      "id": "boss_stage_protocol_2",
+      "path": "Audio/MP3/boss_stage_protocol_2.mp3",
+      "duration_ms": 181600,
+      "context": [
+        "Harbor Crane"
+      ]
+    },
+    {
+      "id": "sambo_arcade_fighting_anthem",
+      "path": "Audio/MP3/sambo_arcade_fighting_anthem.mp3",
+      "duration_ms": 156800,
+      "context": [
+        "Title",
+        "Training",
+        "Gallery",
+        "Arcade Hall",
+        "Neon Dock"
+      ]
+    },
+    {
+      "id": "slavic_raijin",
+      "path": "Audio/MP3/slavic_raijin.mp3",
+      "duration_ms": 190400,
+      "context": [
+        "Night Bridge",
+        "Tower Rooftop"
+      ]
+    },
+    {
+      "id": "terminal_knockout",
+      "path": "Audio/MP3/terminal_knockout.mp3",
+      "duration_ms": 173200,
+      "context": [
+        "Underground Ring",
+        "16-Bit Rooftop"
+      ]
+    },
+    {
+      "id": "terminal_knockout_2",
+      "path": "Audio/MP3/terminal_knockout_2.mp3",
+      "duration_ms": 177440,
+      "context": [
+        "Metro Depot final Arcade node"
+      ]
+    }
+  ],
+  "review_checklist": [
+    "audition each track from its local source file",
+    "check perceived level consistency between themes",
+    "inspect beginning/end transitions and loop boundaries",
+    "listen for clicks, abrupt fades and unintended silence",
+    "check mono compatibility and desktop/headphone translation",
+    "record integrated loudness and true peak only after measurement",
+    "do not alter source bytes in the review playlist"
+  ],
+  "rights_state": "user-supplied; redistribution rights not independently established",
+  "note": "Review is pending. Duration and file identity metadata do not certify audio quality."
+}
