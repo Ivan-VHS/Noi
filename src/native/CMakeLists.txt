@@ -11,6 +11,7 @@ add_library(noi_cinecore STATIC src/studio_core.cpp src/frame_metrics.cpp)
 target_include_directories(noi_cinecore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(noi_cinecore PUBLIC cxx_std_20)
 target_link_libraries(noi_cinecore PUBLIC Threads::Threads)
+set_target_properties(noi_cinecore PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 if(MSVC)
     target_compile_options(noi_cinecore PRIVATE /W4 /permissive-)
@@ -31,6 +32,8 @@ target_include_directories(noi_reaper_provider PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 target_link_libraries(noi_reaper_provider PRIVATE noi_cinecore)
+target_compile_definitions(noi_reaper_provider PRIVATE NOI_REAPER_PROVIDER_BUILD=1)
+set_target_properties(noi_reaper_provider PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_compile_features(noi_reaper_provider PUBLIC cxx_std_20)
 if(MSVC)
     target_compile_options(noi_reaper_provider PRIVATE /W4 /permissive-)
