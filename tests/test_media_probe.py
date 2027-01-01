@@ -94,7 +94,7 @@ def test_probe_rejects_unbounded_or_nonfinite_timeouts(monkeypatch):
     monkeypatch.setattr("noi.media_probe.shutil.which", lambda _: "/usr/bin/ffprobe")
     monkeypatch.setattr("noi.media_probe.subprocess.run", lambda *args, **kwargs: calls.append(args))
 
-    for timeout in (0, -1, 30.1, float("inf"), float("nan"), True, "8"):
+    for timeout in (0, -1, 30.1, float("inf"), float("nan"), True, "8", 10 ** 10000):
         probe_media("local-video.mp4", timeout=timeout)
 
     assert calls == []
