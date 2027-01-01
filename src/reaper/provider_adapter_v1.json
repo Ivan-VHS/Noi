@@ -9,38 +9,38 @@
   "operations": [
     {
       "id": "media.startup-decision",
-      "function_id": 3,
-      "argument_count": "media.workspace.admit",
-      "effect": "media.policy",
-      "requires_explicit_confirmation": false
+      "function_id": "startup_decision",
+      "argument_count": 3,
+      "effect": "media.workspace.admit",
+      "capability": "media.policy"
     },
     {
       "id": "media.playback-plan",
-      "function_id": 3,
-      "argument_count": "media.playback.plan",
-      "effect": "media.host",
-      "requires_explicit_confirmation": false
+      "function_id": "playback_plan_decision",
+      "argument_count": 3,
+      "effect": "media.playback.plan",
+      "capability": "media.host"
     },
     {
       "id": "media.studio-plan",
-      "function_id": 4,
-      "argument_count": "media.studio.plan",
-      "effect": "media.host",
-      "requires_explicit_confirmation": false
+      "function_id": "studio_plan_decision",
+      "argument_count": 4,
+      "effect": "media.studio.plan",
+      "capability": "media.host"
     },
     {
       "id": "media.action-admission",
-      "function_id": 3,
-      "argument_count": "media.action.admit",
-      "effect": "media.policy",
-      "requires_explicit_confirmation": false
+      "function_id": "action_admission",
+      "argument_count": 3,
+      "effect": "media.action.admit",
+      "capability": "media.policy"
     },
     {
       "id": "media.backend-state",
-      "function_id": 2,
-      "argument_count": "media.backend.inspect",
-      "effect": "media.read",
-      "requires_explicit_confirmation": false
+      "function_id": "backend_state_decision",
+      "argument_count": 2,
+      "effect": "media.backend.inspect",
+      "capability": "media.read"
     }
   ],
   "qualification": {
@@ -48,10 +48,10 @@
     "qualified_operations": [],
     "required_evidence": [
       "native Reaper runtime test",
-      "native Builder-UPT command and artifact receipts",
+      "provider operation result receipt",
       "host permission and resource-limit test",
       "CI run for this repository"
     ],
-    "reason": "The adapter routes to existing planning, execution, toolchain, artifact and packaging functions. Native host evidence is still required; mutating operations require explicit confirmation."
+    "reason": "The adapter maps Noi-owned startup, playback, studio, action-admission and backend-state functions. Native host/provider execution evidence has not yet been collected."
   }
 }
