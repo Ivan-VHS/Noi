@@ -1,0 +1,26 @@
+# Reaper routing adapter over the native media application policy modules.
+# Media decode, DSP, inference and render execution remain owned by the actual backend.
+import "noi_pipeline.rpr" as pipeline
+
+export make PROVIDER_ID := "noi.local"
+export make PROVIDER_RESULT_SCHEMA := "reaper.provider-result.v1"
+export make PROVIDER_ADAPTER_STATE := "partial"
+
+export craft provider_dispatch(operation, arguments) {
+    when kind(operation) != "text" or size(operation) == 0 or kind(arguments) != "list" {
+        yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, "invalid", "error", "invalid-request"]
+    }
+    when operation == "media.pipeline_order" {
+        when size(arguments) != 0 { yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "error", "invalid-arity"] }
+        yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "ok", pipeline["pipeline_order"]()]
+    }
+    when operation == "media.quality_ledger_contract" {
+        when size(arguments) != 0 { yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "error", "invalid-arity"] }
+        yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "ok", pipeline["quality_ledger_contract"]()]
+    }
+    when operation == "media.color_contract" {
+        when size(arguments) != 0 { yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "error", "invalid-arity"] }
+        yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "ok", pipeline["color_contract"]()]
+    }
+    yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "error", "unknown-operation"]
+}
