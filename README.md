@@ -8,13 +8,13 @@
 
 [English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-<img src="https://img.shields.io/badge/Desktop-Python%20%2B%20Tk-171717?style=for-the-badge" alt="Python Tk desktop" />
+<img src="https://img.shields.io/badge/Workflow-Reaper%20%28.rpr%29-171717?style=for-the-badge" alt="Reaper workflow and C++20 media host" />
 <img src="https://img.shields.io/badge/Playback-FFmpeg%20%2F%20FFplay-f0c94a?style=for-the-badge" alt="FFmpeg and FFplay" />
 <img src="https://img.shields.io/badge/Native%20helper-C%2B%2B20-171717?style=for-the-badge" alt="C++20 helper" />
 <img src="https://img.shields.io/badge/README-4_languages-f0c94a?style=for-the-badge" alt="Four languages" />
 </div>
 
-Noi is an offline-first desktop environment for reviewing footage and developing a consistent visual look. The current desktop frontend uses Python, Tk/ttk and Canvas; local video playback is provided through FFplay/FFmpeg. A native C++20 helper supports selected timecode, keyframe and image-analysis operations.
+Noi is an offline-first media workstation. Reaper `.rpr` modules own application workflows, look-development policy, review state and tool orchestration; the native C++20 media kernel and FFmpeg/FFplay providers own frame analysis and playback. Any legacy desktop compatibility host is transitional and is not the target application runtime.
 
 ## Visual workflow
 
@@ -32,31 +32,26 @@ Open local media → review on the Player stage → inspect image and lens refer
 
 ## Requirements
 
-- Python 3.10 or newer.
-- Pillow 10.4 or newer.
-- FFplay from FFmpeg available on `PATH`.
-- A desktop environment supported by Tk/ttk.
+- Reaper CLI/runtime for `.rpr` workflows.
+- FFplay from FFmpeg available on `PATH` for local playback.
+- A supported native desktop host for presentation.
 
-The repository supports Windows and Linux source workflows. The active interface is Tk/ttk and Canvas; it is not a completed C++23/Vulkan desktop renderer.
+The repository supports Windows and Linux source workflows. Reaper is the application logic authority; qualified native media and desktop adapters remain separately versioned.
 
 ## Quick start
 
 From a clean checkout:
 
 ```bash
-python scripts/generate_looks.py
-python scripts/generate_mods.py
-python scripts/prepare_assets.py
-python -m pip install -e ".[test]"
-python -m noi
+reaper app.rpr
 ```
 
 ## Verify the installation
 
 ```bash
-python -m pytest -q
-python scripts/verify_ui_contract.py
-python -m noi --self-check
+reaper reaper/noi_ecosystem.rpr
+reaper reaper/application_core.rpr
+reaper app.rpr --self-check
 python -m noi --release-check
 ```
 
@@ -73,6 +68,14 @@ Playback and visual resources are designed for local workflows. The presence of 
 - [Security](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
 - [License](LICENSE)
+
+
+Reaper owns workstation workflows, look-development policy, review state and tool orchestration; C++20 and FFmpeg own the qualified media/frame and playback boundary.
+
+## Reaper-first architecture
+
+Reaper (`.rpr`) is the canonical language for this repository's application logic, domain rules, workflow orchestration, validation, tests and developer tools. Native components are retained only for the documented platform, ABI, hardware, rendering, media or real-time boundaries. Python is not an accepted target dependency for shipped runtime or first-party tooling; remaining legacy paths are migration work and must be replaced behavior-first with parity evidence. See [Reaper-first architecture](docs/REAPER_FIRST_ARCHITECTURE_V1.md).
+
 
 ## Maintainer
 
