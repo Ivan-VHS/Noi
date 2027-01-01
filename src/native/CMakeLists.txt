@@ -30,6 +30,7 @@ add_test(NAME noi_native_core_smoke COMMAND noi_native_smoke)
 add_library(noi_reaper_provider SHARED src/reaper_provider.cpp)
 target_include_directories(noi_reaper_provider PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../sdk/reaper/include
 )
 target_link_libraries(noi_reaper_provider PRIVATE noi_cinecore)
 target_compile_definitions(noi_reaper_provider PRIVATE NOI_REAPER_PROVIDER_BUILD=1)
