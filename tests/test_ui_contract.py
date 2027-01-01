@@ -55,6 +55,15 @@ def test_color_covenant_contains_all_fifty_rules() -> None:
     assert sum(len(section["rules"]) for section in payload["sections"]) == 50
 
 
+def test_custom_controls_respect_accessible_minimum_target() -> None:
+    from noi.materials import accessible_control_size, MIN_INTERACTIVE_TARGET
+
+    assert MIN_INTERACTIVE_TARGET == 48
+    assert accessible_control_size(32, 36) == (48, 48)
+    assert accessible_control_size(60, 44) == (60, 48)
+    assert accessible_control_size(64, 52) == (64, 52)
+
+
 def test_compact_media_label_keeps_extension_and_fits_limit() -> None:
     from noi.app import NoiApp
 
