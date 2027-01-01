@@ -1,0 +1,84 @@
+# Noi — Reaper-owned local media admission and review state.
+export make MEDIA_SCHEMA := "noi.local-media.v1"
+export make REVIEW_SCHEMA := "noi.review-session.v1"
+make IMAGE_EXTENSIONS := [".png", ".jpg", ".jpeg", ".webp", ".bmp"]
+make VIDEO_EXTENSIONS := [".mp4", ".mov", ".mkv", ".webm", ".avi"]
+
+export craft local_media_reference(path, media_kind, byte_size) {
+    when kind(path) != "text" or size(trim(path)) == 0 or size(path) > 1024 {
+        yield [false, [], "media-path-invalid"]
+    }
+    when starts_with(path, "/") or contains(path, "..") or contains(path, "\\") or contains(path, "://") {
+        yield [false, [], "media-must-be-local-relative-path"]
+    }
+    when kind(byte_size) != "number" or byte_size < 0 or byte_size > 10737418240 {
+        yield [false, [], "media-size-limit"]
+    }
+    make extension := lower(path[-5:])
+    make accepted := false
+    when media_kind == "image" {
+        each suffix in IMAGE_EXTENSIONS {
+            when ends_with(lower(path), suffix) { change accepted := true }
+        }
+    }
+    when media_kind == "video" {
+        each suffix in VIDEO_EXTENSIONS {
+            when ends_with(lower(path), suffix) { change accepted := true }
+        }
+    }
+    when not accepted { yield [false, [], "media-type-or-extension-not-supported"] }
+    yield [true, [MEDIA_SCHEMA, path, media_kind, byte_size, "local-only", false], "ok"]
+}
+
+export craft open_local_media(media, same_local_session) {
+    when kind(media) != "list" or size(media) != 6 or media[0] != MEDIA_SCHEMA {
+        yield [false, [], "media-reference-invalid"]
+    }
+    when same_local_session != true { yield [false, [], "local-session-required"] }
+    yield [true, [
+        "reaper.web.host-action.v1",
+        "noi.media.open",
+        "noi.local-media.read",
+        false,
+        media,
+        "ffmpeg-native-decoder",
+        "network-disabled"
+    ], "ready-for-native-media-host"]
+}
+
+export craft review_session(media, markers, note, lut_id, lens_profile) {
+    when kind(media) != "list" or size(media) != 6 or media[0] != MEDIA_SCHEMA {
+        yield [false, [], "media-reference-required"]
+    }
+    when kind(markers) != "list" or size(markers) > 1000 {
+        yield [false, [], "review-marker-limit"]
+    }
+    each marker in markers {
+        when kind(marker) != "number" or marker < 0 {
+            yield [false, [], "review-marker-invalid"]
+        }
+    }
+    when kind(note) != "text" or size(note) > 4000 or
+         kind(lut_id) != "text" or kind(lens_profile) != "text" {
+        yield [false, [], "review-metadata-invalid"]
+    }
+    yield [true, [
+        REVIEW_SCHEMA, media[1], markers, note,
+        lut_id, lens_profile, "local-review-state"
+    ], "ok"]
+}
+
+export craft export_review_request(session, local_session) {
+    when kind(session) != "list" or size(session) != 7 or session[0] != REVIEW_SCHEMA {
+        yield [false, [], "review-session-invalid"]
+    }
+    when local_session != true { yield [false, [], "local-session-required"] }
+    yield [true, [
+        "reaper.web.host-action.v1",
+        "noi.review.export",
+        "noi.local-review.export",
+        false,
+        session,
+        "local-file-only"
+    ], "ok"]
+}
