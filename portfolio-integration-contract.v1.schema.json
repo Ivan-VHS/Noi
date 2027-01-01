@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ivan-VHS/Noi/portfolio-integration-contract.v1.schema.json",
+  "title": "Noi offline media review and frame evidence receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "repository",
+    "media_sha256",
+    "decoder_id",
+    "frame_indices",
+    "raw_frame_digests",
+    "review_status",
+    "privacy_mode",
+    "evidence_digest"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "noi.media-review/v1"
+    },
+    "repository": {
+      "const": "Ivan-VHS/Noi"
+    },
+    "media_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40,64}$"
+    },
+    "source_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decoder_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_indices": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "raw_frame_digests": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{40,64}$"
+      }
+    },
+    "lut_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_status": {
+      "enum": [
+        "not_reviewed",
+        "in_review",
+        "accepted",
+        "rejected"
+      ]
+    },
+    "privacy_mode": {
+      "enum": [
+        "offline_only",
+        "explicit_provider_allowed"
+      ]
+    },
+    "uploaded": {
+      "type": "boolean"
+    },
+    "evidence_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40,64}$"
+    }
+  },
+  "description": "Offline-first review; upload or external provider use must be explicitly selected and recorded."
+}
