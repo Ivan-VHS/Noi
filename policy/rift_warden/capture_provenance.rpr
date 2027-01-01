@@ -1,0 +1,43 @@
+# Capture provenance policy for Rift Warden review.
+# A concept image must never be labelled as a host or physical-device capture.
+
+export craft rift_capture_text(value, maximum) {
+    yield kind(value) == "text" and size(value) > 0 and size(value) <= maximum
+}
+
+export craft rift_capture_hash(value, expected_length) {
+    yield rift_capture_text(value, expected_length) and size(value) == expected_length
+}
+
+export craft rift_capture_record_valid(record) {
+    # [schema, kind, source_commit, image_sha256, display_profile,
+    #  capture_origin, device_receipt, review_label]
+    when kind(record) != "list" or size(record) != 8 { yield false }
+    when record[0] != "noi.capture-provenance.v1" or
+         not contains(["concept", "host-capture", "device-capture"], record[1]) or
+         not rift_capture_hash(record[2], 40) or
+         not rift_capture_hash(record[3], 64) or
+         not rift_capture_text(record[4], 128) or
+         not contains(["rendered-concept", "native-host", "physical-device"], record[5]) or
+         not rift_capture_text(record[6], 128) or
+         not contains(["concept-only", "review-pending", "reviewed"], record[7]) {
+        yield false
+    }
+    when record[1] == "concept" {
+        yield record[5] == "rendered-concept" and record[6] == "none" and
+            record[7] == "concept-only"
+    }
+    when record[1] == "host-capture" {
+        yield record[5] == "native-host" and record[6] != "none" and
+            record[7] != "concept-only"
+    }
+    yield record[5] == "physical-device" and record[6] != "none" and
+        record[7] != "concept-only"
+}
+
+export craft rift_capture_evidence_class(record) {
+    when not rift_capture_record_valid(record) { yield "invalid-provenance" }
+    when record[1] == "concept" { yield "concept-not-runtime-evidence" }
+    when record[1] == "host-capture" { yield "host-review-evidence" }
+    yield "physical-device-review-evidence"
+}
