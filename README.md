@@ -1,14 +1,10 @@
 <!-- Noi README · English · top-tier repository identity v1 -->
+<!-- Noi / editorial README identity 2027 -->
 <div align="center">
-# Noi — Offline-First Video Player & Visual Look-Development Workstation
-
-**Review footage. Shape a visual look. Keep the whole workflow local.**
-
-[English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
-
-<img src="https://img.shields.io/badge/Workflow-Reaper%20%28.rpr%29-171717?style=for-the-badge" alt="Reaper workflow and native media host" />
-<img src="https://img.shields.io/badge/Playback-FFmpeg%20%2F%20FFplay-d4af37?style=for-the-badge" alt="FFmpeg and FFplay playback" />
-<img src="https://img.shields.io/badge/Native%20helper-C%2B%2B20-171717?style=for-the-badge" alt="C++20 media helper" />
+<img src="docs/brand/readme-cover-2027.svg" alt="Noi editorial identity cover" width="100%" />
+<h1>Noi — Offline-First Video Player &amp; Visual Look-Development Workstation</h1>
+<p><strong>Review footage. Shape a visual look. Keep the whole workflow local.</strong></p>
+<p><a href="README.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
 ## Overview
@@ -81,3 +77,11 @@ Contributions should preserve offline-first behavior and the documented division
 ---
 
 <sub>Maintained by [Ivan-VHS](https://github.com/Ivan-VHS). Local media remains local; the documented playback stack is distinct from planned or optional integrations.</sub>
+
+## Visual identity and evidence
+
+The cover is an editorial brand asset, not a screenshot of a running media player. A frame still must come from a real local file and a named application build; its media format, playback backend, color transform and capture environment should be recorded. LUT previews are library samples, not proof that a specific source frame was processed. Local-first behavior means media stays on the user-controlled host unless a separately documented feature explicitly says otherwise.
+
+---
+
+> 静中见影，简中见真。
