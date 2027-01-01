@@ -1,0 +1,23 @@
+import "../policy/rift_warden/capture_provenance.rpr" as capture
+
+make source := "0123456789abcdef0123456789abcdef01234567"
+make image := "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+make concept := [
+    "noi.capture-provenance.v1", "concept", source, image,
+    "concept-1920x1080", "rendered-concept", "none", "concept-only"
+]
+assert(capture["rift_capture_record_valid"](concept), "concept art provenance is valid")
+assert(capture["rift_capture_evidence_class"](concept) == "concept-not-runtime-evidence",
+    "concept art cannot be promoted to runtime evidence")
+make host := [
+    "noi.capture-provenance.v1", "host-capture", source, image,
+    "desktop-1920x1080", "native-host", "host-session-01", "review-pending"
+]
+assert(capture["rift_capture_record_valid"](host), "host capture record is structurally valid")
+make forged := [
+    "noi.capture-provenance.v1", "concept", source, image,
+    "desktop-1920x1080", "physical-device", "device-serial-hash", "reviewed"
+]
+assert(not capture["rift_capture_record_valid"](forged),
+    "concept image cannot claim physical-device provenance")
+emit "RIFT_WARDEN_NOI_CAPTURE_PROVENANCE:PASS"
