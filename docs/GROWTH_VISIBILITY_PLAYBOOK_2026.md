@@ -60,3 +60,38 @@ Run `python growth/search_visibility_audit.py` from the repository root. There a
 5. Review installation-to-first-playback conversion, repeat use and support issues monthly.
 
 **Primary conversion:** A creator installs Noi, opens a local clip, applies a documented look/lens workflow and completes a review session.
+
+
+## 2027 market positioning, enterprise offer and competitive plan
+
+### Market position
+Position Noi as an **offline-first video review and look-development workstation for creators who want their media workflow to remain local**. Its specific value is the combination of local playback, visual look workspaces, LUT resources, lens profiles and review-oriented tools—not a claim to replace a full nonlinear editor or color-finishing suite.
+
+**Primary buyers:** independent filmmakers, video editors, cinematographers, colorists, small post-production teams and privacy-conscious reviewers. **Daily users:** creators reviewing local footage and applying repeatable visual references.
+
+### Competitive frame
+mpv is a flexible, high-quality open-source player; DaVinci Resolve offers a much broader professional editing and color-grading environment. Noi should complement these tools with a focused local review/look-development experience and accessible workspaces, not compete on codec breadth, editing depth or Hollywood finishing capability. References: [mpv](https://mpv.io/), [DaVinci Resolve Color](https://www.blackmagicdesign.com/products/davinciresolve/#color).
+
+### Commercial packaging
+- **Personal:** offline playback, currently shipped workspaces and included look/lens resources.
+- **Creator Pro (future commercial package):** expanded supported workflows, managed profile libraries, professional support and documented release updates.
+- **Studio License:** team deployment, approved LUT/lens resource bundles, offline installation support and internal workflow documentation.
+
+Do not charge for rights to third-party LUTs or profile assets without checking redistribution licenses. Do not imply that optional AI/upscaling capabilities are installed when they require separate local backends.
+
+### SaaS fit and revenue model
+Noi should remain **offline-first and account-free for core playback**. SaaS is not the product's primary value. More credible commercial paths are a desktop Pro license, studio/team license, professionally curated lawful resource packs and support. Optional cloud collaboration may be considered later, but it must not upload footage or client media by default. A local-only product is a differentiator, not a limitation to hide.
+
+### SEO and conversion architecture
+Create a pillar page for offline video review and look development, with task pages for FFmpeg/FFplay setup, local video playback, LUT workflows, lens profiles, review workspace navigation and media troubleshooting. Target phrases: offline video player for creators, local video review workstation, LUT look development software, lens profile workstation, privacy-first video review, FFplay desktop application. Use real screenshots, supported-codec/dependency documentation and licensed sample footage. Conversion action: install → open a local clip → apply a look/profile → complete a review session.
+
+### Market activity: first 90 days
+1. **Days 1–30:** publish a setup guide and a real-screen workflow demo showing playback, look application and lens-profile review.
+2. **Days 31–60:** distribute a lawful sample footage/LUT exercise, publish three task-focused tutorials and invite colorists/filmmakers to review workflow usability.
+3. **Days 61–90:** release a creator-focused update, publish a studio/offline workflow case study only with permission and document compatibility issues found by testers.
+
+### Growth scorecard
+Track installation success, first clip opened, first review completed, time to first playback, repeat sessions, crash-free playback sessions, guide completion, support requests and qualified creator/studio evaluations. Do not treat downloads as active users.
+
+### Proof gates
+Publish exact platform/dependency versions, codec/container support and the current boundary between Python/Tk frontend and native C++ helper. Never claim a complete C++/Vulkan renderer, universal format coverage or installed AI scaling without evidence.
