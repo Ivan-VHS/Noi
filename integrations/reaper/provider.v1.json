@@ -1,0 +1,97 @@
+{
+  "schema": "reaper.repository-provider.v1",
+  "version": 1,
+  "repository": "Ivan-VHS/Noi",
+  "repository_id": "noi",
+  "owner_role": "local-media-review-and-image-pipeline",
+  "authoritative_runtime": "Noi native desktop/media tools with local playback and optional FFplay/FFmpeg helpers",
+  "native_authority_boundary": "Noi owns media decoding/presentation, frame and image review, LUT/look application, lens profiles and motion tooling. Reaper requests bounded operations; it does not infer that a review contract grants device or codec access.",
+  "provider_abi": {
+    "name": "ReaperRepositoryProviderV1",
+    "abi_version": 1,
+    "contract_version": 1
+  },
+  "dispatch": {
+    "register": "reaper_repository_provider_register_v1",
+    "call": "reaper_repository_call_v1",
+    "unregister": "reaper_repository_provider_unregister_v1"
+  },
+  "capabilities": [
+    "local-video-playback",
+    "frame-and-image-review",
+    "timecode-metadata",
+    "lut-and-look-profiles",
+    "lens-profiles",
+    "motion-tools",
+    "media-catalogue",
+    "offline-media-workflow"
+  ],
+  "operations": [
+    {
+      "id": "media.playback.open",
+      "required_effects": [
+        "process.execute"
+      ],
+      "max_payload_bytes": 16384
+    },
+    {
+      "id": "media.frame.inspect",
+      "required_effects": [
+        "state.read"
+      ],
+      "max_payload_bytes": 32768
+    },
+    {
+      "id": "media.image.review",
+      "required_effects": [
+        "state.read"
+      ],
+      "max_payload_bytes": 32768
+    },
+    {
+      "id": "media.look.apply",
+      "required_effects": [
+        "media.render"
+      ],
+      "max_payload_bytes": 32768
+    },
+    {
+      "id": "media.lut.catalog",
+      "required_effects": [
+        "state.read"
+      ],
+      "max_payload_bytes": 16384
+    },
+    {
+      "id": "media.lens.profile.read",
+      "required_effects": [
+        "state.read"
+      ],
+      "max_payload_bytes": 16384
+    },
+    {
+      "id": "media.motion.review",
+      "required_effects": [
+        "media.render"
+      ],
+      "max_payload_bytes": 32768
+    },
+    {
+      "id": "media.export",
+      "required_effects": [
+        "state.write",
+        "media.render"
+      ],
+      "max_payload_bytes": 32768
+    }
+  ],
+  "provider_state": "contract_only",
+  "runtime_registration": "not_registered",
+  "safety": {
+    "effects_are_allowlists_not_grants": true,
+    "explicit_grant_required": true,
+    "imported_source_is_never_auto_executed": true,
+    "provider_callback_is_trusted_native_code": true,
+    "owner_approval_required_for_mutation": true
+  }
+}
