@@ -1,0 +1,42 @@
+{
+  "schema": "ivan-vhs.reaper-portfolio-peer.v1",
+  "version": "1.0.0",
+  "repository": {
+    "id": "noi",
+    "full_name": "Ivan-VHS/Noi"
+  },
+  "reaper": {
+    "repository": "Ivan-VHS/Reaper",
+    "fabric_schema": "ivan-vhs.reaper-portfolio-fabric.v1",
+    "registry_revision": "81f9a3b8688e337fe5cdfa9fec817692ab048cd4"
+  },
+  "role": "Offline-first video player and visual look-development workstation with local media review.",
+  "authority": "Noi owns review state and its native C++20/FFmpeg playback and frame-analysis boundary; Reaper owns workflow metadata.",
+  "exports": [
+    "noi.media-review-receipt.v1"
+  ],
+  "imports": [
+    "reaper.project-context.v1",
+    "reaper.review-project.v1",
+    "dind.media-delivery-manifest.v1"
+  ],
+  "routes": [
+    "hub-context-noi",
+    "hub-export-noi-media-review-receipt",
+    "hub-special-noi-review-project",
+    "peer-dind-noi-media-delivery-manifest",
+    "peer-noi-dind-media-review-receipt"
+  ],
+  "guardrails": [
+    "Local media remains local unless a separately documented feature explicitly authorizes transfer.",
+    "Reaper owns workflow metadata, not the media decoder or playback engine.",
+    "A review receipt is evidence, not release approval."
+  ],
+  "verification": {
+    "files": [
+      "README.md"
+    ],
+    "validator": "scripts/validate_portfolio_fabric.py",
+    "mode": "contract-only"
+  }
+}
